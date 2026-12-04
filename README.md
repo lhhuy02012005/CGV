@@ -6,9 +6,106 @@ Hướng dẫn IntelliJ/Maven, test Booking/Payment trên H2, Redis và PostgreS
 
 ### Upload poster Cloudinary
 
-MediaService cấp chữ ký qua `GET /api/v1/media/cloudinary/upload-signature` (JWT có `CONTENT_MANAGER`, `SUPER_ADMIN` hoặc `movie:manage`). FE quản trị gửi ảnh trực tiếp tới Cloudinary rồi lưu `secure_url` trong phim. API secret chỉ đặt ở BE; S3 presigned URL cũ vẫn giữ, nhưng FE quản trị không dùng nữa.
+MediaService cấp chữ ký qua `GET /api/v1/media/cloudinary/upload-signature` (JWT có `CONTENT_MANAGER`, `SUPER_ADMIN` hoặc `movie:manage`). FE quản trị gửi ảnh trực tiếp tới Cloudinary rồi lưu `secure_url` trong phim. API secret chỉ đặt ở BE; S3 presigned URL cũ (`GET /api/v1/media/presigned-url`) vẫn giữ, yêu cầu cùng quyền như trên.
 
 Đặt `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` trong `.env` (không commit); Docker Compose tự đọc `.env` khi chạy từ thư mục BE. Build JAR MediaService trước, rồi chạy `docker compose -f docker-compose-dev.yml up -d --build --no-deps media-service`. Nếu chạy IntelliJ, đặt ba biến trong Run Configuration của MediaService. Thiếu biến, endpoint ký trả 503; Cloudinary phải cho phép signed upload, tài khoản cần đủ quota. Giá trị cloud name xem tại Cloudinary Console. Không đưa API secret vào `VITE_*`, Git hoặc báo cáo. Các môi trường Kubernetes cần cấp ba biến tương ứng qua Secret/ConfigMap trước khi deploy. S3 mặc định tắt; nếu cần dùng endpoint S3 cũ, đặt `AWS_S3_ENABLED=true` cùng bucket và thông tin xác thực AWS hợp lệ.
+
+## Chạy toàn bộ hệ thống (Backend + 2 Frontend)
+
+Mục 1–10 bên dưới mô tả **lát cắt demo giữ ghế** do `scripts/demo.py` điều khiển (chỉ bật một phần stack). Để chạy đủ 7 dịch vụ cùng FE người dùng (`CGV-FE-USER`, cổng 5173) và FE quản trị (`CGV-FE-ADMIN`, cổng 5174):
+
+```bash
+# 1. Cấu hình local (.env.demo) và build toàn bộ JAR
+python3 scripts/demo.py init
+mvn -B -DskipTests package
+
+# 2. Khởi động toàn bộ stack (PostgreSQL, Redis, 3 Kafka, Keycloak, Kong, Elasticsearch, 7 service)
+docker compose --env-file .env.demo -f docker-compose-dev.yml up -d --build
+docker compose --env-file .env.demo -f docker-compose-dev.yml ps
+```
+
+Đợi 1–3 phút cho các service khởi động xong (Flyway chạy migration lúc này). Sau đó bật Outbox/CDC — **bắt buộc** nếu muốn thanh toán xong thì đơn tự chuyển `CONFIRMED` và gửi email vé:
+
+```bash
+docker exec -i -e KAFKA_BOOTSTRAP_SERVERS=cgv-kafka-1:19092 cgv-kafka-1 sh < scripts/init-kafka-topics.sh
+docker exec -i -e CDC_DB_PASSWORD=cdc-local-only cgv-postgres psql -U postgres -d cgv < debezium/prepare-local-role.sql
+docker exec -i cgv-postgres psql -U postgres -d cgv < debezium/publications.sql
+python3 scripts/register-outbox-cdc.py --local
+python3 scripts/register-outbox-cdc.py --status   # cả 2 connector phải RUNNING
+```
+
+Trên **Windows PowerShell** không có toán tử `<`; dùng `Get-Content` thay thế:
+
+```powershell
+Get-Content scripts/init-kafka-topics.sh -Raw | docker exec -i -e KAFKA_BOOTSTRAP_SERVERS=cgv-kafka-1:19092 cgv-kafka-1 sh
+Get-Content debezium/prepare-local-role.sql -Raw | docker exec -i -e CDC_DB_PASSWORD=cdc-local-only cgv-postgres psql -U postgres -d cgv
+Get-Content debezium/publications.sql -Raw | docker exec -i cgv-postgres psql -U postgres -d cgv
+```
+
+Frontend (mỗi repo một terminal):
+
+```bash
+# CGV-FE-USER → http://localhost:5173
+cp .env.example .env.development
+npm install && npm run dev
+
+# CGV-FE-ADMIN → http://localhost:5174
+# .env của repo đang trỏ gateway AWS; tạo .env.development.local (đã có trong .gitignore) để dùng local
+echo "VITE_API_GATEWAY_URL=http://localhost:8000" > .env.development.local
+npm install && npm run dev
+```
+
+Tài khoản thử nghiệm (mật khẩu `12345678`, chi tiết tại `danh_sach_tai_khoan_test.md`):
+
+| Vai trò | Tài khoản | Dùng ở |
+| --- | --- | --- |
+| Quản trị tối cao | `superadmin.headquarters.enterprise@cgv.vn` | FE admin |
+| Quản lý cụm rạp | `cinemamanager.vincom.dongkhoi@cgv.vn` | FE admin |
+| Nhân viên soát vé | `ticketstaff.boxoffice.crescentmall@cgv.vn` | FE admin (đơn vé, soát vé) |
+| Quản lý nội dung | `marketing.contentlead.digital@cgv.vn` | FE admin (phim, voucher) |
+| Khách hàng | `lhhuy.2005@gmail.com` | FE user |
+
+Keycloak chỉ import `keycloak/cgv-realm-export.json` khi realm **chưa tồn tại**. Nếu volume PostgreSQL đã có realm từ bản export cũ, các tài khoản nhân viên ở trên có thể không có (đăng nhập báo sai mật khẩu). Nạp bổ sung mà không xóa volume: Keycloak Admin Console `http://localhost:8180` → realm `cgv-realm` → **Realm settings → Action → Partial import** → chọn `keycloak/cgv-realm-export.json`, tick **Users**, chọn **Skip** cho tài khoản đã tồn tại.
+
+## Phân quyền API
+
+Quyền lấy từ `realm_access.roles` của JWT (gồm cả quyền con của role tổng hợp). Role `MEMBER_USER` của khách hàng có sẵn `ticket:view` và `ticket:book`, vì vậy **không dùng hai quyền này để mở API quản trị**.
+
+| Nhóm API | Quyền cần có |
+| --- | --- |
+| Đặt vé, giữ/nhả ghế, xem/hủy đơn của mình, yêu cầu hủy vé | Đăng nhập; BE kiểm tra chủ sở hữu bằng `sub` của JWT |
+| Tìm đơn, soát vé (`/bookings/admin/search`, `/admin/check-in`) | `TICKET_STAFF`, `CINEMA_MANAGER`, `SUPER_ADMIN` |
+| Thống kê (`/bookings/admin/statistics`) | `report:view`, `TICKET_STAFF`, `CINEMA_MANAGER`, `SUPER_ADMIN` |
+| Hoàn vé, từ chối yêu cầu hủy | `ticket:refund`, `CINEMA_MANAGER`, `SUPER_ADMIN` |
+| Rạp, phòng, ghế, loại ghế, tiện ích, khu vực, lịch chiếu | `cinema:manage` / `showtime:manage`, `CINEMA_MANAGER`, `SUPER_ADMIN` |
+| Phim, thể loại, diễn viên, upload ảnh | `movie:manage`, `CONTENT_MANAGER`, `SUPER_ADMIN` |
+| Bài viết, sự kiện | `content:manage`, `CONTENT_MANAGER`, `SUPER_ADMIN` |
+| Voucher (tạo/sửa/xóa) | `promotion:manage`, `SUPER_ADMIN` |
+| Giao dịch, đối soát, hoàn tiền (`/payments/admin/**`) | `payment:view` / `ticket:refund`, `CINEMA_MANAGER`, `SUPER_ADMIN` |
+| Trạng thái thanh toán của một đơn (`/payments/booking/{id}`) | Chủ đơn hoặc nhân sự ở trên; người khác nhận 404 |
+| Người dùng, vai trò, hạng thành viên (ghi) | `SUPER_ADMIN` |
+
+API đọc danh mục (phim, rạp, lịch chiếu, ghế, loại ghế, khu vực, thể loại) công khai.
+
+## Thanh toán VNPay: đối soát, hoàn tiền và yêu cầu hủy vé
+
+- **Đối soát:** `POST /api/v1/payments/admin/{paymentId}/reconcile` gọi `querydr` của VNPay, so trạng thái và số tiền với bản ghi nội bộ, ghi kết quả vào log giao dịch; **không tự sửa trạng thái**. FE admin → Thanh toán có nút đối soát từng giao dịch và đối soát hàng loạt giao dịch đang chờ.
+- **Hoàn tiền:** `POST /api/v1/payments/admin/refund/booking/{bookingId}` gọi `refund` của VNPay (hoàn toàn phần). Nút **Hoàn** ở FE admin hoàn tiền trước, thành công mới hủy vé và nhả ghế; VNPay từ chối thì vé giữ nguyên. Nếu không xác minh được chữ ký phản hồi, giao dịch chuyển `REFUND_PENDING` để không hoàn hai lần — cần đối soát thủ công.
+- **Yêu cầu hủy vé của khách:** `POST /api/v1/bookings/{id}/refund-request` (vé `CONFIRMED`, trước giờ chiếu, kèm lý do). Admin duyệt bằng nút Hoàn (`APPROVED`) hoặc từ chối bằng `POST /api/v1/bookings/admin/refund-request/{id}/reject` (`REJECTED`, kèm lý do). Khách soát vé vào rạp thì yêu cầu đang chờ tự chuyển `REJECTED`.
+- **Soát vé:** lưu `checked_in_at`/`checked_in_by`; quét lại vé đã dùng trả thông báo kèm giờ và người đã soát.
+- Đối soát và hoàn tiền gọi trực tiếp VNPay sandbox nên cần mạng. Giao dịch seed (`VNPAY-TX-...`) không phải giao dịch VNPay thật nên đối soát sẽ báo lệch.
+
+## Migration theo service
+
+| Service | Phiên bản | Nội dung |
+| --- | --- | --- |
+| Catalog | V1–V3, V4 (`db/demo`, chỉ profile `dev`) | Schema, seed, lịch chiếu demo cuối năm 2026 |
+| Catalog | V5 | Cột `movies.country` và quốc gia cho phim mẫu |
+| Catalog | V6 | Sửa dữ liệu phim mẫu bị lệch (Conan/Dune/Godzilla), 33 diễn viên/đạo diễn mẫu, độ tuổi còn trống, giờ kết thúc suất chiếu theo thời lượng phim |
+| Booking | V5 | `checked_in_at/by`, cột yêu cầu hủy vé (`refund_request_*`) |
+| Identity | V5 | Ngày sinh, giới tính, địa chỉ trong hồ sơ |
+
+Catalog cập nhật trạng thái chiếu của phim (`showing_status`) lúc 00:05 hằng ngày **và mỗi lần service khởi động**, rồi index lại toàn bộ phim lên Elasticsearch (gồm tên diễn viên, nên tìm được phim theo diễn viên).
 
 ## 1. Phạm vi chạy được trong gói bàn giao
 
@@ -22,7 +119,7 @@ FE không lưu phiên guest hay mã đơn trong `sessionStorage`. Khi quay từ 
 
 | Thành phần | Cần chuẩn bị |
 | --- | --- |
-| Hệ điều hành | macOS, Linux hoặc Windows chạy WSL2; dùng terminal trong thư mục BE. |
+| Hệ điều hành | macOS, Linux, Windows (WSL2 hoặc PowerShell — với PowerShell dùng `Get-Content ... \| docker exec -i ...` thay cho `<`, xem mục "Chạy toàn bộ hệ thống"); dùng terminal trong thư mục BE. |
 | Java | **JDK 17**; `java -version` và Java mà Maven sử dụng cần cùng phiên bản. |
 | Maven | Maven 3.9 trở lên, lệnh `mvn` trong PATH. |
 | Python | Python 3.10 trở lên, lệnh `python3`; script chỉ dùng thư viện chuẩn. |
@@ -100,7 +197,7 @@ docker compose --env-file .env.demo -f docker-compose-dev.yml logs --tail=100 ca
 docker exec -i cgv-postgres psql -v ON_ERROR_STOP=1 -U postgres -d cgv < scripts/check-demo-catalog-2026.sql
 ```
 
-Migration chỉ chạy một lần trên mỗi DB; restart không nạp trùng hoặc đặt lại vé đã bán. `showing_status` của phim chưa phát hành là trạng thái lưu trong DB: đến 20/11 (Hunger Games) và 18/12 (Avengers), người quản trị cần đổi sang `NOW_SHOWING` qua API quản trị; lịch đã nạp không tự đổi nhãn phim. Sau thay đổi trực tiếp trong DB, cache Catalog (`movies:detail`, `movies:now-showing`, `movies:coming-soon`, `showtimes`/`cinemaSchedule`) có thể còn dữ liệu cũ đến hết TTL; không `FLUSHALL` Redis vì Redis còn giữ khóa ghế.
+Migration chỉ chạy một lần trên mỗi DB; restart không nạp trùng hoặc đặt lại vé đã bán. `showing_status` được Catalog tự đồng bộ theo ngày khởi chiếu/kết thúc lúc 00:05 hằng ngày và mỗi lần service khởi động (VD: Hunger Games chuyển `NOW_SHOWING` từ 20/11, Avengers từ 18/12). Sau thay đổi trực tiếp trong DB, cache Catalog (`movies:detail`, `movies:now-showing`, `movies:coming-soon`, `showtimes`/`cinemaSchedule`) có thể còn dữ liệu cũ đến hết TTL; không `FLUSHALL` Redis vì Redis còn giữ khóa ghế.
 
 V1 tạo schema, V2 nạp seed, các phiên bản sau đồng bộ schema hiện tại. Với database đã ghi nhận V1/V2, restart hoặc build lại không chạy lại seed. Baseline 0 trong profile dev cho phép V1 vẫn được thực hiện khi schema dùng chung đã có bảng của dịch vụ khác; baseline không xác nhận bảng cũ đã đúng.
 
@@ -230,6 +327,10 @@ python3 scripts/demo.py results
 | Không có seed Catalog | Chờ Catalog khởi động, kiểm tra lịch sử Flyway; `prepare` cần phim/phòng/ghế có thật. |
 | Ghế đã có khóa/đã có output | Chạy `prepare` để chọn ghế/lần chạy mới. |
 | K6 có timeout/5xx/thiếu request | Giữ output thất bại, kiểm tra tài nguyên và log trước khi sửa/chạy lại. |
+| `init-kafka-topics.sh` báo `: not found` / `set: illegal option -` | File bị checkout với xuống dòng CRLF (Windows). Repo đã có `.gitattributes` buộc `*.sh` dùng LF; với bản checkout cũ, xóa file rồi `git checkout -- scripts/init-kafka-topics.sh`. Chạy lại script và restart `debezium-connect` nếu nó đã khởi động trước khi có topic. |
+| FE admin báo `Failed to fetch` khi đăng nhập | `.env` của FE admin trỏ gateway AWS. Tạo `.env.development.local` với `VITE_API_GATEWAY_URL=http://localhost:8000` rồi chạy lại `npm run dev`. |
+| Đăng nhập nhân viên báo sai mật khẩu dù đúng `12345678` | Realm Keycloak được tạo từ bản export cũ, thiếu tài khoản. Dùng **Partial import** (mục "Chạy toàn bộ hệ thống"). |
+| Tài khoản khách hàng nhận 403 ở trang quản trị | Đúng thiết kế: dùng tài khoản nhân viên (xem bảng "Phân quyền API"). |
 
 ```bash
 docker compose --env-file .env.demo -f docker-compose-dev.yml logs --tail=100 booking-service catalog-service kong
@@ -251,7 +352,7 @@ Luồng thanh toán của BE ghi Payment/Booking và Outbox trong transaction c�
 
 ## 12. Các script cần dùng
 
-Khi thử thanh toán bằng tài khoản đăng nhập, cấu hình `BREVO_API_KEY` và `EMAIL` cho NotificationService và IPN HTTPS công khai `/api/v1/payments/vnpay-ipn` tại VNPay. Return URL không thay thế IPN. `vnp_ExpireDate` theo hạn đơn; Payment còn `PENDING` thì giữ claim ghế tới khi đối soát. Email/QR lấy địa chỉ từ claim `email` của JWT (nếu có); thiếu claim này không bảo đảm gửi thư, nhưng chủ đơn xem vé trong tài khoản. Dự án chưa tự gọi QUERYDR/REFUND; không hứa hoàn tiền hoặc tự nhả ghế sau 10 phút. Không dùng k6 giữ ghế làm bằng chứng thanh toán.
+Khi thử thanh toán bằng tài khoản đăng nhập, cấu hình `BREVO_API_KEY` và `EMAIL` cho NotificationService và IPN HTTPS công khai `/api/v1/payments/vnpay-ipn` tại VNPay. Return URL không thay thế IPN. `vnp_ExpireDate` theo hạn đơn; Payment còn `PENDING` thì giữ claim ghế tới khi đối soát. Email/QR lấy địa chỉ từ claim `email` của JWT (nếu có); thiếu claim này không bảo đảm gửi thư, nhưng chủ đơn xem vé trong tài khoản. Đối soát (QUERYDR) và hoàn tiền (REFUND) do admin chủ động thực hiện, xem mục "Thanh toán VNPay: đối soát, hoàn tiền và yêu cầu hủy vé"; hệ thống không tự hoàn tiền hoặc tự nhả ghế của đơn còn giao dịch chờ đối soát. Không dùng k6 giữ ghế làm bằng chứng thanh toán.
 
 | Script | Vai trò | Khi nào chạy |
 | --- | --- | --- |
