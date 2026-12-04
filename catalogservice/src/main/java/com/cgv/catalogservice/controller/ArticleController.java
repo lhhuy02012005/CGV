@@ -22,6 +22,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -45,6 +46,7 @@ public class ArticleController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Xung đột dữ liệu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @PostMapping
+    @PreAuthorize("hasAnyAuthority('content:manage', 'CONTENT_MANAGER', 'SUPER_ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<ArticleResponse> create(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dữ liệu tạo bài viết", required = true) @RequestBody @Valid ArticleCreateRequest request
@@ -70,6 +72,7 @@ public class ArticleController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Xung đột dữ liệu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @PatchMapping("/{articleId}")
+    @PreAuthorize("hasAnyAuthority('content:manage', 'CONTENT_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<ArticleResponse> update(
             @Parameter(description = "ID của bài viết", required = true, schema = @Schema(type = "string", format = "uuid")) @PathVariable UUID articleId,
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dữ liệu cập nhật bài viết", required = true) @RequestBody @Valid ArticleUpdateRequest request
@@ -94,6 +97,7 @@ public class ArticleController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Không thể xoá do tài nguyên đang được tham chiếu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @DeleteMapping("/{articleId}")
+    @PreAuthorize("hasAnyAuthority('content:manage', 'CONTENT_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<Void> delete(
             @Parameter(description = "ID của bài viết", required = true, schema = @Schema(type = "string", format = "uuid")) @PathVariable UUID articleId
     ) {

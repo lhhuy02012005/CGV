@@ -281,8 +281,10 @@ public class VnpayPayment implements PaymentService {
     }
 
     @Override
-    public PaymentStatusResponse getPaymentStatusByBookingId(UUID bookingId) {
+    public PaymentStatusResponse getPaymentStatusByBookingId(UUID bookingId, String requesterId, boolean privileged) {
         Payment payment = paymentRepository.findFirstByBookingIdOrderByCreatedAtDesc(bookingId)
+                .filter(p -> privileged || (requesterId != null && requesterId.equals(p.getUserId())))
+                // Người không phải chủ đơn nhận cùng kết quả như đơn chưa có giao dịch (không lộ thông tin)
                 .orElseThrow(() -> new BusinessException(ErrorCode.NOT_EXISTED, "Không tìm thấy thông tin thanh toán cho đơn vé: " + bookingId));
 
         return PaymentStatusResponse.builder()

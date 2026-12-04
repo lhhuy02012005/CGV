@@ -9,6 +9,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,6 +23,7 @@ public class MemberShipTierController {
     MemberShipTierService memberShipTierService;
 
     @PostMapping
+    @PreAuthorize("hasAuthority('SUPER_ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<MemberShipTierResponse> create(@Valid @RequestBody MemberShipTierRequest request) {
         MemberShipTierResponse response = memberShipTierService.createTier(request);
@@ -33,6 +35,7 @@ public class MemberShipTierController {
     }
 
     @PutMapping("/{code}")
+    @PreAuthorize("hasAuthority('SUPER_ADMIN')")
     public ApiResponse<MemberShipTierResponse> update(
             @PathVariable String code,
             @Valid @RequestBody MemberShipTierRequest request
@@ -66,6 +69,7 @@ public class MemberShipTierController {
     }
 
     @DeleteMapping("/{code}")
+    @PreAuthorize("hasAuthority('SUPER_ADMIN')")
     public ApiResponse<Void> delete(@PathVariable String code) {
         memberShipTierService.deleteTier(code);
         return ApiResponse.<Void>builder()

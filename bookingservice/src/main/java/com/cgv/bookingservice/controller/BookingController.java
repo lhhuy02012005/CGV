@@ -150,7 +150,8 @@ public class BookingController {
     // ─── ADMIN & STAFF ENDPOINTS ───
 
     @GetMapping("/admin/search")
-    @PreAuthorize("hasAnyAuthority('ticket:view', 'TICKET_STAFF', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
+    // Không dùng 'ticket:view': role MEMBER_USER của khách hàng cũng có quyền này trong Keycloak
+    @PreAuthorize("hasAnyAuthority('TICKET_STAFF', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<PageResponse<BookingResponse>> adminSearch(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) com.cgv.bookingservice.enums.BookingStatus status,
@@ -179,7 +180,8 @@ public class BookingController {
     }
 
     @PostMapping("/admin/check-in/{id}")
-    @PreAuthorize("hasAnyAuthority('ticket:view', 'TICKET_STAFF', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
+    // Không dùng 'ticket:view': role MEMBER_USER của khách hàng cũng có quyền này trong Keycloak
+    @PreAuthorize("hasAnyAuthority('TICKET_STAFF', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<BookingResponse> adminCheckIn(@PathVariable String id, @AuthenticationPrincipal Jwt jwt) {
         UUID bookingId = parseBookingUuid(id);
         var result = bookingService.adminCheckIn(bookingId, staffName(jwt));
@@ -240,7 +242,7 @@ public class BookingController {
     }
 
     @GetMapping("/admin/statistics")
-    @PreAuthorize("hasAnyAuthority('dashboard:view', 'ticket:view', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('report:view', 'TICKET_STAFF', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<DashboardStatisticsResponse> getDashboardStatistics() {
         var result = bookingService.getDashboardStatistics();
         return ApiResponse.<DashboardStatisticsResponse>builder()

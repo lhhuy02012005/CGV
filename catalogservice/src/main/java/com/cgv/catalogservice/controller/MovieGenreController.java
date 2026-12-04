@@ -16,6 +16,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -40,6 +41,7 @@ public class MovieGenreController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Xung đột dữ liệu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @PostMapping
+    @PreAuthorize("hasAnyAuthority('movie:manage', 'CONTENT_MANAGER', 'SUPER_ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<MovieGenreResponse> create(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dữ liệu gán thể loại cho phim", required = true) @RequestBody @Valid MovieGenreCreateRequest request
@@ -64,6 +66,7 @@ public class MovieGenreController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Không thể xoá do tài nguyên đang được tham chiếu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @DeleteMapping("/{movieId}/{genreId}")
+    @PreAuthorize("hasAnyAuthority('movie:manage', 'CONTENT_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<Void> delete(
             @Parameter(description = "ID của phim", required = true, schema = @Schema(type = "string", format = "uuid")) @PathVariable UUID movieId,
             @Parameter(description = "ID của thể loại", required = true, schema = @Schema(type = "integer", format = "int32")) @PathVariable Integer genreId

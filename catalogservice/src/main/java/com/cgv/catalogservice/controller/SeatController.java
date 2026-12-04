@@ -45,6 +45,7 @@ public class SeatController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Xung đột dữ liệu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @PostMapping
+    @PreAuthorize("hasAnyAuthority('cinema:manage', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<SeatResponse> create(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dữ liệu tạo ghế", required = true) @RequestBody @Valid SeatCreateRequest request
@@ -68,6 +69,7 @@ public class SeatController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Xung đột dữ liệu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @PatchMapping("/{seatId}")
+    @PreAuthorize("hasAnyAuthority('cinema:manage', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<SeatResponse> update(
             @Parameter(description = "ID của ghế", required = true, schema = @Schema(type = "string", format = "uuid")) @PathVariable UUID seatId,
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dữ liệu cập nhật ghế", required = true) @RequestBody @Valid SeatUpdateRequest request
@@ -91,6 +93,7 @@ public class SeatController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Xung đột dữ liệu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @PatchMapping("/{seatId}/status")
+    @PreAuthorize("hasAnyAuthority('cinema:manage', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<SeatResponse> updateStatus(
             @Parameter(description = "ID của ghế", required = true, schema = @Schema(type = "string", format = "uuid")) @PathVariable UUID seatId,
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dữ liệu cập nhật trạng thái ghế", required = true) @RequestBody @Valid SeatUpdateStatusRequest request

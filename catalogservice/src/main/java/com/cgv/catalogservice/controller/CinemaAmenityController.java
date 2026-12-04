@@ -20,6 +20,7 @@ import com.cgv.catalogservice.service.CinemaAmenityService;
 import com.cgv.commondto.dto.ApiResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -44,6 +45,7 @@ public class CinemaAmenityController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Xung đột dữ liệu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @PostMapping
+    @PreAuthorize("hasAnyAuthority('cinema:manage', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<CinemaAmenityResponse> create(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dữ liệu thêm tiện ích cho rạp", required = true) @RequestBody @Valid CinemaAmenityCreateRequest request
@@ -68,6 +70,7 @@ public class CinemaAmenityController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Không thể xoá do tài nguyên đang được tham chiếu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @DeleteMapping("/{cinemaId}/{amenity}")
+    @PreAuthorize("hasAnyAuthority('cinema:manage', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<Void> delete(
             @Parameter(description = "ID của rạp chiếu phim", required = true, schema = @Schema(type = "string", format = "uuid")) @PathVariable UUID cinemaId,
             @Parameter(description = "Tiện ích của rạp", required = true, schema = @Schema(implementation = Amenity.class)) @PathVariable Amenity amenity

@@ -71,6 +71,18 @@ class RefundRequestWebMvcTest {
         verify(service).adminRejectRefundRequest(eq(id), eq("Không hợp lệ"));
     }
 
+    /** Role MEMBER_USER trong Keycloak có sẵn ticket:view/ticket:book: không được mở API quản trị. */
+    @Test void customerRolesFromKeycloakCannotUseStaffEndpoints() throws Exception {
+        token("customer", "member-1", List.of("MEMBER_USER", "ticket:view", "ticket:book"));
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/bookings/admin/search")
+                .header("Authorization", "Bearer customer")).andExpect(status().isForbidden());
+        mvc.perform(post("/bookings/admin/check-in/" + UUID.randomUUID())
+                .header("Authorization", "Bearer customer")).andExpect(status().isForbidden());
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/bookings/admin/statistics")
+                .header("Authorization", "Bearer customer")).andExpect(status().isForbidden());
+        verifyNoInteractions(service);
+    }
+
     @Test void checkInPassesStaffNameFromJwt() throws Exception {
         token("staff", "staff01", List.of("TICKET_STAFF"));
         UUID id = UUID.randomUUID();
