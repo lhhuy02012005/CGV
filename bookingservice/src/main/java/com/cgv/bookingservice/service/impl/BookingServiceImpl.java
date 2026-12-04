@@ -10,6 +10,7 @@ import com.cgv.bookingservice.entity.BookingSeat;
 import com.cgv.bookingservice.entity.OutboxEvent;
 import com.cgv.bookingservice.entity.SeatClaim;
 import com.cgv.bookingservice.enums.BookingStatus;
+import com.cgv.bookingservice.enums.RefundRequestStatus;
 import com.cgv.bookingservice.grpc.CatalogGrpcClient;
 import com.cgv.bookingservice.grpc.MarketingGrpcClient;
 import com.cgv.bookingservice.repository.BookingRepository;
@@ -54,6 +55,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BookingServiceImpl implements BookingService {
+    private static final java.time.format.DateTimeFormatter CHECK_IN_TIME_FORMAT =
+            java.time.format.DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy").withZone(java.time.ZoneId.of("Asia/Ho_Chi_Minh"));
     BookingRepository bookingRepository;
     BookingSeatRepository bookingSeatRepository;
     OutboxEventRepository outboxEventRepository;
@@ -354,6 +357,71 @@ public class BookingServiceImpl implements BookingService {
     }
 
     @Override
+    @Transactional
+    public BookingResponse requestRefund(UUID bookingId, String userId, String reason) {
+        Booking booking = bookingRepository.findByIdForUpdate(bookingId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.BAD_REQUEST, "Không tìm thấy đơn đặt vé: " + bookingId));
+        if (!Objects.equals(booking.getUserId(), userId)) {
+            throw new BusinessException(ErrorCode.UNAUTHORIZED, "Bạn không có quyền hủy đơn vé này!");
+        }
+        if (booking.getStatus() != BookingStatus.CONFIRMED) {
+            throw new BusinessException(ErrorCode.BAD_REQUEST,
+                    "Chỉ gửi yêu cầu hủy được với vé đã thanh toán và chưa soát vé. Vé chưa thanh toán có thể hủy trực tiếp.");
+        }
+        if (booking.getRefundRequestStatus() == RefundRequestStatus.PENDING) {
+            throw new BusinessException(ErrorCode.BAD_REQUEST, "Vé này đã có yêu cầu hủy đang chờ xử lý.");
+        }
+        Instant showtimeStart = resolveShowtimeStart(booking.getShowtimeId());
+        if (showtimeStart != null && !Instant.now().isBefore(showtimeStart)) {
+            throw new BusinessException(ErrorCode.BAD_REQUEST, "Suất chiếu đã bắt đầu, không thể gửi yêu cầu hủy vé.");
+        }
+
+        booking.setRefundRequestStatus(RefundRequestStatus.PENDING);
+        booking.setRefundRequestedAt(Instant.now());
+        booking.setRefundRequestReason(reason == null ? null : reason.trim());
+        booking.setRefundRequestNote(null);
+        Booking saved = bookingRepository.save(booking);
+        log.info("Khách {} gửi yêu cầu hủy vé {}", userId, bookingId);
+
+        try {
+            bookingRealtimeService.broadcastGeneral("REFUND_REQUESTED", java.util.Map.of(
+                    "bookingId", bookingId.toString()
+            ));
+        } catch (Exception e) {
+            log.warn("Failed to broadcast REFUND_REQUESTED: {}", e.getMessage());
+        }
+        return mapToBookingResponse(saved, null);
+    }
+
+    @Override
+    @Transactional
+    public BookingResponse adminRejectRefundRequest(UUID bookingId, String note) {
+        Booking booking = bookingRepository.findByIdForUpdate(bookingId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.NOT_EXISTED, "Không tìm thấy vé: " + bookingId));
+        if (booking.getRefundRequestStatus() != RefundRequestStatus.PENDING) {
+            throw new BusinessException(ErrorCode.BAD_REQUEST, "Vé này không có yêu cầu hủy đang chờ xử lý.");
+        }
+        booking.setRefundRequestStatus(RefundRequestStatus.REJECTED);
+        booking.setRefundRequestNote(note == null ? null : note.trim());
+        Booking saved = bookingRepository.save(booking);
+        log.info("Admin từ chối yêu cầu hủy vé {}", bookingId);
+        return mapToBookingResponse(saved, null);
+    }
+
+    /** Giờ bắt đầu suất chiếu (qua gRPC catalog); null nếu không lấy được. */
+    private Instant resolveShowtimeStart(UUID showtimeId) {
+        try {
+            ShowtimePricingResponse pricing = catalogGrpcClient.getShowtimePricing(showtimeId);
+            if (pricing != null && pricing.getStartTime() != null && !pricing.getStartTime().isBlank()) {
+                return Instant.parse(pricing.getStartTime());
+            }
+        } catch (Exception e) {
+            log.warn("Không lấy được giờ chiếu của suất {}: {}", showtimeId, e.getMessage());
+        }
+        return null;
+    }
+
+    @Override
     @Transactional(readOnly = true)
     public PageResponse<BookingResponse> getMyBookings(String userId, BookingFilterRequest filter, Pageable pageable) {
         Specification<Booking> spec = BookingSpecification.filterMyBookings(userId, filter);
@@ -404,26 +472,37 @@ public class BookingServiceImpl implements BookingService {
     @Override
     @Transactional
     @CacheEvict(value = "dashboard:statistics", allEntries = true)
-    public BookingResponse adminCheckIn(UUID bookingId) {
+    public BookingResponse adminCheckIn(UUID bookingId, String staff) {
         Booking booking = bookingRepository.findByIdForUpdate(bookingId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.NOT_EXISTED, "Không tìm thấy vé: " + bookingId));
 
         if (booking.getStatus() == BookingStatus.USED) {
-            throw new BusinessException(ErrorCode.BAD_REQUEST, "Vé này đã được soát vé vào phòng chiếu trước đó!");
+            // R3: báo thời điểm và người đã soát để nhân viên đối chiếu
+            String when = booking.getCheckedInAt() == null ? "" : " lúc " + CHECK_IN_TIME_FORMAT.format(booking.getCheckedInAt());
+            String by = booking.getCheckedInBy() == null ? "" : " bởi " + booking.getCheckedInBy();
+            throw new BusinessException(ErrorCode.BAD_REQUEST, "Vé này đã được soát vé vào phòng chiếu" + when + by + "!");
         }
         if (booking.getStatus() != BookingStatus.CONFIRMED) {
             throw new BusinessException(ErrorCode.BAD_REQUEST, "Chỉ có thể soát vé có trạng thái ĐÃ XÁC NHẬN (CONFIRMED). Trạng thái hiện tại: " + booking.getStatus());
         }
 
+        Instant now = Instant.now();
         booking.setStatus(BookingStatus.USED);
+        booking.setCheckedInAt(now);
+        booking.setCheckedInBy(staff);
+        if (booking.getRefundRequestStatus() == RefundRequestStatus.PENDING) {
+            // Khách đã vào rạp: yêu cầu hủy vé không còn hiệu lực
+            booking.setRefundRequestStatus(RefundRequestStatus.REJECTED);
+            booking.setRefundRequestNote("Khách đã soát vé vào rạp");
+        }
         Booking saved = bookingRepository.save(booking);
-        log.info("Soát vé thành công cho đơn vé ID: {}", bookingId);
+        log.info("Soát vé thành công cho đơn vé ID: {} (nhân viên: {})", bookingId, staff);
 
         try {
             bookingRealtimeService.broadcastGeneral("TICKET_CHECKED_IN", java.util.Map.of(
                     "bookingId", bookingId.toString(),
                     "status", "USED",
-                    "checkedInAt", Instant.now().toString()
+                    "checkedInAt", now.toString()
             ));
         } catch (Exception e) {
             log.warn("Failed to broadcast TICKET_CHECKED_IN: {}", e.getMessage());
@@ -444,6 +523,9 @@ public class BookingServiceImpl implements BookingService {
         }
 
         seatClaimRepository.releaseByBookingId(bookingId);
+        if (booking.getRefundRequestStatus() == RefundRequestStatus.PENDING) {
+            booking.setRefundRequestStatus(RefundRequestStatus.APPROVED);
+        }
         booking.setStatus(BookingStatus.REFUNDED);
         booking.setCancelledAt(Instant.now());
         Booking saved = bookingRepository.save(booking);
@@ -583,7 +665,13 @@ public class BookingServiceImpl implements BookingService {
                 .seatIds(seatIds)
                 .seatLabels(seatLabels)
                 .qrCodeUrl(b.getQrCodeUrl())
-                .createdAt(b.getCreatedAt());
+                .createdAt(b.getCreatedAt())
+                .checkedInAt(b.getCheckedInAt())
+                .checkedInBy(b.getCheckedInBy())
+                .refundRequestStatus(b.getRefundRequestStatus())
+                .refundRequestedAt(b.getRefundRequestedAt())
+                .refundRequestReason(b.getRefundRequestReason())
+                .refundRequestNote(b.getRefundRequestNote());
 
         enrichShowtimeDetailsWithCache(builder, b.getShowtimeId(), showtimeCache);
         return builder.build();

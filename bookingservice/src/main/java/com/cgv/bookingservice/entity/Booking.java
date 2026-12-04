@@ -69,6 +69,25 @@ public class Booking extends BaseEntity {
     @Column
     Instant cancelledAt;
 
+    @Column(name = "checked_in_at")
+    Instant checkedInAt;
+
+    @Column(name = "checked_in_by", length = 100)
+    String checkedInBy;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "refund_request_status", length = 20)
+    com.cgv.bookingservice.enums.RefundRequestStatus refundRequestStatus;
+
+    @Column(name = "refund_requested_at")
+    Instant refundRequestedAt;
+
+    @Column(name = "refund_request_reason", length = 500)
+    String refundRequestReason;
+
+    @Column(name = "refund_request_note", length = 500)
+    String refundRequestNote;
+
     @OneToMany(mappedBy = "booking", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     List<BookingSeat> bookingSeats = new ArrayList<>();

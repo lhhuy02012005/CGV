@@ -22,6 +22,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -45,6 +46,7 @@ public class EventController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Xung đột dữ liệu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @PostMapping
+    @PreAuthorize("hasAnyAuthority('content:manage', 'CONTENT_MANAGER', 'SUPER_ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<EventResponse> create(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dữ liệu tạo sự kiện", required = true) @RequestBody @Valid EventCreateRequest request
@@ -68,6 +70,7 @@ public class EventController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Xung đột dữ liệu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @PatchMapping("/{eventId}")
+    @PreAuthorize("hasAnyAuthority('content:manage', 'CONTENT_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<EventResponse> update(
             @Parameter(description = "ID của sự kiện", required = true, schema = @Schema(type = "string", format = "uuid")) @PathVariable UUID eventId,
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dữ liệu cập nhật sự kiện", required = true) @RequestBody @Valid EventUpdateRequest request
@@ -91,6 +94,7 @@ public class EventController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Xung đột dữ liệu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @PatchMapping("/{eventId}/status")
+    @PreAuthorize("hasAnyAuthority('content:manage', 'CONTENT_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<EventResponse> updateStatus(
             @Parameter(description = "ID của sự kiện", required = true, schema = @Schema(type = "string", format = "uuid")) @PathVariable UUID eventId,
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dữ liệu cập nhật trạng thái sự kiện", required = true) @RequestBody @Valid EventUpdateStatusRequest request

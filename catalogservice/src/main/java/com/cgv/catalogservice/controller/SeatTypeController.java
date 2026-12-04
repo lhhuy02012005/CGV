@@ -18,6 +18,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -41,6 +42,7 @@ public class SeatTypeController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Xung đột dữ liệu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @PostMapping
+    @PreAuthorize("hasAnyAuthority('cinema:manage', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<SeatTypeResponse> create(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dữ liệu tạo loại ghế", required = true) @RequestBody @Valid SeatTypeCreateRequest request
@@ -64,6 +66,7 @@ public class SeatTypeController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Xung đột dữ liệu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @PatchMapping("/{seatTypeName}")
+    @PreAuthorize("hasAnyAuthority('cinema:manage', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<SeatTypeResponse> update(
             @Parameter(description = "Tên loại ghế", required = true, schema = @Schema(implementation = SeatTypeName.class)) @PathVariable SeatTypeName seatTypeName,
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dữ liệu cập nhật loại ghế", required = true) @RequestBody @Valid SeatTypeUpdateRequest request
@@ -86,6 +89,7 @@ public class SeatTypeController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Không thể xoá do tài nguyên đang được tham chiếu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @DeleteMapping("/{seatTypeName}")
+    @PreAuthorize("hasAnyAuthority('cinema:manage', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<Void> delete(@Parameter(description = "Tên loại ghế", required = true, schema = @Schema(implementation = SeatTypeName.class)) @PathVariable SeatTypeName seatTypeName) {
         seatTypeService.deleteSeatType(seatTypeName);
 

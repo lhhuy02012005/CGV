@@ -37,6 +37,7 @@ public class MediaController {
     }
 
     @GetMapping("/presigned-url")
+    @PreAuthorize("hasAnyAuthority('movie:manage', 'CONTENT_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<String> getPresignedUrl(
             @RequestParam("folderName") String folderName,
             @RequestParam("fileName") String fileName,

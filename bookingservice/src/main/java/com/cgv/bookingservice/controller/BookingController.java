@@ -3,6 +3,8 @@ package com.cgv.bookingservice.controller;
 import com.cgv.bookingservice.dto.request.BookingCreateRequest;
 import com.cgv.bookingservice.dto.request.BookingFilterRequest;
 import com.cgv.bookingservice.dto.request.GuestBookingLookupRequest;
+import com.cgv.bookingservice.dto.request.RefundRequestCreateRequest;
+import com.cgv.bookingservice.dto.request.RefundRequestRejectRequest;
 import com.cgv.bookingservice.dto.response.BookingResponse;
 import com.cgv.bookingservice.dto.response.DashboardStatisticsResponse;
 import com.cgv.bookingservice.service.BookingService;
@@ -130,13 +132,30 @@ public class BookingController {
                 .build();
     }
 
+    /** Khách gửi yêu cầu hủy vé đã thanh toán; admin duyệt bằng hoàn vé hoặc từ chối. */
+    @PostMapping("/{id}/refund-request")
+    public ApiResponse<BookingResponse> requestRefund(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable UUID id,
+            @Valid @RequestBody RefundRequestCreateRequest request
+    ) {
+        String userId = requireAuthenticatedUserId(jwt);
+        return ApiResponse.<BookingResponse>builder()
+                .status(HttpStatus.OK.value())
+                .data(bookingService.requestRefund(id, userId, request.getReason()))
+                .message("Đã gửi yêu cầu hủy vé. Rạp sẽ xử lý và hoàn tiền nếu được duyệt.")
+                .build();
+    }
+
     // ─── ADMIN & STAFF ENDPOINTS ───
 
     @GetMapping("/admin/search")
-    @PreAuthorize("hasAnyAuthority('ticket:view', 'TICKET_STAFF', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
+    // Không dùng 'ticket:view': role MEMBER_USER của khách hàng cũng có quyền này trong Keycloak
+    @PreAuthorize("hasAnyAuthority('TICKET_STAFF', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<PageResponse<BookingResponse>> adminSearch(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) com.cgv.bookingservice.enums.BookingStatus status,
+            @RequestParam(required = false) com.cgv.bookingservice.enums.RefundRequestStatus refundRequestStatus,
             @RequestParam(required = false) @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate fromDate,
             @RequestParam(required = false) @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate toDate,
             @PageableDefault(size = 15, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable
@@ -148,6 +167,7 @@ public class BookingController {
         java.time.ZoneId vn = java.time.ZoneId.of("Asia/Ho_Chi_Minh");
         BookingFilterRequest filter = BookingFilterRequest.builder()
                 .status(status)
+                .refundRequestStatus(refundRequestStatus)
                 .fromDate(fromDate == null ? null : fromDate.atStartOfDay(vn).toInstant())
                 .toDate(toDate == null ? null : toDate.plusDays(1).atStartOfDay(vn).toInstant())
                 .build();
@@ -160,10 +180,11 @@ public class BookingController {
     }
 
     @PostMapping("/admin/check-in/{id}")
-    @PreAuthorize("hasAnyAuthority('ticket:view', 'TICKET_STAFF', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
-    public ApiResponse<BookingResponse> adminCheckIn(@PathVariable String id) {
+    // Không dùng 'ticket:view': role MEMBER_USER của khách hàng cũng có quyền này trong Keycloak
+    @PreAuthorize("hasAnyAuthority('TICKET_STAFF', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
+    public ApiResponse<BookingResponse> adminCheckIn(@PathVariable String id, @AuthenticationPrincipal Jwt jwt) {
         UUID bookingId = parseBookingUuid(id);
-        var result = bookingService.adminCheckIn(bookingId);
+        var result = bookingService.adminCheckIn(bookingId, staffName(jwt));
         return ApiResponse.<BookingResponse>builder()
                 .status(HttpStatus.OK.value())
                 .data(result)
@@ -183,6 +204,29 @@ public class BookingController {
                 .build();
     }
 
+    @PostMapping("/admin/refund-request/{id}/reject")
+    @PreAuthorize("hasAnyAuthority('ticket:refund', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
+    public ApiResponse<BookingResponse> adminRejectRefundRequest(
+            @PathVariable String id,
+            @Valid @RequestBody RefundRequestRejectRequest request
+    ) {
+        UUID bookingId = parseBookingUuid(id);
+        return ApiResponse.<BookingResponse>builder()
+                .status(HttpStatus.OK.value())
+                .data(bookingService.adminRejectRefundRequest(bookingId, request.getNote()))
+                .message("Đã từ chối yêu cầu hủy vé")
+                .build();
+    }
+
+    /** Tên nhân viên soát vé lấy từ JWT (username/email), fallback về subject. */
+    private static String staffName(Jwt jwt) {
+        if (jwt == null) return null;
+        String name = jwt.getClaimAsString("preferred_username");
+        if (name == null || name.isBlank()) name = jwt.getClaimAsString("email");
+        if (name == null || name.isBlank()) name = jwt.getSubject();
+        return name != null && name.length() > 100 ? name.substring(0, 100) : name;
+    }
+
     private UUID parseBookingUuid(String rawId) {
         if (rawId == null || rawId.isBlank()) {
             throw new IllegalArgumentException("Mã đơn đặt vé không được để trống");
@@ -198,7 +242,7 @@ public class BookingController {
     }
 
     @GetMapping("/admin/statistics")
-    @PreAuthorize("hasAnyAuthority('dashboard:view', 'ticket:view', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('report:view', 'TICKET_STAFF', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<DashboardStatisticsResponse> getDashboardStatistics() {
         var result = bookingService.getDashboardStatistics();
         return ApiResponse.<DashboardStatisticsResponse>builder()

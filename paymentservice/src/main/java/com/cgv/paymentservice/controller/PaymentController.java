@@ -73,11 +73,23 @@ public class PaymentController {
      * API Tra cứu trạng thái thanh toán theo bookingId
      */
     @GetMapping("/booking/{bookingId}")
-    public ApiResponse<com.cgv.paymentservice.dto.PaymentStatusResponse> getPaymentStatus(@PathVariable UUID bookingId) {
+    public ApiResponse<com.cgv.paymentservice.dto.PaymentStatusResponse> getPaymentStatus(
+            @PathVariable UUID bookingId,
+            @AuthenticationPrincipal Jwt jwt,
+            org.springframework.security.core.Authentication authentication
+    ) {
+        // Chỉ chủ đơn hoặc nhân sự có quyền vé/thanh toán mới xem được giao dịch của đơn
+        boolean privileged = authentication != null && authentication.getAuthorities().stream()
+                .map(org.springframework.security.core.GrantedAuthority::getAuthority)
+                .anyMatch(PRIVILEGED_AUTHORITIES::contains);
         return ApiResponse.<com.cgv.paymentservice.dto.PaymentStatusResponse>builder()
                 .status(200)
                 .message("Tra cứu trạng thái thanh toán thành công")
-                .data(paymentService.getPaymentStatusByBookingId(bookingId))
+                .data(paymentService.getPaymentStatusByBookingId(bookingId, jwt == null ? null : jwt.getSubject(), privileged))
                 .build();
     }
+
+    // Không gồm 'ticket:view'/'ticket:book': role MEMBER_USER của khách hàng có sẵn hai quyền này
+    private static final java.util.Set<String> PRIVILEGED_AUTHORITIES = java.util.Set.of(
+            "payment:view", "ticket:refund", "TICKET_STAFF", "CINEMA_MANAGER", "SUPER_ADMIN");
 }

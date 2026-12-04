@@ -20,6 +20,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -43,6 +44,7 @@ public class MovieCastController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Xung đột dữ liệu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @PostMapping
+    @PreAuthorize("hasAnyAuthority('movie:manage', 'CONTENT_MANAGER', 'SUPER_ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<MovieCastResponse> create(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dữ liệu thêm diễn viên cho phim", required = true) @RequestBody @Valid MovieCastCreateRequest request
@@ -66,6 +68,7 @@ public class MovieCastController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Xung đột dữ liệu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @PatchMapping("/{movieCastId}")
+    @PreAuthorize("hasAnyAuthority('movie:manage', 'CONTENT_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<MovieCastResponse> update(
             @Parameter(description = "ID của thông tin diễn viên phim", required = true, schema = @Schema(type = "string", format = "uuid")) @PathVariable UUID movieCastId,
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dữ liệu cập nhật diễn viên phim", required = true) @RequestBody @Valid MovieCastUpdateRequest request
@@ -88,6 +91,7 @@ public class MovieCastController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "Không thể xoá do tài nguyên đang được tham chiếu hoặc vi phạm quy tắc nghiệp vụ")
     })
     @DeleteMapping("/{movieCastId}")
+    @PreAuthorize("hasAnyAuthority('movie:manage', 'CONTENT_MANAGER', 'SUPER_ADMIN')")
     public ApiResponse<Void> delete(@Parameter(description = "ID của thông tin diễn viên phim", required = true, schema = @Schema(type = "string", format = "uuid")) @PathVariable UUID movieCastId) {
         movieCastService.deleteMovieCast(movieCastId);
 
