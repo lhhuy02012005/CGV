@@ -35,13 +35,20 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.Caching;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
+import com.cgv.catalogservice.entity.CinemaAmenity;
+import com.cgv.catalogservice.entity.CinemaAmenityId;
+import com.cgv.catalogservice.enums.Amenity;
+import com.cgv.catalogservice.repository.CinemaAmenityRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Slf4j(topic = "CINEMA-SERVICE")
 @Service
@@ -55,6 +62,7 @@ public class CinemaServiceImpl implements CinemaService {
     SeatRepository seatRepository;
     ShowtimeRepository showtimeRepository;
     CinemaMapper cinemaMapper;
+    CinemaAmenityRepository cinemaAmenityRepository;
     com.cgv.catalogservice.service.CatalogRealtimeService catalogRealtimeService;
 
     @Override
@@ -197,7 +205,7 @@ public class CinemaServiceImpl implements CinemaService {
                         "Không tìm thấy cinema với id: " + cinemaId
                 ));
 
-        return cinemaMapper.toResponse(cinema);
+        return withAmenities(List.of(cinemaMapper.toResponse(cinema))).get(0);
     }
 
     @Override
@@ -232,7 +240,7 @@ public class CinemaServiceImpl implements CinemaService {
         return PageResponseUtils.findAllAndMap(
                 p -> cinemaRepository.findAll(spec, p),
                 pageable,
-                cinemaMapper::toResponseList
+                cinemas -> withAmenities(cinemaMapper.toResponseList(cinemas))
         );
     }
 
@@ -267,8 +275,34 @@ public class CinemaServiceImpl implements CinemaService {
         return PageResponseUtils.findAllAndMap(
                 p -> cinemaRepository.findAll(specification, p),
                 pageable,
-                cinemaMapper::toResponseList
+                cinemas -> withAmenities(cinemaMapper.toResponseList(cinemas))
         );
+    }
+
+    /**
+     * Gắn danh sách tiện ích (bảng cinema_amenities) vào từng rạp bằng một truy vấn,
+     * để FE hiển thị và lọc rạp theo tiện ích.
+     * Dùng ArrayList vì kết quả được cache bằng RedisSerializer.json (không đọc lại được List bất biến).
+     */
+    private List<CinemaResponse> withAmenities(List<CinemaResponse> cinemas) {
+        if (cinemas.isEmpty()) {
+            return cinemas;
+        }
+        Map<UUID, List<Amenity>> amenitiesByCinema = cinemaAmenityRepository
+                .findByIdCinemaIdIn(cinemas.stream().map(CinemaResponse::id).toList())
+                .stream()
+                .map(CinemaAmenity::getId)
+                .collect(Collectors.groupingBy(
+                        CinemaAmenityId::getCinemaId,
+                        Collectors.mapping(CinemaAmenityId::getAmenity, Collectors.toList())
+                ));
+        return cinemas.stream()
+                .map(cinema -> cinema.withAmenities(amenitiesByCinema
+                        .getOrDefault(cinema.id(), List.of())
+                        .stream()
+                        .sorted()
+                        .collect(Collectors.toCollection(ArrayList::new))))
+                .collect(Collectors.toCollection(ArrayList::new));
     }
 
     @Override

@@ -16,6 +16,8 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,6 +37,11 @@ public class CinemaAmenityServiceImpl
     CinemaAmenityMapper cinemaAmenityMapper;
 
     @Override
+    @Caching(evict = {
+            @CacheEvict(value = "cinema", allEntries = true),
+            @CacheEvict(value = "cinemasByRegion", allEntries = true),
+            @CacheEvict(value = "cinemas", allEntries = true)
+    })
     @Transactional
     public CinemaAmenityResponse createCinemaAmenity(
             CinemaAmenityCreateRequest request
@@ -72,6 +79,11 @@ public class CinemaAmenityServiceImpl
     }
 
     @Override
+    @Caching(evict = {
+            @CacheEvict(value = "cinema", allEntries = true),
+            @CacheEvict(value = "cinemasByRegion", allEntries = true),
+            @CacheEvict(value = "cinemas", allEntries = true)
+    })
     @Transactional
     public void deleteCinemaAmenity(
             UUID cinemaId,
