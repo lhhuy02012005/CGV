@@ -22,7 +22,9 @@ public interface BookingService {
     void rollbackBooking(UUID bookingId, String reason);
 
     PageResponse<BookingResponse> adminSearchBookings(String keyword, BookingFilterRequest filter, Pageable pageable);
-    BookingResponse adminCheckIn(UUID bookingId);
+    BookingResponse adminCheckIn(UUID bookingId, String staff);
+    BookingResponse requestRefund(UUID bookingId, String userId, String reason);
+    BookingResponse adminRejectRefundRequest(UUID bookingId, String note);
     BookingResponse adminRefund(UUID bookingId);
     DashboardStatisticsResponse getDashboardStatistics();
 }

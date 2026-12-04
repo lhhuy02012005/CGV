@@ -37,4 +37,10 @@ public class BookingResponse {
     String roomName;
     Instant showtimeStart;
     String posterUrl;
+    Instant checkedInAt;
+    String checkedInBy;
+    com.cgv.bookingservice.enums.RefundRequestStatus refundRequestStatus;
+    Instant refundRequestedAt;
+    String refundRequestReason;
+    String refundRequestNote;
 }

@@ -13,6 +13,7 @@ import java.time.Instant;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class BookingFilterRequest {
     BookingStatus status;
+    com.cgv.bookingservice.enums.RefundRequestStatus refundRequestStatus;
     Instant fromDate;
     Instant toDate;
 }

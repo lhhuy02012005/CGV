@@ -65,6 +65,9 @@ public final class BookingSpecification {
                 if (filter.getStatus() != null) {
                     predicates.add(cb.equal(root.get("status"), filter.getStatus()));
                 }
+                if (filter.getRefundRequestStatus() != null) {
+                    predicates.add(cb.equal(root.get("refundRequestStatus"), filter.getRefundRequestStatus()));
+                }
                 if (filter.getFromDate() != null) {
                     predicates.add(cb.greaterThanOrEqualTo(root.get("createdAt"), filter.getFromDate()));
                 }

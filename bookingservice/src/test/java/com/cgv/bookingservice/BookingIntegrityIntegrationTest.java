@@ -171,6 +171,56 @@ class BookingIntegrityIntegrationTest {
         assertThrows(com.cgv.commondto.exception.BusinessException.class,()->service.createBooking("test-owner",null,request));
         verifyNoInteractions(ownership); assertEquals(0,bookings.count());
     }
+    // ─── Soát vé: lưu thời điểm/người soát; quét lại báo giờ đã soát (rủi ro R3) ───
+    Booking confirmed() { Booking b=booking(); b.setStatus(BookingStatus.CONFIRMED); return tx().execute(s -> bookings.saveAndFlush(b)); }
+    void showtimeStartsIn(long seconds) {
+        when(catalog.getShowtimePricing(any())).thenReturn(ShowtimePricingResponse.newBuilder()
+                .setMovieTitle("Test film").setStartTime(Instant.now().plusSeconds(seconds).toString()).build());
+    }
+    @Test void checkInRecordsTimeAndStaffAndRescanReportsIt() {
+        Booking b=confirmed();
+        var res=service.adminCheckIn(b.getId(),"staff01");
+        assertEquals(BookingStatus.USED,res.getStatus()); assertNotNull(res.getCheckedInAt()); assertEquals("staff01",res.getCheckedInBy());
+        var ex=assertThrows(com.cgv.commondto.exception.BusinessException.class,() -> service.adminCheckIn(b.getId(),"staff02"));
+        assertTrue(ex.getMessage().contains(" lúc ") && ex.getMessage().contains("staff01"),ex.getMessage());
+        assertEquals("staff01",bookings.findById(b.getId()).orElseThrow().getCheckedInBy());
+    }
+    // ─── Yêu cầu hủy vé của khách ───
+    @Test void ownerCanRequestRefundOnceBeforeShowtime() {
+        showtimeStartsIn(3600); Booking b=confirmed();
+        var res=service.requestRefund(b.getId(),"test-owner","  Bận đột xuất  ");
+        assertEquals(com.cgv.bookingservice.enums.RefundRequestStatus.PENDING,res.getRefundRequestStatus());
+        assertEquals("Bận đột xuất",res.getRefundRequestReason()); assertNotNull(res.getRefundRequestedAt());
+        assertEquals(BookingStatus.CONFIRMED,res.getStatus());
+        assertThrows(com.cgv.commondto.exception.BusinessException.class,() -> service.requestRefund(b.getId(),"test-owner","lần 2"));
+    }
+    @Test void refundRequestRejectedForOtherUserUnpaidOrStartedShowtime() {
+        showtimeStartsIn(3600); Booking b=confirmed();
+        assertThrows(com.cgv.commondto.exception.BusinessException.class,() -> service.requestRefund(b.getId(),"someone-else","x"));
+        Booking pending=tx().execute(s -> bookings.saveAndFlush(booking()));
+        assertThrows(com.cgv.commondto.exception.BusinessException.class,() -> service.requestRefund(pending.getId(),"test-owner","x"));
+        showtimeStartsIn(-60);
+        assertThrows(com.cgv.commondto.exception.BusinessException.class,() -> service.requestRefund(b.getId(),"test-owner","x"));
+        assertNull(bookings.findById(b.getId()).orElseThrow().getRefundRequestStatus());
+    }
+    @Test void adminRefundApprovesAndRejectKeepsTicketValid() {
+        showtimeStartsIn(3600); Booking a=confirmed(); Booking r=confirmed();
+        service.requestRefund(a.getId(),"test-owner","a"); service.requestRefund(r.getId(),"test-owner","r");
+        var refunded=service.adminRefund(a.getId());
+        assertEquals(BookingStatus.REFUNDED,refunded.getStatus());
+        assertEquals(com.cgv.bookingservice.enums.RefundRequestStatus.APPROVED,refunded.getRefundRequestStatus());
+        var rejected=service.adminRejectRefundRequest(r.getId(),"Quá hạn chính sách");
+        assertEquals(com.cgv.bookingservice.enums.RefundRequestStatus.REJECTED,rejected.getRefundRequestStatus());
+        assertEquals("Quá hạn chính sách",rejected.getRefundRequestNote()); assertEquals(BookingStatus.CONFIRMED,rejected.getStatus());
+        assertThrows(com.cgv.commondto.exception.BusinessException.class,() -> service.adminRejectRefundRequest(r.getId(),"lần 2"));
+    }
+    @Test void checkInClosesPendingRefundRequest() {
+        showtimeStartsIn(3600); Booking b=confirmed();
+        service.requestRefund(b.getId(),"test-owner","x");
+        var res=service.adminCheckIn(b.getId(),"staff01");
+        assertEquals(com.cgv.bookingservice.enums.RefundRequestStatus.REJECTED,res.getRefundRequestStatus());
+        assertEquals("Khách đã soát vé vào rạp",res.getRefundRequestNote());
+    }
     static void await(CountDownLatch latch) { try { if (!latch.await(10,TimeUnit.SECONDS)) throw new IllegalStateException("barrier timed out"); }
         catch(InterruptedException e) { Thread.currentThread().interrupt(); throw new IllegalStateException(e); } }
 }
