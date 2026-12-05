@@ -477,7 +477,7 @@ VALUES
         '31000000-0000-0000-0000-000000000004',
         'CGVPLATINUM',
         'Đặc quyền Bạch Kim - Giảm 100K',
-        'Giảm 100,000 VND khi đặt vé IMAX hoặc Gold Class cho khách hàng Platinum',
+        'Giảm 100,000 VND cho đơn hàng từ 250,000 VND, dành riêng cho thành viên hạng Bạch Kim',
         'FIXED',
         100000.00,
         NULL,
