@@ -15,6 +15,7 @@ import com.cgv.catalogservice.dto.response.CinemaResponse;
 import com.cgv.catalogservice.dto.response.CinemaScheduleResponse;
 import com.cgv.catalogservice.dto.response.NearbyCinemaResponse;
 import com.cgv.catalogservice.service.CinemaService;
+import com.cgv.catalogservice.service.SeatAvailabilityEnricher;
 import com.cgv.catalogservice.service.ShowtimeService;
 import com.cgv.commondto.dto.ApiResponse;
 import com.cgv.commondto.dto.PageResponse;
@@ -42,6 +43,7 @@ public class CinemaController {
 
     CinemaService cinemaService;
     ShowtimeService showtimeService;
+    SeatAvailabilityEnricher seatAvailability;
 
     @Operation(
             summary = "Tạo rạp chiếu phim",
@@ -180,7 +182,7 @@ public class CinemaController {
             @PathVariable UUID cinemaId,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
     ) {
-        CinemaScheduleResponse response = showtimeService.getCinemaSchedule(cinemaId, date);
+        CinemaScheduleResponse response = seatAvailability.apply(showtimeService.getCinemaSchedule(cinemaId, date));
 
         return ApiResponse.<CinemaScheduleResponse>builder()
                 .status(HttpStatus.OK.value())

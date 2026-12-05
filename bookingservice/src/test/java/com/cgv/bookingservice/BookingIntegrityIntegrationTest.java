@@ -223,4 +223,23 @@ class BookingIntegrityIntegrationTest {
     }
     static void await(CountDownLatch latch) { try { if (!latch.await(10,TimeUnit.SECONDS)) throw new IllegalStateException("barrier timed out"); }
         catch(InterruptedException e) { Thread.currentThread().interrupt(); throw new IllegalStateException(e); } }
+    // ─── Dashboard: doanh thu từng ngày theo giờ Việt Nam, không cộng dồn ───
+    @Test void dashboardRevenueIsPerVietnamDayNotCumulative() {
+        java.time.ZoneId vn=java.time.ZoneId.of("Asia/Ho_Chi_Minh");
+        java.time.LocalDate today=java.time.LocalDate.now(vn);
+        Booking todayPaid=booking(); todayPaid.setStatus(BookingStatus.CONFIRMED); todayPaid.setFinalAmount(BigDecimal.valueOf(1_000_000));
+        Booking yesterdayUsed=booking(); yesterdayUsed.setStatus(BookingStatus.USED); yesterdayUsed.setFinalAmount(BigDecimal.valueOf(2_000_000));
+        yesterdayUsed.setCreatedAt(today.minusDays(1).atStartOfDay(vn).plusHours(1).toInstant());
+        Booking todayCancelled=booking(); todayCancelled.setStatus(BookingStatus.CANCELLED); todayCancelled.setFinalAmount(BigDecimal.valueOf(9_000_000));
+        tx().executeWithoutResult(s -> bookings.saveAllAndFlush(List.of(todayPaid,yesterdayUsed,todayCancelled)));
+        var stats=service.getDashboardStatistics();
+        assertEquals(0,BigDecimal.valueOf(1_000_000).compareTo(stats.getRevenueToday()));
+        assertEquals(0,BigDecimal.valueOf(3_000_000).compareTo(stats.getRevenueThisWeek()));
+        assertEquals(1,stats.getTicketsSoldToday());
+        var days=stats.getWeeklyRevenue(); assertEquals(7,days.size());
+        assertEquals(today.toString(),days.get(6).getDate());
+        assertEquals(0,new BigDecimal("1.00").compareTo(days.get(6).getAmount())); assertEquals(1,days.get(6).getCount());
+        assertEquals(0,new BigDecimal("2.00").compareTo(days.get(5).getAmount())); assertEquals(1,days.get(5).getCount());
+        assertEquals(0,BigDecimal.ZERO.compareTo(days.get(4).getAmount()));
+    }
 }

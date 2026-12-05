@@ -87,6 +87,22 @@ public interface BookingRepository extends JpaRepository<Booking, UUID>, JpaSpec
             @Param("since") Instant since
     );
 
+    @Query("SELECT COALESCE(SUM(b.finalAmount), 0) FROM Booking b WHERE b.status IN :statuses"
+            + " AND b.createdAt >= :from AND b.createdAt < :to")
+    BigDecimal sumRevenueByStatusesAndCreatedAtBetween(
+            @Param("statuses") List<BookingStatus> statuses,
+            @Param("from") Instant from,
+            @Param("to") Instant to
+    );
+
+    @Query("SELECT COUNT(b) FROM Booking b WHERE b.status IN :statuses"
+            + " AND b.createdAt >= :from AND b.createdAt < :to")
+    long countBookingsByStatusesAndCreatedAtBetween(
+            @Param("statuses") List<BookingStatus> statuses,
+            @Param("from") Instant from,
+            @Param("to") Instant to
+    );
+
     @Query("SELECT COUNT(b) FROM Booking b WHERE b.status IN :statuses")
     long countBookingsByStatuses(@Param("statuses") List<BookingStatus> statuses);
 
