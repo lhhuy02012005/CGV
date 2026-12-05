@@ -13,6 +13,7 @@ import com.cgv.catalogservice.dto.request.showtime.ShowtimeUpdateRequest;
 import com.cgv.catalogservice.dto.request.showtime.ShowtimeUpdateStatusRequest;
 import com.cgv.catalogservice.dto.response.MovieNearbyCinemasResponse;
 import com.cgv.catalogservice.dto.response.ShowtimeResponse;
+import com.cgv.catalogservice.service.SeatAvailabilityEnricher;
 import com.cgv.catalogservice.service.ShowtimeService;
 import com.cgv.commondto.dto.ApiResponse;
 import com.cgv.commondto.dto.PageResponse;
@@ -38,6 +39,7 @@ import java.util.UUID;
 public class ShowtimeController {
 
     ShowtimeService showtimeService;
+    SeatAvailabilityEnricher seatAvailability;
 
     @Operation(
             summary = "Tạo suất chiếu",
@@ -133,7 +135,7 @@ public class ShowtimeController {
     ) {
 
         ShowtimeResponse response =
-                showtimeService.getShowtimeById(showtimeId);
+                seatAvailability.apply(showtimeService.getShowtimeById(showtimeId));
 
         return ApiResponse.<ShowtimeResponse>builder()
                 .status(HttpStatus.OK.value())
@@ -159,11 +161,11 @@ public class ShowtimeController {
     ) {
 
         PageResponse<ShowtimeResponse> response =
-                showtimeService.getShowtimesByMovieAndDate(
+                seatAvailability.apply(showtimeService.getShowtimesByMovieAndDate(
                         movieId,
                         showDate,
                         pageable
-                );
+                ));
 
         return ApiResponse.<PageResponse<ShowtimeResponse>>builder()
                 .status(HttpStatus.OK.value())
@@ -189,11 +191,11 @@ public class ShowtimeController {
     ) {
 
         PageResponse<ShowtimeResponse> response =
-                showtimeService.getShowtimesByCinemaAndDate(
+                seatAvailability.apply(showtimeService.getShowtimesByCinemaAndDate(
                         cinemaId,
                         showDate,
                         pageable
-                );
+                ));
 
         return ApiResponse.<PageResponse<ShowtimeResponse>>builder()
                 .status(HttpStatus.OK.value())
@@ -216,7 +218,7 @@ public class ShowtimeController {
     ) {
 
         PageResponse<ShowtimeResponse> response =
-                showtimeService.getAllShowtimes(filter, pageable);
+                seatAvailability.apply(showtimeService.getAllShowtimes(filter, pageable));
 
         return ApiResponse.<PageResponse<ShowtimeResponse>>builder()
                 .status(HttpStatus.OK.value())
@@ -234,7 +236,7 @@ public class ShowtimeController {
             @RequestParam(required = false) Double radiusKm
     ) {
         MovieNearbyCinemasResponse response =
-                showtimeService.getNearbyMovieShowtimes(movieId, lat, lon, date, radiusKm);
+                seatAvailability.apply(showtimeService.getNearbyMovieShowtimes(movieId, lat, lon, date, radiusKm));
 
         return ApiResponse.<MovieNearbyCinemasResponse>builder()
                 .status(HttpStatus.OK.value())
@@ -253,7 +255,7 @@ public class ShowtimeController {
             @RequestParam(required = false) Double radiusKm
     ) {
         MovieNearbyCinemasResponse response =
-                showtimeService.getMovieSchedule(movieId, date, regionId, lat, lon, radiusKm);
+                seatAvailability.apply(showtimeService.getMovieSchedule(movieId, date, regionId, lat, lon, radiusKm));
 
         return ApiResponse.<MovieNearbyCinemasResponse>builder()
                 .status(HttpStatus.OK.value())
