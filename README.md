@@ -111,7 +111,7 @@ Catalog cập nhật trạng thái chiếu của phim (`showing_status`) lúc 00
 
 Lát cắt demo: **giữ ghế → tranh chấp → kiểm tra chủ sở hữu → nhả ghế → chạy k6 1.000 request tranh cùng một ghế**.
 
-Luồng dùng Kong, Booking, Catalog gRPC, PostgreSQL và Redis Lua. Bản hiện tại bắt JWT khi giữ/nhả ghế, tạo/xem/hủy đơn và tạo URL VNPay; `X-User-Id` không cấp quyền. Không còn phiên khách hoặc cờ bỏ qua đăng nhập. Kết quả k6 ngày 22/10/2026 đo JAR cũ với chủ mô phỏng; không đại diện bản này.
+Luồng dùng Kong, Booking, Catalog gRPC, PostgreSQL và Redis Lua. Bản hiện tại bắt JWT khi giữ/nhả ghế, tạo/xem/hủy đơn và tạo URL VNPay; `X-User-Id` không cấp quyền. Không còn phiên khách hoặc cờ bỏ qua đăng nhập. Kết quả k6 ngày 22/10/2026 đo JAR cũ với chủ mô phỏng; số liệu của bản hiện tại (RUN_ID `20261204T181939Z-f17ccee9`, 1.000 JWT khác chủ: 1 thành công/999 xung đột) và các kiểm thử toàn luồng khác ở [`docs/KIEM_THU_TOAN_LUONG.md`](docs/KIEM_THU_TOAN_LUONG.md).
 
 FE không lưu phiên guest hay mã đơn trong `sessionStorage`. Khi quay từ VNPay, mã đơn nằm trong `vnp_TxnRef`; khi mở lại suất chiếu, FE gọi `GET /api/v1/bookings/my-pending?showtimeId=<UUID>` bằng JWT. API chỉ trả đơn `PAYMENT_PENDING` của chính chủ; lỗi tra cứu thì FE chặn đặt mới cho đến khi kiểm tra lại. Redis TTL chỉ dùng giữ ghế tạm, không là phiên đăng nhập.
 
@@ -352,7 +352,7 @@ Luồng thanh toán của BE ghi Payment/Booking và Outbox trong transaction c�
 
 ## 12. Các script cần dùng
 
-Khi thử thanh toán bằng tài khoản đăng nhập, cấu hình `BREVO_API_KEY` và `EMAIL` cho NotificationService và IPN HTTPS công khai `/api/v1/payments/vnpay-ipn` tại VNPay. Return URL không thay thế IPN. `vnp_ExpireDate` theo hạn đơn; Payment còn `PENDING` thì giữ claim ghế tới khi đối soát. Email/QR lấy địa chỉ từ claim `email` của JWT (nếu có); thiếu claim này không bảo đảm gửi thư, nhưng chủ đơn xem vé trong tài khoản. Đối soát (QUERYDR) và hoàn tiền (REFUND) do admin chủ động thực hiện, xem mục "Thanh toán VNPay: đối soát, hoàn tiền và yêu cầu hủy vé"; hệ thống không tự hoàn tiền hoặc tự nhả ghế của đơn còn giao dịch chờ đối soát. Không dùng k6 giữ ghế làm bằng chứng thanh toán.
+Khi thử thanh toán bằng tài khoản đăng nhập, cấu hình `BREVO_API_KEY` và `EMAIL` cho NotificationService và IPN HTTPS công khai `/api/v1/payments/vnpay-ipn` tại VNPay. Return URL không thay thế IPN. `vnp_ExpireDate` theo hạn đơn; Payment còn `PENDING` thì giữ claim ghế tới khi đối soát. Email/QR lấy địa chỉ từ claim `email` của JWT (nếu có); thiếu claim này không bảo đảm gửi thư, nhưng chủ đơn xem vé trong tài khoản. Đối soát (QUERYDR) và hoàn tiền (REFUND) do admin chủ động thực hiện, xem mục "Thanh toán VNPay: đối soát, hoàn tiền và yêu cầu hủy vé"; hệ thống không tự hoàn tiền. Giao dịch còn `PENDING` sau hạn thanh toán được job đối soát tự động (5 phút/lần) hỏi lại VNPay: chỉ khi VNPay xác nhận chưa thanh toán thì giao dịch chuyển `FAILED` để nhả ghế; mọi trường hợp khác giữ nguyên chờ admin. Không dùng k6 giữ ghế làm bằng chứng thanh toán.
 
 | Script | Vai trò | Khi nào chạy |
 | --- | --- | --- |
