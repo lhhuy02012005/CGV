@@ -11,6 +11,7 @@ import com.cgv.identityservice.mapper.UserMapper;
 import com.cgv.identityservice.repository.UserRepository;
 import com.cgv.identityservice.repository.httpclient.KeycloakClient;
 import com.cgv.identityservice.service.AuthenticationService;
+import feign.FeignException;
 import tools.jackson.databind.JsonNode;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -96,23 +97,42 @@ public class AuthenticationServiceImpl implements AuthenticationService {
 
     @Override
     public AuthenticationResponse refreshToken(RefreshTokenRequest request) {
+        if (request == null || request.getRefreshToken() == null || request.getRefreshToken().isBlank()) {
+            // Map.of không nhận null: thiếu token từng làm NPE → 500
+            throw new BusinessException(ErrorCode.BAD_REQUEST, "Thiếu refresh token");
+        }
         Map<String, String> body = createTokenRequestBody("refresh_token", Map.of(
                 "refresh_token", request.getRefreshToken()
         ));
 
+        JsonNode responseNode;
         try {
-            JsonNode responseNode = keycloakClient.exchangeToken(realm, body);
-            assert responseNode != null;
-            return AuthenticationResponse.builder()
-                    .accessToken(responseNode.get("access_token").asText())
-                    .refreshToken(responseNode.get("refresh_token").asText())
-                    .expiresIn(responseNode.get("expires_in").asLong())
-                    .authenticated(true)
-                    .build();
-
-        } catch (Exception e) {
-            throw new RuntimeException("Refresh token không hợp lệ hoặc đã hết hạn!", e);
+            responseNode = keycloakClient.exchangeToken(realm, body);
+        } catch (FeignException e) {
+            // Keycloak trả 4xx (invalid_grant: hết hạn, đã thu hồi, sai client) là lỗi của token, không phải
+            // lỗi máy chủ: trả 401 để client đăng nhập lại. Trước đây mọi lỗi thành RuntimeException → 500.
+            if (e.status() >= 400 && e.status() < 500) {
+                log.info("Refresh token bị Keycloak từ chối (HTTP {})", e.status());
+                throw new BusinessException(ErrorCode.UNAUTHENTICATED,
+                        "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại");
+            }
+            log.error("Keycloak lỗi khi làm mới token: HTTP {} {}", e.status(), e.getMessage());
+            throw new BusinessException(ErrorCode.INTERNAL_ERROR,
+                    "Không làm mới được phiên đăng nhập, vui lòng thử lại sau");
         }
+
+        if (responseNode == null || !responseNode.hasNonNull("access_token")
+                || !responseNode.hasNonNull("refresh_token")) {
+            log.error("Phản hồi làm mới token từ Keycloak thiếu access_token/refresh_token");
+            throw new BusinessException(ErrorCode.INTERNAL_ERROR,
+                    "Không làm mới được phiên đăng nhập, vui lòng thử lại sau");
+        }
+        return AuthenticationResponse.builder()
+                .accessToken(responseNode.get("access_token").asText())
+                .refreshToken(responseNode.get("refresh_token").asText())
+                .expiresIn(responseNode.path("expires_in").asLong(300))
+                .authenticated(true)
+                .build();
     }
 
     @Override
