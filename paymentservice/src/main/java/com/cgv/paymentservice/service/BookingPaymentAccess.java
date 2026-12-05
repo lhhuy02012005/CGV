@@ -61,6 +61,17 @@ public class BookingPaymentAccess {
         }
     }
 
+    /** Hạn thanh toán của đơn (cũng là vnp_ExpireDate gửi VNPay); null nếu không có. */
+    public Instant paymentDeadline(UUID bookingId) {
+        try {
+            java.sql.Timestamp deadline = jdbc.queryForObject(
+                    "SELECT payment_deadline FROM bookings WHERE id = ?", java.sql.Timestamp.class, bookingId);
+            return deadline == null ? null : deadline.toInstant();
+        } catch (EmptyResultDataAccessException exception) {
+            return null;
+        }
+    }
+
     public boolean lockAndCheckBooking(UUID bookingId, BigDecimal amount) {
         try {
             return Boolean.TRUE.equals(jdbc.queryForObject(

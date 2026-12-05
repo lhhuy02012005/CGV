@@ -188,7 +188,8 @@ public class VnpayPayment implements PaymentService {
         Payment payment = paymentRepository.findByTransactionIdForUpdate(vnp_TxnRef)
                 .orElseThrow(() -> new BusinessException(ErrorCode.BAD_REQUEST, "Không tìm thấy giao dịch: " + vnp_TxnRef));
         if (!vnpayConfig.getVnpTmnCode().equals(request.getParameter("vnp_TmnCode"))
-                || !"VND".equals(request.getParameter("vnp_CurrCode"))
+                // VNPay không gửi vnp_CurrCode về Return URL/IPN (chỉ có trong request thanh toán): chỉ từ chối khi có mà sai
+                || request.getParameter("vnp_CurrCode") != null && !"VND".equals(request.getParameter("vnp_CurrCode"))
                 || !"00".equals(request.getParameter("vnp_TransactionStatus")) && "00".equals(vnp_ResponseCode)
                 || !String.valueOf(payment.getAmount().movePointRight(2).longValueExact())
                         .equals(request.getParameter("vnp_Amount"))) {
