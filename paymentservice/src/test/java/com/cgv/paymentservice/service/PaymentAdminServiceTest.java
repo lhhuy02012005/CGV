@@ -131,6 +131,52 @@ class PaymentAdminServiceTest {
         assertFalse(service.reconcile(payment.getId(), null).isMatched());
     }
 
+    @Test void expiredPendingPaymentUnknownToVnpayBecomesFailedSoSeatsAreReleased() {
+        payment.setStatus(PaymentStatus.PENDING);
+        when(bookingAccess.paymentDeadline(bookingId)).thenReturn(Instant.now().minusSeconds(600));
+        when(client.queryTransaction(any(), any())).thenReturn(gateway(Map.of(
+                "vnp_ResponseCode", "91", "vnp_Message", "Khong tim thay giao dich"), true));
+
+        ReconcileResponse result = service.reconcile(payment.getId(), null);
+
+        assertEquals(PaymentStatus.FAILED, payment.getStatus());
+        assertEquals(PaymentStatus.FAILED, result.getLocalStatus());
+        assertTrue(result.isMatched());
+        assertEquals(1, payment.getPaymentLogs().size());
+    }
+
+    @Test void pendingPaymentInsidePaymentWindowIsNeverFailed() {
+        payment.setStatus(PaymentStatus.PENDING);
+        // Khách có thể vẫn đang ở trang VNPay: chưa quá hạn + thời gian chờ thì không kết luận
+        when(bookingAccess.paymentDeadline(bookingId)).thenReturn(Instant.now().minusSeconds(30));
+        when(client.queryTransaction(any(), any())).thenReturn(gateway(Map.of("vnp_ResponseCode", "91"), true));
+
+        service.reconcile(payment.getId(), null);
+
+        assertEquals(PaymentStatus.PENDING, payment.getStatus());
+    }
+
+    @Test void ambiguousGatewayStatusKeepsPendingForManualReview() {
+        payment.setStatus(PaymentStatus.PENDING);
+        when(bookingAccess.paymentDeadline(bookingId)).thenReturn(Instant.now().minusSeconds(600));
+        // 04 = giao dịch đảo: khách có thể đã bị trừ tiền
+        when(client.queryTransaction(any(), any())).thenReturn(gateway(Map.of(
+                "vnp_ResponseCode", "00", "vnp_TransactionStatus", "04", "vnp_Amount", "11000000"), true));
+
+        service.reconcile(payment.getId(), null);
+        assertEquals(PaymentStatus.PENDING, payment.getStatus());
+    }
+
+    @Test void expiredPendingPaymentThatVnpayMarkedPaidIsNotFailed() {
+        payment.setStatus(PaymentStatus.PENDING);
+        when(bookingAccess.paymentDeadline(bookingId)).thenReturn(Instant.now().minusSeconds(600));
+        when(client.queryTransaction(any(), any())).thenReturn(gateway(Map.of(
+                "vnp_ResponseCode", "00", "vnp_TransactionStatus", "00", "vnp_Amount", "11000000"), true));
+
+        assertFalse(service.reconcile(payment.getId(), null).isMatched());
+        assertEquals(PaymentStatus.PENDING, payment.getStatus());
+    }
+
     @Test void transactionDateComesFromTxnRefTimestampInVietnamTime() {
         // 1795000000000 ms = 2026-11-18T11:06:40Z = 18:06:40 giờ VN
         assertEquals("20261118180640", VnpayMerchantClient.transactionDate(payment));

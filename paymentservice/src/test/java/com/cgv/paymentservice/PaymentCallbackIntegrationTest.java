@@ -81,6 +81,14 @@ class PaymentCallbackIntegrationTest {
         assertEquals(PaymentStatus.PENDING, payments.findById(payment.getId()).orElseThrow().getStatus());
         assertEquals(0, outbox.count());
     }
+    @Test void realVnpayCallbackWithoutCurrencyCodeIsAccepted() {
+        // Tham số Return URL/IPN theo tài liệu VNPay không có vnp_CurrCode
+        Payment payment = payment(); HttpServletRequest req = request(payment);
+        req.getParameterMap().remove("vnp_CurrCode");
+        assertTrue(service.callback(req));
+        assertEquals(PaymentStatus.SUCCESS, payments.findById(payment.getId()).orElseThrow().getStatus());
+        assertEquals(1, outbox.count());
+    }
     @Test void wrongMerchantCurrencyAndSuccessFlagCannotChangePayment() {
         Payment payment = payment();
         for (String field : List.of("vnp_TmnCode", "vnp_CurrCode", "vnp_TransactionStatus")) {

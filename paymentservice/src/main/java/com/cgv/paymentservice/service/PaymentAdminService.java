@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -37,6 +38,8 @@ import java.util.regex.Pattern;
 public class PaymentAdminService {
 
     private static final ZoneId VN = ZoneId.of("Asia/Ho_Chi_Minh");
+    /** Chờ thêm sau vnp_ExpireDate trước khi kết luận giao dịch không thể được thanh toán nữa. */
+    static final Duration EXPIRY_GRACE = Duration.ofMinutes(2);
     private static final Pattern UUID_PATTERN =
             Pattern.compile("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}");
 
@@ -98,12 +101,16 @@ public class PaymentAdminService {
     }
 
     /**
-     * Đối soát: gọi querydr của VNPay rồi so trạng thái + số tiền với bản ghi nội bộ.
-     * Chỉ ghi nhận kết quả vào log, không tự sửa trạng thái để tránh xử lý tiền sai.
+     * Đối soát: gọi querydr của VNPay rồi so trạng thái + số tiền với bản ghi nội bộ, ghi kết quả vào log.
+     * Không tự chuyển giao dịch sang thành công/hoàn tiền. Ngoại lệ duy nhất: giao dịch PENDING đã quá
+     * hạn thanh toán (VNPay không còn nhận tiền) và VNPay xác nhận chưa thanh toán thì chuyển FAILED,
+     * để BookingService nhả ghế thay vì giữ vĩnh viễn (khách bỏ dở trang VNPay, VNPay báo lỗi...).
      */
     @Transactional
     public ReconcileResponse reconcile(UUID paymentId, String ipAddress) {
-        Payment payment = findPayment(paymentId);
+        // Khóa bản ghi: tránh ghi đè trạng thái do callback/IPN cập nhật cùng lúc
+        Payment payment = paymentRepository.findByIdForUpdate(paymentId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.NOT_EXISTED, "Không tìm thấy giao dịch: " + paymentId));
         requireVnpay(payment);
 
         VnpayMerchantClient.GatewayResult result = vnpayMerchantClient.queryTransaction(payment, ipAddress);
@@ -132,6 +139,16 @@ public class PaymentAdminService {
                     ? "Khớp với VNPay"
                     : (!amountOk ? "Lệch số tiền giữa hệ thống và VNPay" : "Lệch trạng thái: hệ thống " + payment.getStatus()
                     + ", VNPay " + describeTxnStatus(txnStatus));
+        }
+
+        if (payment.getStatus() == PaymentStatus.PENDING && gatewayConfirmsUnpaid(responseCode, txnStatus)
+                && paymentWindowClosed(payment.getBookingId(), Instant.now())) {
+            payment.setStatus(PaymentStatus.FAILED);
+            matched = true;
+            message = "Đơn đã quá hạn thanh toán và VNPay xác nhận chưa thanh toán ("
+                    + ("91".equals(responseCode) ? "không có giao dịch" : describeTxnStatus(txnStatus))
+                    + "): chuyển giao dịch sang FAILED để nhả ghế";
+            log.info("Giao dịch {} của đơn {} chuyển FAILED sau đối soát", payment.getTransactionId(), payment.getBookingId());
         }
 
         addLog(payment, "RECONCILE " + (matched ? "MATCHED" : "MISMATCH") + " - " + message, result.responseJson(), ipAddress);
@@ -212,6 +229,20 @@ public class PaymentAdminService {
         Payment saved = paymentRepository.save(payment);
         log.info("Đã hoàn tiền VNPay cho booking={} payment={}", bookingId, payment.getId());
         return toResponse(saved, false);
+    }
+
+    /**
+     * VNPay khẳng định chưa thu tiền: không tìm thấy giao dịch (91), hoặc giao dịch "chưa hoàn tất"/"lỗi".
+     * Không tính "giao dịch đảo" (04) hay "nghi ngờ gian lận" (07) vì có thể khách đã bị trừ tiền.
+     */
+    static boolean gatewayConfirmsUnpaid(String responseCode, String txnStatus) {
+        return "91".equals(responseCode) || ("00".equals(responseCode) && Set.of("01", "02").contains(txnStatus));
+    }
+
+    /** Sau vnp_ExpireDate (= hạn thanh toán của đơn) cộng thời gian chờ, VNPay không cho thanh toán nữa. */
+    boolean paymentWindowClosed(UUID bookingId, Instant now) {
+        Instant deadline = bookingPaymentAccess.paymentDeadline(bookingId);
+        return deadline != null && now.isAfter(deadline.plus(EXPIRY_GRACE));
     }
 
     private Payment findPayment(UUID paymentId) {
