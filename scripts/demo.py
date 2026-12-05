@@ -325,8 +325,19 @@ def environment(directory):
                 scope="One BookingService, one Redis; HTTP hold contention through Kong; no payment.")
     if sys.platform == "darwin":
         info["host_memory_bytes"] = int(command(["sysctl", "-n", "hw.memsize"]).stdout.strip())
-    else:
+    elif hasattr(os, "sysconf"):
         info["host_memory_bytes"] = os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+    else:  # Windows: không có os.sysconf
+        import ctypes
+
+        class MemoryStatus(ctypes.Structure):
+            _fields_ = [("length", ctypes.c_ulong), ("load", ctypes.c_ulong), ("total_phys", ctypes.c_ulonglong),
+                        ("avail_phys", ctypes.c_ulonglong), ("total_page", ctypes.c_ulonglong),
+                        ("avail_page", ctypes.c_ulonglong), ("total_virtual", ctypes.c_ulonglong),
+                        ("avail_virtual", ctypes.c_ulonglong), ("avail_extended", ctypes.c_ulonglong)]
+        status = MemoryStatus(length=ctypes.sizeof(MemoryStatus))
+        ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status))
+        info["host_memory_bytes"] = status.total_phys
     info["host_java"] = command(["java", "-version"]).stderr.splitlines()[0]
     info["resource_snapshot"] = [json.loads(line) for line in command(
         ["docker", "stats", "--no-stream", "--format", "{{json .}}", *names]).stdout.splitlines()]
@@ -382,7 +393,9 @@ def load():
         version = command(["k6", "version"]).stdout.strip()
     else:
         env = dict(os.environ, **params)
-        args = compose("run", "--rm", "--no-deps", "--user", f"{os.getuid()}:{os.getgid()}",
+        # os.getuid không có trên Windows: khi đó để Docker Desktop tự xử lý quyền ghi thư mục kết quả
+        user = ["--user", f"{os.getuid()}:{os.getgid()}"] if hasattr(os, "getuid") else []
+        args = compose("run", "--rm", "--no-deps", *user,
                        "-v", f"{directory}:/results", "-v", f"{token_file}:/tokens.json:ro", "-e", "TOKENS_FILE=/tokens.json", "-e", "BASE_URL=http://kong:8000",
                        "-e", "K6_RESULT_PATH=/results/result.json")
         for k, v in params.items():

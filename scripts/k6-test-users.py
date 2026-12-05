@@ -6,6 +6,8 @@ import json
 import os
 from pathlib import Path
 import secrets
+import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -19,7 +21,7 @@ REALM = os.environ.get("K6_REALM", "cgv-realm")
 def call(path, data=None, token=None, method="POST", content_type="application/json"):
     headers = {"Content-Type": content_type}
     if token:
-        headers["Authorization"] = "Bearer " + token
+        headers["Authorization"] = "Bearer " + str(token)
     request = urllib.request.Request(BASE + path, data=data, headers=headers, method=method)
     with urllib.request.urlopen(request, timeout=30) as response:
         return response.status, response.headers, response.read()
@@ -35,9 +37,25 @@ def oauth(realm, client, secret, **fields):
     return json.loads(body)["access_token"]
 
 
+class AdminToken:
+    """Token admin realm master mac dinh chi song 60s: tu xin lai truoc khi het han de tao/xoa ca nghin tai khoan."""
+    REFRESH_AFTER_SECONDS = 40
+
+    def __init__(self):
+        self._lock = threading.Lock()
+        self._token, self._issued = None, 0.0
+
+    def __str__(self):
+        with self._lock:
+            if self._token is None or time.monotonic() - self._issued > self.REFRESH_AFTER_SECONDS:
+                self._token = oauth("master", "admin-cli", None, grant_type="password",
+                                    username=os.environ["K6_ADMIN_USER"], password=os.environ["K6_ADMIN_PASSWORD"])
+                self._issued = time.monotonic()
+            return self._token
+
+
 def admin_token():
-    return oauth("master", "admin-cli", None, grant_type="password",
-                 username=os.environ["K6_ADMIN_USER"], password=os.environ["K6_ADMIN_PASSWORD"])
+    return AdminToken()
 
 
 def create_account(index, marker, admin, client_secret):
