@@ -16,10 +16,10 @@ BEGIN;
 -- ------------------------------------------------------------------------------
 INSERT INTO membership_tiers (code, name, min_spend, description, created_at, updated_at)
 VALUES
-    ('MEMBER', 'Thành viên Tiêu chuẩn', 0.00, 'Hạng mặc định khi đăng ký tài khoản CGV', NOW(), NOW()),
-    ('SILVER', 'Thành viên Bạc', 2000000.00, 'Chi tiêu từ 2 triệu/năm, tích 5% điểm thưởng', NOW(), NOW()),
-    ('GOLD', 'Thành viên Vàng', 5000000.00, 'Chi tiêu từ 5 triệu/năm, tích 7% điểm, miễn phí bắp nước sinh nhật', NOW(), NOW()),
-    ('PLATINUM', 'Thành viên Bạch Kim', 15000000.00, 'Chi tiêu từ 15 triệu/năm, tích 10% điểm, phòng chờ VIP & vé xem phim miễn phí', NOW(), NOW())
+    ('MEMBER', 'Thành viên Tiêu chuẩn', 0.00, 'Hạng mặc định khi đăng ký tài khoản. Dùng được các mã ưu đãi dành cho mọi khách hàng và cho thành viên.', NOW(), NOW()),
+    ('SILVER', 'Thành viên Bạc', 2000000.00, 'Dùng thêm được các mã ưu đãi dành cho hạng Bạc trở lên.', NOW(), NOW()),
+    ('GOLD', 'Thành viên Vàng', 5000000.00, 'Dùng thêm được các mã ưu đãi dành cho hạng Vàng trở lên.', NOW(), NOW()),
+    ('PLATINUM', 'Thành viên Bạch Kim', 15000000.00, 'Dùng được mọi mã ưu đãi theo hạng, kể cả mã dành riêng cho hạng Bạch Kim.', NOW(), NOW())
 ON CONFLICT (code) DO UPDATE
 SET name = EXCLUDED.name, min_spend = EXCLUDED.min_spend, description = EXCLUDED.description;
 
@@ -477,7 +477,7 @@ VALUES
         '31000000-0000-0000-0000-000000000004',
         'CGVPLATINUM',
         'Đặc quyền Bạch Kim - Giảm 100K',
-        'Giảm 100,000 VND khi đặt vé IMAX hoặc Gold Class cho khách hàng Platinum',
+        'Giảm 100,000 VND cho đơn hàng từ 250,000 VND, dành riêng cho thành viên hạng Bạch Kim',
         'FIXED',
         100000.00,
         NULL,
