@@ -21,6 +21,8 @@ public interface UserRepository extends JpaRepository<User, String> {
     @EntityGraph(attributePaths = {"membershipTier"})
     Optional<User> findByEmail(String email);
 
+    Optional<User> findFirstByEmailIgnoreCase(String email);
+
     boolean existsByEmail(String email);
 
     @EntityGraph(attributePaths = {"membershipTier"})

@@ -19,6 +19,7 @@ public class SecurityConfig {
             "/auth/register/init",
             "/auth/login",
             "/auth/register/verify",
+            "/auth/forgot-password/**",
             "/auth/refresh",
             "/auth/exchange-code",
             "/auth/social-sync",

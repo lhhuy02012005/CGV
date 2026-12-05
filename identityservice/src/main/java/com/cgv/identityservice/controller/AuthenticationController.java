@@ -2,13 +2,18 @@ package com.cgv.identityservice.controller;
 
 import com.cgv.commondto.dto.ApiResponse;
 import com.cgv.identityservice.dto.request.AuthenticationRequest;
+import com.cgv.identityservice.dto.request.ForgotPasswordInitRequest;
+import com.cgv.identityservice.dto.request.ForgotPasswordResetRequest;
+import com.cgv.identityservice.dto.request.ForgotPasswordVerifyRequest;
 import com.cgv.identityservice.dto.request.RefreshTokenRequest;
 import com.cgv.identityservice.dto.request.SocialSyncRequest;
 import com.cgv.identityservice.dto.request.UserRegistrationRequest;
 import com.cgv.identityservice.dto.request.VerifyOtpRequest;
 import com.cgv.identityservice.dto.response.AuthenticationResponse;
+import com.cgv.identityservice.dto.response.PasswordResetTokenResponse;
 import com.cgv.identityservice.dto.response.UserResponse;
 import com.cgv.identityservice.service.AuthenticationService;
+import com.cgv.identityservice.service.PasswordResetService;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +27,7 @@ import org.springframework.web.bind.annotation.*;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class AuthenticationController {
     AuthenticationService authenticationService;
+    PasswordResetService passwordResetService;
 
     @PostMapping("/login")
     public ApiResponse<AuthenticationResponse> login(@RequestBody @Valid AuthenticationRequest request) {
@@ -46,6 +52,33 @@ public class AuthenticationController {
                 .status(HttpStatus.OK.value())
                 .data(authenticationService.verifyAndRegister(request))
                 .message("Đăng ký tài khoản thành công!")
+                .build();
+    }
+
+    @PostMapping("/forgot-password/init")
+    public ApiResponse<Void> forgotPasswordInit(@RequestBody @Valid ForgotPasswordInitRequest request) {
+        passwordResetService.requestOtp(request);
+        return ApiResponse.<Void>builder()
+                .status(HttpStatus.OK.value())
+                .message("Nếu email đã đăng ký tài khoản, mã OTP sẽ được gửi tới hộp thư trong ít phút.")
+                .build();
+    }
+
+    @PostMapping("/forgot-password/verify")
+    public ApiResponse<PasswordResetTokenResponse> forgotPasswordVerify(@RequestBody @Valid ForgotPasswordVerifyRequest request) {
+        return ApiResponse.<PasswordResetTokenResponse>builder()
+                .status(HttpStatus.OK.value())
+                .data(passwordResetService.verifyOtp(request))
+                .message("Mã OTP hợp lệ.")
+                .build();
+    }
+
+    @PostMapping("/forgot-password/reset")
+    public ApiResponse<Void> forgotPasswordReset(@RequestBody @Valid ForgotPasswordResetRequest request) {
+        passwordResetService.resetPassword(request);
+        return ApiResponse.<Void>builder()
+                .status(HttpStatus.OK.value())
+                .message("Đặt lại mật khẩu thành công. Vui lòng đăng nhập bằng mật khẩu mới.")
                 .build();
     }
 
