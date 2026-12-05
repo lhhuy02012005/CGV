@@ -555,9 +555,12 @@ public class BookingServiceImpl implements BookingService {
     @Transactional(readOnly = true)
     @Cacheable(value = "dashboard:statistics")
     public DashboardStatisticsResponse getDashboardStatistics() {
-        Instant now = Instant.now();
-        Instant startOfToday = LocalDate.now().atStartOfDay(java.time.ZoneId.systemDefault()).toInstant();
-        Instant startOfWeek = LocalDate.now().minusDays(7).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant();
+        // Ngày theo giờ Việt Nam: container chạy UTC nên "hôm nay" theo giờ hệ thống lệch 7 tiếng.
+        java.time.ZoneId vietnam = java.time.ZoneId.of("Asia/Ho_Chi_Minh");
+        LocalDate today = LocalDate.now(vietnam);
+        Instant startOfToday = today.atStartOfDay(vietnam).toInstant();
+        // 7 ngày gần nhất tính cả hôm nay, khớp với biểu đồ bên dưới.
+        Instant startOfWeek = today.minusDays(6).atStartOfDay(vietnam).toInstant();
 
         List<BookingStatus> activePaidStatuses = List.of(BookingStatus.CONFIRMED, BookingStatus.USED);
 
@@ -580,15 +583,16 @@ public class BookingServiceImpl implements BookingService {
         }
 
         List<DashboardStatisticsResponse.DailyRevenueItem> weeklyRevenue = new ArrayList<>();
-        java.time.LocalDate today = java.time.LocalDate.now();
         String[] dayNames = {"CN", "T2", "T3", "T4", "T5", "T6", "T7"};
 
         for (int i = 6; i >= 0; i--) {
             java.time.LocalDate targetDate = today.minusDays(i);
-            Instant start = targetDate.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant();
+            Instant start = targetDate.atStartOfDay(vietnam).toInstant();
+            Instant end = targetDate.plusDays(1).atStartOfDay(vietnam).toInstant();
 
-            BigDecimal dayRev = bookingRepository.sumRevenueByStatusesAndCreatedAtAfter(activePaidStatuses, start);
-            long dayCount = bookingRepository.countBookingsByStatusesAndCreatedAtAfter(activePaidStatuses, start);
+            // Chỉ tính đơn tạo trong ngày đó (trước đây thiếu cận trên nên mỗi cột cộng dồn tới hiện tại).
+            BigDecimal dayRev = bookingRepository.sumRevenueByStatusesAndCreatedAtBetween(activePaidStatuses, start, end);
+            long dayCount = bookingRepository.countBookingsByStatusesAndCreatedAtBetween(activePaidStatuses, start, end);
 
             String dayLabel = dayNames[targetDate.getDayOfWeek().getValue() % 7];
             weeklyRevenue.add(com.cgv.bookingservice.dto.response.DashboardStatisticsResponse.DailyRevenueItem.builder()
