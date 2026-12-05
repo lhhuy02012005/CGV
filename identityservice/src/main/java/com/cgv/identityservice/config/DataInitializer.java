@@ -31,7 +31,7 @@ public class DataInitializer implements CommandLineRunner {
                     .code("MEMBER")
                     .name("Thành viên Tiêu chuẩn")
                     .minSpend(BigDecimal.ZERO)
-                    .description("Hạng thành viên tiêu chuẩn")
+                    .description("Hạng mặc định khi đăng ký tài khoản. Dùng được các mã ưu đãi dành cho mọi khách hàng và cho thành viên.")
                     .build());
             log.info("Created MemberShipTier: MEMBER");
         }
@@ -41,7 +41,7 @@ public class DataInitializer implements CommandLineRunner {
                     .code("SILVER")
                     .name("Thành viên Bạc")
                     .minSpend(BigDecimal.valueOf(2_000_000))
-                    .description("Chi tiêu từ 2 triệu/năm, tích 5% điểm thưởng")
+                    .description("Dùng thêm được các mã ưu đãi dành cho hạng Bạc trở lên.")
                     .build());
             log.info("Created MemberShipTier: SILVER");
         }
@@ -51,7 +51,7 @@ public class DataInitializer implements CommandLineRunner {
                     .code("GOLD")
                     .name("Thành viên Vàng")
                     .minSpend(BigDecimal.valueOf(5_000_000))
-                    .description("Chi tiêu từ 5 triệu/năm, tích 7% điểm, bắp nước sinh nhật")
+                    .description("Dùng thêm được các mã ưu đãi dành cho hạng Vàng trở lên.")
                     .build());
             log.info("Created MemberShipTier: GOLD");
         }
@@ -61,7 +61,7 @@ public class DataInitializer implements CommandLineRunner {
                     .code("PLATINUM")
                     .name("Thành viên Bạch Kim")
                     .minSpend(BigDecimal.valueOf(15_000_000))
-                    .description("Chi tiêu từ 15 triệu/năm, tích 10% điểm, phòng chờ VIP")
+                    .description("Dùng được mọi mã ưu đãi theo hạng, kể cả mã dành riêng cho hạng Bạch Kim.")
                     .build());
             log.info("Created MemberShipTier: PLATINUM");
         }
