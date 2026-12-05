@@ -80,6 +80,32 @@ public class BrevoService implements EmailService {
     }
 
     @Override
+    public void sendPasswordResetOtp(String toEmail, String otp, String subject) {
+        SendSmtpEmailSender sender = new SendSmtpEmailSender();
+        sender.setName(senderName);
+        sender.setEmail(senderEmail);
+        SendSmtpEmailTo to = new SendSmtpEmailTo();
+        to.setEmail(toEmail);
+
+        SendSmtpEmail message = new SendSmtpEmail();
+        message.setSender(sender);
+        message.setTo(List.of(to));
+        message.setSubject(subject);
+        message.setHtmlContent("<p>Bạn vừa yêu cầu đặt lại mật khẩu tài khoản CGV.</p>"
+                + "<p>Mã xác thực của bạn: <strong style=\"font-size:22px;letter-spacing:4px\">" + escape(otp) + "</strong></p>"
+                + "<p>Mã có hiệu lực trong " + otpExpiry + " phút. Không chia sẻ mã này với bất kỳ ai.</p>"
+                + "<p>Nếu bạn không yêu cầu, hãy bỏ qua email này; mật khẩu của bạn sẽ không thay đổi.</p>");
+        try {
+            new TransactionalEmailsApi().sendTransacEmail(message);
+            log.info("Đã gửi OTP đặt lại mật khẩu tới {}", toEmail);
+        } catch (Exception e) {
+            // Không ghi OTP ra log: ai đọc được log sẽ chiếm được tài khoản.
+            log.error("Lỗi gửi email đặt lại mật khẩu qua Brevo: {}", e.getMessage());
+            throw new RuntimeException("Gửi email đặt lại mật khẩu thất bại!", e);
+        }
+    }
+
+    @Override
     public void sendTicket(BookingConfirmedEvent booking) {
         if (booking.getBookingId() == null || booking.getUserEmail() == null || booking.getUserEmail().isBlank()) {
             throw new IllegalArgumentException("Thiếu mã vé hoặc email nhận vé");

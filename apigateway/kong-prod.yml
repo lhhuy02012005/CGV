@@ -36,6 +36,16 @@ services:
               minute: 10
               policy: local
               fault_tolerant: true
+      - name: identity-forgot-password-route
+        paths:
+          - /api/v1/auth/forgot-password
+        strip_path: false
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 10         # Chống spam email OTP và dò mã đặt lại mật khẩu
+              policy: local
+              fault_tolerant: true
 
   # 2. Booking Service (Đặt vé, Giữ ghế, Soát vé QR, SSE Realtime)
   - name: booking-service

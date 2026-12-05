@@ -32,6 +32,16 @@ services:
               minute: 5          # Giới hạn tối đa 5 request mỗi phút cho API này
               policy: local
               fault_tolerant: true
+      - name: identity-forgot-password-route
+        paths:
+          - /api/v1/auth/forgot-password
+        strip_path: false
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 10         # Chống spam email OTP và dò mã đặt lại mật khẩu
+              policy: local
+              fault_tolerant: true
 
   - name: booking-service
     url: http://booking-service:8082

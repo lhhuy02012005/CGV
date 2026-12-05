@@ -25,7 +25,12 @@ public class NotificationConsumer {
     public void handleNotification(NotificationEvent event , Acknowledgment ack) {
         log.info("Nhận được event gửi OTP tới email: {}", event.getEmail());
         try {
-            emailService.sendOtpEmail(event.getEmail(),event.getOtp());
+            // subject chỉ được đặt cho OTP đặt lại mật khẩu; OTP đăng ký vẫn dùng template Brevo cũ.
+            if (event.getSubject() != null && !event.getSubject().isBlank()) {
+                emailService.sendPasswordResetOtp(event.getEmail(), event.getOtp(), event.getSubject());
+            } else {
+                emailService.sendOtpEmail(event.getEmail(), event.getOtp());
+            }
             ack.acknowledge();
             log.info("Đã xử lý thành công và commit offset cho email: {}", event.getEmail());
         }catch (Exception e){
