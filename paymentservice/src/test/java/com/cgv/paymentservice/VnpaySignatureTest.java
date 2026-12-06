@@ -27,4 +27,12 @@ class VnpaySignatureTest {
         fields.remove("vnp_SecureHash");
         assertFalse(payment.validateVnpayCallback(request));
     }
+
+    @Test void missingSecretFailsLoudlyInsteadOfSigningWithEmptyHash() {
+        VnpayConfig config = new VnpayConfig();
+        config.setSecretKey("");
+        IllegalStateException ex = assertThrows(IllegalStateException.class,
+                () -> config.hashAllFields(Map.of("vnp_TxnRef", "fixture-1")));
+        assertTrue(ex.getMessage().contains("VNPAY_SECRECTKEY"));
+    }
 }

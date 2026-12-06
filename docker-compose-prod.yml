@@ -103,6 +103,7 @@ services:
     ports:
       - "8081:8081"
     environment:
+      CLIENT_SERECT: ${CLIENT_SERECT:?Thiếu CLIENT_SERECT (client secret CGV_App trên Keycloak prod)}
       JAVA_OPTS: "-Xms128m -Xmx200m -XX:+UseSerialGC -XX:MaxMetaspaceSize=128m"
       SPRING_DATASOURCE_URL: jdbc:postgresql://${RDS_ENDPOINT:-postgres}:5432/cgv
       SPRING_DATASOURCE_USERNAME: ${DB_USERNAME:-postgres}
@@ -184,6 +185,8 @@ services:
       SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD:-}
       SPRING_KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS:-kafka-broker-1:9092,kafka-broker-2:9094}
       VNPAY_RETURN_URL: ${VNPAY_RETURN_URL:-http://localhost:5173/payment-result}
+      VNPAY_TMNCODE: ${VNPAY_TMNCODE:?Thiếu VNPAY_TMNCODE (Terminal ID merchant VNPay)}
+      VNPAY_SECRECTKEY: ${VNPAY_SECRECTKEY:?Thiếu VNPAY_SECRECTKEY (Hash Secret merchant VNPay)}
     networks:
       - cgv-prod-net
 

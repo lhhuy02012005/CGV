@@ -42,6 +42,14 @@ public class VnpayConfig {
     private String vnpReturnUrl;
     private String orderType = "other";
 
+    @jakarta.annotation.PostConstruct
+    void warnIfSecretMissing() {
+        if (secretKey == null || secretKey.isBlank()) {
+            org.slf4j.LoggerFactory.getLogger(VnpayConfig.class)
+                    .error("VNPAY_SECRECTKEY trống: tạo/xác minh thanh toán VNPay sẽ bị từ chối cho tới khi cấu hình");
+        }
+    }
+
     // ===================== UTIL METHODS =====================
 
     public String md5(String message) {
@@ -103,6 +111,11 @@ public class VnpayConfig {
 
 
     public String hmacSHA512(final String key, final String data) {
+        // Thiếu secret thì chữ ký rỗng, VNPay từ chối mọi giao dịch mà không rõ lý do: báo lỗi cấu hình ngay.
+        if (key == null || key.isBlank()) {
+            throw new IllegalStateException(
+                    "Chưa cấu hình VNPAY_SECRECTKEY (Hash Secret của merchant VNPay) cho PaymentService");
+        }
         try {
 
             if (key == null || data == null) {

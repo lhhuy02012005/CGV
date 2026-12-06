@@ -138,7 +138,7 @@ keycloak:
   auth-server-url: ${KEYCLOAK_URL:http://localhost:8180}
   realm: ${REALM:cgv-realm}
   client-id: ${CLIENT_ID:CGV_App}
-  client-secret: ${CLIENT_SERECT:2doTmSyizJFxCmngTmi0XrJQ6ksr4uV5}
+  client-secret: ${CLIENT_SERECT:}
 
 logging:
   level:
