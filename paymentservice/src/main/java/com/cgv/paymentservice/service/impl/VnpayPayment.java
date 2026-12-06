@@ -200,8 +200,19 @@ public class VnpayPayment implements PaymentService {
             return true;
         }
 
-        if (payment.getStatus() != PaymentStatus.PENDING) { return false; }
         boolean isSuccess = "00".equals(vnp_ResponseCode);
+        if (payment.getStatus() == PaymentStatus.FAILED && isSuccess) {
+            // Giao dịch đã bị đóng (đối soát hoặc admin chuyển tay) nhưng VNPay vẫn báo đã thu tiền:
+            // ghế có thể đã nhả cho người khác, nên không xác nhận vé mà đánh dấu cần hoàn tiền.
+            payment.setStatus(PaymentStatus.REFUND_PENDING);
+            payment.setPaidAt(Instant.now());
+            payment.setRaw("VNPAY_TRANS_NO:" + vnp_TransactionNo);
+            paymentRepository.save(payment);
+            log.error("PAYMENT_REQUIRES_REFUND (late success on FAILED) booking={} transaction={}",
+                    payment.getBookingId(), vnp_TxnRef);
+            return false;
+        }
+        if (payment.getStatus() != PaymentStatus.PENDING) { return false; }
         if (isSuccess && !bookingPaymentAccess.lockAndCheckBooking(payment.getBookingId(), payment.getAmount())) {
             payment.setStatus(PaymentStatus.REFUND_PENDING);
             payment.setPaidAt(Instant.now());
