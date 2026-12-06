@@ -38,7 +38,8 @@ data:
   AWS_BUCKET_NAME: "cgv-cinema-media-bucket"
 
   # Cấu hình cổng thanh toán VNPay
-  VNPAY_TMNCODE: "3DGV00B5"
+  # Terminal ID merchant sandbox của nhóm; Hash Secret nằm trong cgv-global-secrets (VNPAY_HASH_SECRET)
+  VNPAY_TMNCODE: "UUQHI668"
   VNPAY_RETURN_URL: "https://cgvfeuser.vercel.app/payment/vnpay-return"
 
   # Cấu hình Email Brevo cho Notification Service
