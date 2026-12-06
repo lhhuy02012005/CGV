@@ -99,7 +99,7 @@ class PaymentCallbackIntegrationTest {
             assertEquals(0, outbox.count());
         }
     }
-    @Test void failedCallbackCreatesOneFailureEventAndCannotBecomeSuccessLater() {
+    @Test void lateSuccessAfterFailureIssuesNoTicketButIsFlaggedForRefund() {
         Payment payment = payment(); HttpServletRequest req = request(payment);
         when(req.getParameter("vnp_ResponseCode")).thenReturn("24");
         when(req.getParameter("vnp_TransactionStatus")).thenReturn("02");
@@ -110,7 +110,8 @@ class PaymentCallbackIntegrationTest {
         when(req.getParameter("vnp_TransactionStatus")).thenReturn("00");
         assertFalse(service.callback(req));
         assertEquals(1, outbox.count());
-        assertEquals(PaymentStatus.FAILED, payments.findById(payment.getId()).orElseThrow().getStatus());
+        // VNPay báo đã thu tiền cho giao dịch đã đóng: không xuất vé, nhưng phải hoàn tiền cho khách
+        assertEquals(PaymentStatus.REFUND_PENDING, payments.findById(payment.getId()).orElseThrow().getStatus());
     }
     @Test void duplicateSuccessCallbackDoesNotPublishSecondEvent() {
         Payment payment = payment(); HttpServletRequest req = request(payment);

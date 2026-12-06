@@ -177,6 +177,68 @@ class PaymentAdminServiceTest {
         assertEquals(PaymentStatus.PENDING, payment.getStatus());
     }
 
+    @Test void adminCanFailExpiredPendingPaymentWhenVnpayCannotAnswer() {
+        payment.setStatus(PaymentStatus.PENDING);
+        when(bookingAccess.paymentDeadline(bookingId)).thenReturn(Instant.now().minusSeconds(600));
+        // Merchant sandbox: querydr trả 99 cho mọi yêu cầu nên đối soát tự động không kết luận được
+        when(client.queryTransaction(any(), any())).thenReturn(gateway(Map.of(
+                "vnp_ResponseCode", "99", "vnp_Message", "Unexpected error"), true));
+
+        PaymentAdminResponse result = service.markFailedManually(
+                payment.getId(), "Đã kiểm tra Merchant Admin, khách chưa trả tiền", "admin1", "127.0.0.1");
+
+        assertEquals(PaymentStatus.FAILED, payment.getStatus());
+        assertEquals(PaymentStatus.FAILED, result.getStatus());
+        String log = payment.getPaymentLogs().get(payment.getPaymentLogs().size() - 1).getDescription();
+        assertTrue(log.startsWith("MANUAL FAIL bởi admin1"), log);
+        assertTrue(log.contains("mã 99"), log);
+    }
+
+    @Test void adminCanFailExpiredPendingPaymentWhenVnpayQueryThrows() {
+        payment.setStatus(PaymentStatus.PENDING);
+        when(bookingAccess.paymentDeadline(bookingId)).thenReturn(Instant.now().minusSeconds(600));
+        when(client.queryTransaction(any(), any())).thenThrow(new IllegalStateException("timeout"));
+
+        service.markFailedManually(payment.getId(), "VNPay không phản hồi, đã kiểm tra tay", "admin1", null);
+        assertEquals(PaymentStatus.FAILED, payment.getStatus());
+    }
+
+    @Test void adminCannotFailPaymentInsidePaymentWindow() {
+        payment.setStatus(PaymentStatus.PENDING);
+        // Hạn thanh toán vừa qua 30 giây, chưa hết 2 phút chờ: khách có thể vẫn đang nhập OTP
+        when(bookingAccess.paymentDeadline(bookingId)).thenReturn(Instant.now().minusSeconds(30));
+
+        assertThrows(BusinessException.class, () -> service.markFailedManually(
+                payment.getId(), "Khách báo đã đóng trang thanh toán", "admin1", null));
+        assertEquals(PaymentStatus.PENDING, payment.getStatus());
+        verify(client, never()).queryTransaction(any(), any());
+    }
+
+    @Test void adminCannotFailPaymentThatVnpayConfirmsPaid() {
+        payment.setStatus(PaymentStatus.PENDING);
+        when(bookingAccess.paymentDeadline(bookingId)).thenReturn(Instant.now().minusSeconds(600));
+        when(client.queryTransaction(any(), any())).thenReturn(gateway(Map.of(
+                "vnp_ResponseCode", "00", "vnp_TransactionStatus", "00", "vnp_Amount", "11000000"), true));
+
+        assertThrows(BusinessException.class, () -> service.markFailedManually(
+                payment.getId(), "Đã kiểm tra Merchant Admin, khách chưa trả tiền", "admin1", null));
+        assertEquals(PaymentStatus.PENDING, payment.getStatus());
+    }
+
+    @Test void adminCannotFailNonPendingPaymentOrWithoutReason() {
+        // payment mặc định là SUCCESS
+        assertThrows(BusinessException.class, () -> service.markFailedManually(
+                payment.getId(), "Đã kiểm tra Merchant Admin, khách chưa trả tiền", "admin1", null));
+        assertEquals(PaymentStatus.SUCCESS, payment.getStatus());
+
+        payment.setStatus(PaymentStatus.PENDING);
+        when(bookingAccess.paymentDeadline(bookingId)).thenReturn(Instant.now().minusSeconds(600));
+        assertThrows(BusinessException.class, () -> service.markFailedManually(payment.getId(), "  ngắn ", "admin1", null));
+        assertThrows(BusinessException.class, () -> service.markFailedManually(payment.getId(), null, "admin1", null));
+        assertEquals(PaymentStatus.PENDING, payment.getStatus());
+        verify(client, never()).queryTransaction(any(), any());
+    }
+
     @Test void transactionDateComesFromTxnRefTimestampInVietnamTime() {
         // 1795000000000 ms = 2026-11-18T11:06:40Z = 18:06:40 giờ VN
         assertEquals("20261118180640", VnpayMerchantClient.transactionDate(payment));

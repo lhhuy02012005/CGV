@@ -69,6 +69,33 @@ public class PaymentAdminController {
                 .build();
     }
 
+    /** Lý do admin chuyển tay giao dịch sang thất bại (ghi vào lịch sử giao dịch). */
+    public record MarkFailedRequest(String reason) {}
+
+    /** 21.3.1: Chuyển tay giao dịch VNPay quá hạn sang thất bại khi đối soát tự động không kết luận được. */
+    @PostMapping("/{paymentId}/mark-failed")
+    @PreAuthorize("hasAnyAuthority('ticket:refund', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
+    public ApiResponse<PaymentAdminResponse> markFailed(
+            @PathVariable UUID paymentId,
+            @RequestBody(required = false) MarkFailedRequest body,
+            @AuthenticationPrincipal Jwt jwt,
+            HttpServletRequest request
+    ) {
+        PaymentAdminResponse result = paymentAdminService.markFailedManually(
+                paymentId, body == null ? null : body.reason(), actorOf(jwt), VnpayConfig.getIpAddress(request));
+        return ApiResponse.<PaymentAdminResponse>builder()
+                .status(200)
+                .message("Đã chuyển giao dịch sang thất bại; ghế của đơn sẽ được nhả trong khoảng 30 giây")
+                .data(result)
+                .build();
+    }
+
+    private static String actorOf(Jwt jwt) {
+        if (jwt == null) return null;
+        String username = jwt.getClaimAsString("preferred_username");
+        return username != null ? username : jwt.getSubject();
+    }
+
     /** 15.3: Hoàn tiền qua VNPay cho đơn vé (gọi trước khi hủy vé ở booking-service). */
     @PostMapping("/refund/booking/{bookingId}")
     @PreAuthorize("hasAnyAuthority('ticket:refund', 'CINEMA_MANAGER', 'SUPER_ADMIN')")
@@ -77,9 +104,7 @@ public class PaymentAdminController {
             @AuthenticationPrincipal Jwt jwt,
             HttpServletRequest request
     ) {
-        String actor = jwt == null ? null : (jwt.getClaimAsString("preferred_username") != null
-                ? jwt.getClaimAsString("preferred_username") : jwt.getSubject());
-        PaymentAdminResponse result = paymentAdminService.refundByBooking(bookingId, actor, VnpayConfig.getIpAddress(request));
+        PaymentAdminResponse result = paymentAdminService.refundByBooking(bookingId, actorOf(jwt), VnpayConfig.getIpAddress(request));
         return ApiResponse.<PaymentAdminResponse>builder()
                 .status(200)
                 .message(result == null

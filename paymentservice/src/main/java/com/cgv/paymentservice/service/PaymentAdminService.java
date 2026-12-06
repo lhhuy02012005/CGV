@@ -173,6 +173,59 @@ public class PaymentAdminService {
     }
 
     /**
+     * Admin chuyển tay giao dịch VNPay đang PENDING sang FAILED để BookingService nhả ghế.
+     * Dùng khi đối soát tự động không kết luận được (querydr của merchant sandbox luôn trả 99) và admin
+     * đã kiểm tra trên Merchant Admin của VNPay rằng khách chưa bị trừ tiền.
+     * Chỉ cho phép sau hạn thanh toán + {@link #EXPIRY_GRACE} (VNPay không còn nhận tiền cho giao dịch),
+     * và từ chối nếu VNPay vẫn trả lời được rằng giao dịch đã thành công.
+     */
+    @Transactional
+    public PaymentAdminResponse markFailedManually(UUID paymentId, String reason, String actor, String ipAddress) {
+        String trimmedReason = reason == null ? "" : reason.trim();
+        if (trimmedReason.length() < 10 || trimmedReason.length() > 500) {
+            throw new BusinessException(ErrorCode.BAD_REQUEST, "Lý do phải dài từ 10 đến 500 ký tự");
+        }
+        Payment payment = paymentRepository.findByIdForUpdate(paymentId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.NOT_EXISTED, "Không tìm thấy giao dịch: " + paymentId));
+        requireVnpay(payment);
+        if (payment.getStatus() != PaymentStatus.PENDING) {
+            throw new BusinessException(ErrorCode.INVALID_OPERATION,
+                    "Chỉ đánh dấu thất bại được giao dịch đang chờ (PENDING); trạng thái hiện tại: " + payment.getStatus());
+        }
+        if (!paymentWindowClosed(payment.getBookingId(), Instant.now())) {
+            throw new BusinessException(ErrorCode.INVALID_OPERATION,
+                    "Đơn chưa quá hạn thanh toán " + EXPIRY_GRACE.toMinutes() + " phút; khách vẫn có thể đang thanh toán trên VNPay");
+        }
+
+        boolean gatewaySaysPaid = false;
+        String gatewayNote;
+        String rawResponse = null;
+        try {
+            VnpayMerchantClient.GatewayResult result = vnpayMerchantClient.queryTransaction(payment, ipAddress);
+            String code = result.get("vnp_ResponseCode");
+            String txnStatus = result.get("vnp_TransactionStatus");
+            gatewaySaysPaid = result.signatureValid() && "00".equals(code) && "00".equals(txnStatus);
+            gatewayNote = "VNPay trả mã " + code
+                    + (txnStatus == null || txnStatus.isBlank() ? "" : ", trạng thái " + describeTxnStatus(txnStatus));
+            rawResponse = result.responseJson();
+        } catch (RuntimeException e) {
+            gatewayNote = "không truy vấn được VNPay: " + e.getMessage();
+        }
+        if (gatewaySaysPaid) {
+            throw new BusinessException(ErrorCode.INVALID_OPERATION,
+                    "VNPay xác nhận giao dịch đã thanh toán thành công; không thể đánh dấu thất bại");
+        }
+
+        payment.setStatus(PaymentStatus.FAILED);
+        addLog(payment, "MANUAL FAIL bởi " + (actor == null ? "admin" : actor) + " - " + trimmedReason
+                + " (" + gatewayNote + ")", rawResponse, ipAddress);
+        Payment saved = paymentRepository.save(payment);
+        log.warn("Admin {} chuyển giao dịch {} của đơn {} sang FAILED: {}",
+                actor, payment.getTransactionId(), payment.getBookingId(), trimmedReason);
+        return toResponse(saved, true);
+    }
+
+    /**
      * Hoàn tiền giao dịch mới nhất của đơn qua VNPay. Trả về null nếu đơn không có giao dịch trực tuyến
      * (VD: đơn 0đ nhờ voucher) để FE tiếp tục hủy vé.
      */
