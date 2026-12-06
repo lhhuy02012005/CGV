@@ -73,8 +73,15 @@ spec:
               value: "REDACTED"
             - name: GOOGLE_CLIENT_SECRET
               value: "REDACTED"
-              value: "REDACTED"
-              value: "REDACTED"
+            # 8. Biến cho realm import (keycloak-realm-config.yml): secret client CGV_App và URL frontend
+            #    KEYCLOAK_CLIENT_SECRET phải trùng CLIENT_SERECT mà identity-service dùng
+            - name: KEYCLOAK_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: cgv-global-secrets
+                  key: CLIENT_SERECT
+            - name: FRONTEND_URL
+              value: "https://cgvfeuser.vercel.app"
           ports:
             - name: http
               containerPort: 8080
