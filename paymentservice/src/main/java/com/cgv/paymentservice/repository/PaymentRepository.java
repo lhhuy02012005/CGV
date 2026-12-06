@@ -16,7 +16,7 @@ public interface PaymentRepository extends JpaRepository<Payment, UUID>,
     Optional<Payment> findByTransactionIdForUpdate(@org.springframework.data.repository.query.Param("transactionId") String transactionId);
     Optional<Payment> findFirstByBookingIdOrderByCreatedAtDesc(UUID bookingId);
 
-    java.util.List<Payment> findTop20ByProviderAndStatusAndCreatedAtBeforeOrderByCreatedAtAsc(
+    java.util.List<Payment> findTop100ByProviderAndStatusAndCreatedAtBeforeOrderByCreatedAtAsc(
             String provider, com.cgv.paymentservice.enums.PaymentStatus status, java.time.Instant createdBefore);
 
     @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
