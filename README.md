@@ -147,6 +147,8 @@ python3 scripts/demo.py init
 
 Lệnh tạo **`.env.demo`** từ `.env.demo.example`, dùng tài khoản PostgreSQL local trong Compose và lấy client secret của `CGV_App` từ realm JSON local để đồng bộ cấu hình. Lệnh giữ nguyên `.env` hiện có và không in secret. Nếu `.env.demo` đã tồn tại, nó được giữ lại.
 
+Repo không còn chứa sẵn Hash Secret của VNPay hay key Brevo. Muốn thử thanh toán, điền `VNPAY_TMNCODE` và `VNPAY_SECRECTKEY` (Terminal ID và Hash Secret trong email VNPay sandbox gửi khi đăng ký merchant test) vào `.env.demo`; thiếu secret thì PaymentService ghi lỗi lúc khởi động và từ chối tạo giao dịch. Muốn gửi email OTP/vé, điền `BREVO_API_KEY` và `EMAIL` (sender đã xác minh trong Brevo); `BREVO_TEMPLATE_ID=0` dùng nội dung email có sẵn, không cần tạo template.
+
 Các lệnh `demo.py` gọi Compose với `--env-file .env.demo`. Tệp này dành cho demo local, không đưa vào gói bàn giao. Không cần chép thông tin tài khoản dịch vụ ngoài vào để chạy giữ ghế.
 
 ## 4. Build và khởi động

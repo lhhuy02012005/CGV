@@ -59,7 +59,8 @@ spring:
 
 brevo:
   expiry-time: ${EXPIRY_TIME:5}
-  template-id: 2
+  # 0 = dùng nội dung HTML có sẵn; đặt ID template Brevo (có tham số OTP_CODE, EXPIRE_MINUTES) nếu muốn
+  template-id: ${BREVO_TEMPLATE_ID:0}
   api-key: ${BREVO_API_KEY}
   sender:
     name: "CGV Cinemas"

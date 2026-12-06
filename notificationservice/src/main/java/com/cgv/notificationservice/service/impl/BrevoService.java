@@ -36,7 +36,8 @@ public class BrevoService implements EmailService {
     @Value("${brevo.api-key}") String apiKey;
     @Value("${brevo.sender.name}") String senderName;
     @Value("${brevo.sender.email}") String senderEmail;
-    @Value("${brevo.template-id}") Long templateId;
+    /** 0 hoặc bỏ trống: gửi OTP đăng ký bằng nội dung HTML có sẵn, không cần tạo template trên Brevo. */
+    @Value("${brevo.template-id:0}") Long templateId;
     @Value("${brevo.expiry-time}") int otpExpiry;
 
     @PostConstruct
@@ -44,7 +45,11 @@ public class BrevoService implements EmailService {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         ApiKeyAuth apiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("api-key");
         apiKeyAuth.setApiKey(apiKey);
-        log.info("Brevo Service initialized with Template ID: {}", templateId);
+        if (apiKey == null || apiKey.isBlank()) {
+            log.warn("BREVO_API_KEY trống: email OTP và vé điện tử sẽ không gửi được");
+        }
+        log.info("Brevo Service initialized, OTP đăng ký dùng {}",
+                usesTemplate() ? "template " + templateId : "nội dung HTML có sẵn");
     }
 
     @Override
@@ -64,17 +69,24 @@ public class BrevoService implements EmailService {
         params.put("EXPIRE_MINUTES", otpExpiry);
 
         SendSmtpEmail sendSmtpEmail = new SendSmtpEmail();
-        sendSmtpEmail.setTemplateId(templateId);
         sendSmtpEmail.setSender(sender);
         sendSmtpEmail.setTo(Collections.singletonList(to));
-        sendSmtpEmail.setParams(params);
+        if (usesTemplate()) {
+            sendSmtpEmail.setTemplateId(templateId);
+            sendSmtpEmail.setParams(params);
+        } else {
+            sendSmtpEmail.setSubject("CGV - Mã xác thực đăng ký tài khoản");
+            sendSmtpEmail.setHtmlContent("<p>Cảm ơn bạn đã đăng ký tài khoản CGV.</p>"
+                    + "<p>Mã xác thực của bạn: <strong style=\"font-size:22px;letter-spacing:4px\">" + escape(otp) + "</strong></p>"
+                    + "<p>Mã có hiệu lực trong " + otpExpiry + " phút. Không chia sẻ mã này với bất kỳ ai.</p>");
+        }
 
         try {
             apiInstance.sendTransacEmail(sendSmtpEmail);
-            log.info("Email OTP đã được gửi tới {} qua Brevo Template {}", toEmail, templateId);
+            log.info("Email OTP đăng ký đã được gửi tới {}", toEmail);
         }catch (Exception e) {
+            // Không ghi OTP ra log: ai đọc được log sẽ dùng được mã để tạo tài khoản bằng email người khác.
             log.error("Lỗi gửi Email Brevo: {}", e.getMessage());
-            log.info("OTP dự phòng: {}", otp);
             throw new RuntimeException("Gửi Email qua Brevo thất bại!", e);
         }
     }
@@ -141,6 +153,10 @@ public class BrevoService implements EmailService {
         } catch (Exception exception) {
             throw new IllegalStateException("Không thể gửi vé điện tử cho đơn " + booking.getBookingId(), exception);
         }
+    }
+
+    private boolean usesTemplate() {
+        return templateId != null && templateId > 0;
     }
 
     private static String escape(String value) {

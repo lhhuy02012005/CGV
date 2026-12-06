@@ -330,7 +330,7 @@ services:
       KAFKA_BOOTSTRAP_SERVERS: cgv-kafka-1:19092,cgv-kafka-2:19092,cgv-kafka-3:19092
       KEYCLOAK_URL: http://keycloak:8080
       CLIENT_ID: ${CLIENT_ID:-CGV_App}
-      CLIENT_SERECT: ${CLIENT_SERECT:-2doTmSyizJFxCmngTmi0XrJQ6ksr4uV5}
+      CLIENT_SERECT: ${CLIENT_SERECT:-}
       REALM: ${REALM:-cgv-realm}
       BREVO_API_KEY: ${BREVO_API_KEY:-}
       EMAIL: ${EMAIL:-}
@@ -369,6 +369,7 @@ services:
       KAFKA_BOOTSTRAP_SERVERS: cgv-kafka-1:19092,cgv-kafka-2:19092,cgv-kafka-3:19092
       BREVO_API_KEY: ${BREVO_API_KEY:-}
       EMAIL: ${EMAIL:-}
+      BREVO_TEMPLATE_ID: ${BREVO_TEMPLATE_ID:-0}
       EXPIRY_TIME: ${EXPIRY_TIME:-5}
     depends_on:
       postgres:
@@ -522,7 +523,7 @@ services:
       KEYCLOAK_URL: http://keycloak:8080
       REALM: ${REALM:-cgv-realm}
       VNPAY_TMNCODE: ${VNPAY_TMNCODE:-CGVTEST1}
-      VNPAY_SECRECTKEY: ${VNPAY_SECRECTKEY:-RAI8NW2N2VY4ENY5ALOMCH4KX9Z5S54M}
+      VNPAY_SECRECTKEY: ${VNPAY_SECRECTKEY:-}
       VNPAY_RETURN_URL: ${VNPAY_RETURN_URL:-http://localhost:5173/payment/vnpay-return}
     depends_on:
       postgres:
