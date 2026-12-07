@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.*;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UserController {
     UserService userService;
+    com.cgv.identityservice.service.PasswordResetService passwordResetService;
 
     private String getUserId(Jwt jwt) {
         if (jwt == null || jwt.getSubject() == null) {
@@ -100,6 +101,38 @@ public class UserController {
                 .status(HttpStatus.OK.value())
                 .data(userService.getMyProfile(userId))
                 .message("Thông tin tài khoản cá nhân")
+                .build();
+    }
+
+    @GetMapping("/me/password-status")
+    public ApiResponse<com.cgv.identityservice.dto.response.PasswordStatusResponse> getMyPasswordStatus(
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        return ApiResponse.<com.cgv.identityservice.dto.response.PasswordStatusResponse>builder()
+                .status(HttpStatus.OK.value())
+                .data(passwordResetService.getPasswordStatus(getUserId(jwt)))
+                .message("Trạng thái mật khẩu của tài khoản")
+                .build();
+    }
+
+    @PostMapping("/me/password/otp")
+    public ApiResponse<Void> requestSetPasswordOtp(@AuthenticationPrincipal Jwt jwt) {
+        passwordResetService.requestSetPasswordOtp(getUserId(jwt));
+        return ApiResponse.<Void>builder()
+                .status(HttpStatus.OK.value())
+                .message("Đã gửi mã xác nhận tới email của bạn")
+                .build();
+    }
+
+    @PostMapping("/me/password")
+    public ApiResponse<Void> setMyPassword(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestBody @Valid com.cgv.identityservice.dto.request.SetPasswordRequest request
+    ) {
+        passwordResetService.setInitialPassword(getUserId(jwt), request);
+        return ApiResponse.<Void>builder()
+                .status(HttpStatus.OK.value())
+                .message("Tạo mật khẩu thành công")
                 .build();
     }
 

@@ -14,4 +14,13 @@ public interface PasswordResetService {
 
     /** Đặt mật khẩu mới trên Keycloak và đăng xuất mọi phiên cũ. */
     void resetPassword(ForgotPasswordResetRequest request);
+
+    /** Tài khoản đã có mật khẩu chưa và đã liên kết những nhà cung cấp đăng nhập nào. */
+    com.cgv.identityservice.dto.response.PasswordStatusResponse getPasswordStatus(String userId);
+
+    /** Gửi OTP về email của tài khoản đang đăng nhập để tạo mật khẩu (chỉ khi chưa có mật khẩu). */
+    void requestSetPasswordOtp(String userId);
+
+    /** Tạo mật khẩu lần đầu sau khi xác minh OTP; không đăng xuất phiên hiện tại. */
+    void setInitialPassword(String userId, com.cgv.identityservice.dto.request.SetPasswordRequest request);
 }

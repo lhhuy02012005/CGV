@@ -27,6 +27,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.time.Duration;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
@@ -176,6 +177,60 @@ public class PasswordResetServiceImpl implements PasswordResetService {
             log.warn("Không đăng xuất được các phiên cũ của user {}: {}", user.getId(), e.getMessage());
         }
         log.info("User {} đã đặt lại mật khẩu", user.getId());
+    }
+
+    @Override
+    public com.cgv.identityservice.dto.response.PasswordStatusResponse getPasswordStatus(String userId) {
+        String token = adminToken();
+        List<String> providers = keycloakClient.getFederatedIdentities(token, realm, userId).stream()
+                .map(identity -> String.valueOf(identity.get("identityProvider")))
+                .toList();
+        return com.cgv.identityservice.dto.response.PasswordStatusResponse.builder()
+                .hasPassword(hasPassword(token, userId))
+                .linkedProviders(providers)
+                .build();
+    }
+
+    @Override
+    public void requestSetPasswordOtp(String userId) {
+        User user = userWithoutPassword(userId, adminToken());
+        requestOtp(ForgotPasswordInitRequest.builder().email(user.getEmail()).build());
+    }
+
+    @Override
+    public void setInitialPassword(String userId, com.cgv.identityservice.dto.request.SetPasswordRequest request) {
+        String token = adminToken();
+        User user = userWithoutPassword(userId, token);
+        String email = normalize(user.getEmail());
+
+        // Dùng lại kiểm tra OTP của luồng quên mật khẩu (giới hạn số lần sai, hết hạn 5 phút)
+        verifyOtp(ForgotPasswordVerifyRequest.builder().email(email).otp(request.getOtp()).build());
+        redisTemplate.delete(TOKEN_KEY_PREFIX + email);
+
+        try {
+            keycloakClient.resetPassword(token, realm, userId, Map.of(
+                    "type", "password", "value", request.getNewPassword(), "temporary", false));
+        } catch (FeignException e) {
+            log.warn("Keycloak từ chối mật khẩu mới cho user {}: HTTP {}", userId, e.status());
+            throw new BusinessException(ErrorCode.BAD_REQUEST, "Mật khẩu mới không đạt chính sách bảo mật của hệ thống");
+        }
+        // Không đăng xuất: người dùng đang tự thao tác trong phiên đăng nhập của mình.
+        log.info("User {} đã tạo mật khẩu lần đầu", userId);
+    }
+
+    private User userWithoutPassword(String userId, String adminToken) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.NOT_EXISTED, "Không tìm thấy tài khoản"));
+        if (hasPassword(adminToken, userId)) {
+            throw new BusinessException(ErrorCode.BAD_REQUEST,
+                    "Tài khoản đã có mật khẩu. Hãy dùng chức năng Đổi mật khẩu.");
+        }
+        return user;
+    }
+
+    private boolean hasPassword(String adminToken, String userId) {
+        return keycloakClient.getCredentials(adminToken, realm, userId).stream()
+                .anyMatch(credential -> "password".equals(credential.get("type")));
     }
 
     private String adminToken() {

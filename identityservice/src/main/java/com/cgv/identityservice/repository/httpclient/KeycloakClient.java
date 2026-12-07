@@ -54,6 +54,14 @@ public interface KeycloakClient {
     Map<String, Object> getUser(@RequestHeader("Authorization") String token, @PathVariable String realm,
                                 @PathVariable String userId);
 
+    @GetMapping("/admin/realms/{realm}/users/{userId}/credentials")
+    List<Map<String, Object>> getCredentials(@RequestHeader("Authorization") String token, @PathVariable String realm,
+                                             @PathVariable String userId);
+
+    @GetMapping("/admin/realms/{realm}/users/{userId}/federated-identity")
+    List<Map<String, Object>> getFederatedIdentities(@RequestHeader("Authorization") String token,
+                                                     @PathVariable String realm, @PathVariable String userId);
+
     @GetMapping("/admin/realms/{realm}/users/{userId}/role-mappings/realm")
     List<RoleRepresentation> getUserRoles(@RequestHeader("Authorization") String token,
                                            @PathVariable String realm, @PathVariable String userId);
