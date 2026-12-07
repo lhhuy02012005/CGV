@@ -617,6 +617,34 @@ public class BookingServiceImpl implements BookingService {
                     .build());
         }
 
+        // Doanh thu 60 ngày (đủ cho biểu đồ 30 ngày và kỳ trước để so sánh), đúng số đồng, một truy vấn duy nhất
+        final int dailyDays = 60;
+        Map<LocalDate, Object[]> dailyRows = new HashMap<>();
+        List<Object[]> dailyResult = bookingRepository.sumDailyRevenueBetween(
+                activePaidStatuses.stream().map(Enum::name).toList(),
+                today.minusDays(dailyDays - 1L).atStartOfDay(vietnam).toInstant(),
+                today.plusDays(1).atStartOfDay(vietnam).toInstant());
+        if (dailyResult != null) {
+            for (Object[] row : dailyResult) {
+                if (row.length >= 4 && row[0] != null) {
+                    LocalDate day = row[0] instanceof java.sql.Date sqlDate ? sqlDate.toLocalDate() : LocalDate.parse(row[0].toString());
+                    dailyRows.put(day, row);
+                }
+            }
+        }
+        List<DashboardStatisticsResponse.DailyRevenuePoint> dailyRevenue = new ArrayList<>();
+        for (int i = dailyDays - 1; i >= 0; i--) {
+            LocalDate targetDate = today.minusDays(i);
+            Object[] row = dailyRows.get(targetDate);
+            dailyRevenue.add(DashboardStatisticsResponse.DailyRevenuePoint.builder()
+                    .date(targetDate.toString())
+                    .day(dayNames[targetDate.getDayOfWeek().getValue() % 7])
+                    .amount(row != null ? new BigDecimal(row[1].toString()) : BigDecimal.ZERO)
+                    .bookings(row != null ? ((Number) row[2]).longValue() : 0L)
+                    .tickets(row != null ? ((Number) row[3]).longValue() : 0L)
+                    .build());
+        }
+
         List<DashboardStatisticsResponse.TopMovieItem> topMovies = new ArrayList<>();
         List<Object[]> topShowtimes = bookingRepository.findTopShowtimesByBookings(activePaidStatuses, org.springframework.data.domain.PageRequest.of(0, 5));
         if (topShowtimes != null) {
@@ -656,6 +684,7 @@ public class BookingServiceImpl implements BookingService {
                 .activeBookingsCount(activeBookingsCount)
                 .statusBreakdown(statusBreakdown)
                 .weeklyRevenue(weeklyRevenue)
+                .dailyRevenue(dailyRevenue)
                 .topMovies(topMovies)
                 .build();
     }

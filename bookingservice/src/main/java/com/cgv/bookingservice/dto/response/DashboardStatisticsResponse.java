@@ -21,7 +21,10 @@ public class DashboardStatisticsResponse {
     long ticketsSoldTotal;
     long activeBookingsCount;
     Map<String, Long> statusBreakdown;
+    /** 7 ngày gần nhất, amount tính bằng TRIỆU đồng (giữ nguyên cho các nơi đang dùng). */
     List<DailyRevenueItem> weeklyRevenue;
+    /** 60 ngày gần nhất (cũ → mới, phần tử cuối là hôm nay), amount tính bằng ĐỒNG, đủ cho biểu đồ 30 ngày + kỳ trước. */
+    List<DailyRevenuePoint> dailyRevenue;
     List<TopMovieItem> topMovies;
 
     @Getter
@@ -35,6 +38,20 @@ public class DashboardStatisticsResponse {
         String date;
         BigDecimal amount;
         long count;
+    }
+
+    @Getter
+    @Setter
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @FieldDefaults(level = AccessLevel.PRIVATE)
+    public static class DailyRevenuePoint {
+        String date;
+        String day;
+        BigDecimal amount;
+        long bookings;
+        long tickets;
     }
 
     @Getter
