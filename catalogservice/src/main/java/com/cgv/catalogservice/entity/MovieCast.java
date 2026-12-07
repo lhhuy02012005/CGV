@@ -39,7 +39,7 @@ public class MovieCast {
     @Column(name = "role_type")
     RoleType roleType;
 
-    @Column(name = "avatar_url")
+    @Column(name = "avatar_url", length = 2048)
     String avatarUrl;
 
     @Column(name = "display_order")
