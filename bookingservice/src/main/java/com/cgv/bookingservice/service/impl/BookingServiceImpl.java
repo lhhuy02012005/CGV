@@ -27,6 +27,7 @@ import com.cgv.commondto.exception.ErrorCode;
 import com.cgv.commondto.grpc.PromotionApplyResponse;
 import com.cgv.commondto.grpc.SeatPricingInfo;
 import com.cgv.commondto.grpc.ShowtimePricingResponse;
+import com.cgv.bookingservice.service.support.SweetboxPairs;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -140,6 +141,19 @@ public class BookingServiceImpl implements BookingService {
 
         Map<String, SeatPricingInfo> seatInfoMap = pricingResponse.getSeatsList().stream()
                 .collect(Collectors.toMap(SeatPricingInfo::getSeatId, s -> s));
+
+        // Ghế đôi bán theo cặp: chọn J7 thì phải có cả J8 trong cùng đơn
+        Map<String, String> sweetboxPartner = SweetboxPairs.partners(pricingResponse.getSeatsList());
+        Set<String> requestedSeatIds = seatIds.stream().map(UUID::toString).collect(Collectors.toSet());
+        for (String seatId : requestedSeatIds) {
+            String partnerId = sweetboxPartner.get(seatId);
+            if (partnerId != null && !requestedSeatIds.contains(partnerId)) {
+                SeatPricingInfo seat = seatInfoMap.get(seatId);
+                SeatPricingInfo partner = seatInfoMap.get(partnerId);
+                throw new BusinessException(ErrorCode.BAD_REQUEST, "Ghế đôi phải đặt theo cặp: hãy chọn cả "
+                        + seat.getSeatLabel() + " và " + partner.getSeatLabel() + "!");
+            }
+        }
 
         BigDecimal basePrice = BigDecimal.valueOf(pricingResponse.getBasePrice());
         BigDecimal totalBaseAmount = BigDecimal.ZERO;
