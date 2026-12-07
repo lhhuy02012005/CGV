@@ -68,13 +68,13 @@ public class Movie extends BaseEntity {
     @Column(name = "showing_status", nullable = false)
     ShowingStatus showingStatus;
 
-    @Column(name = "poster_url")
+    @Column(name = "poster_url", length = 2048)
     String posterUrl;
 
-    @Column(name = "backdrop_url")
+    @Column(name = "backdrop_url", length = 2048)
     String backdropUrl;
 
-    @Column(name = "trailer_youtube_url")
+    @Column(name = "trailer_youtube_url", length = 2048)
     String trailerYoutubeUrl;
 
     @Column(name = "is_featured", nullable = false)
