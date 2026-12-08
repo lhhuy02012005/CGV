@@ -95,6 +95,26 @@ public interface BookingRepository extends JpaRepository<Booking, UUID>, JpaSpec
             @Param("to") Instant to
     );
 
+    /**
+     * Doanh thu theo ngày (giờ Việt Nam) trong [from, to): mỗi dòng gồm ngày, tổng tiền (đồng), số đơn, số vé (ghế).
+     * Ngày không có đơn sẽ không có dòng; phía service tự điền 0.
+     */
+    @Query(value = """
+            SELECT CAST(b.created_at AT TIME ZONE 'Asia/Ho_Chi_Minh' AS date) AS day,
+                   COALESCE(SUM(b.final_amount), 0) AS amount,
+                   COUNT(*) AS bookings,
+                   COALESCE(SUM((SELECT COUNT(*) FROM booking_seats bs WHERE bs.booking_id = b.id)), 0) AS tickets
+            FROM bookings b
+            WHERE b.status IN (:statuses) AND b.created_at >= :from AND b.created_at < :to
+            GROUP BY 1
+            ORDER BY 1
+            """, nativeQuery = true)
+    List<Object[]> sumDailyRevenueBetween(
+            @Param("statuses") List<String> statuses,
+            @Param("from") Instant from,
+            @Param("to") Instant to
+    );
+
     @Query("SELECT COUNT(b) FROM Booking b WHERE b.status IN :statuses"
             + " AND b.createdAt >= :from AND b.createdAt < :to")
     long countBookingsByStatusesAndCreatedAtBetween(
