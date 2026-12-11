@@ -1,0 +1,68 @@
+FILE: BCCN-NguyenVanKhanh (1).docx
+PARAGRAPHS: 58 TABLES: 3
+P1 [Normal] ỦY BAN NHÂN DÂN THÀNH PHỐ HỒ CHÍ MINH
+P2 [Normal] TRƯỜNG ĐẠI HỌC SÀI GÒN
+P3 [Normal] KHOA CÔNG NGHỆ THÔNG TIN
+P5 [Normal] BÁO CÁO CÁ NHÂN
+P6 [Normal] HỌC PHẦN CÁC CÔNG NGHỆ LẬP TRÌNH HIỆN ĐẠI
+P12 [Normal] THÀNH PHỐ HỒ CHÍ MINH · THÁNG 11 NĂM 2026
+P14 [Heading 1] 1. BỐI CẢNH VÀ MỤC TIÊU HỌC TẬP
+P15 [Normal] Trong hệ thống đặt vé trực tuyến, một chương trình backend không chỉ xử lý yêu cầu tạo hoặc đọc dữ liệu mà còn phải bảo đảm điều kiện sử dụng, giới hạn số lần áp dụng, trạng thái thanh toán và khả năng phối hợp giữa nhiều dịch vụ. Spring Boot cung cấp nền tảng phù hợp để tổ chức các lớp xử lý, kết nối cơ sở dữ liệu và tích hợp những thành phần như Redis, Kafka hoặc gRPC.
+P16 [Normal] Trong phạm vi đồ án nhóm, em được phân công phụ trách MarketingService và tham gia các phần liên quan đến NotificationService. Công việc tập trung vào Promotion/voucher: tạo và tra cứu chương trình khuyến mãi, kiểm tra thời hạn và quota, phân trang, phân quyền, phối hợp dữ liệu giảm giá với Booking, đồng thời rà soát sự kiện và thông báo sau giao dịch.
+P17 [Normal] Mục tiêu cá nhân của em là hiểu được cách một nghiệp vụ khuyến mãi đi qua các tầng controller, service, repository và các hợp đồng liên service; biết kiểm tra đầu vào lẫn trạng thái hiện tại; xây dựng ca kiểm thử có ý nghĩa; và đánh giá tính nhất quán của voucher trong luồng đặt vé thay vì chỉ kiểm tra một API độc lập.
+P18 [Heading 1] 2. CÔNG VIỆC VÀ ĐÓNG GÓP CÁ NHÂN
+P19 [Heading 2] 2.1. Phạm vi được phân công
+P20 [Normal] Em tập trung vào MarketingService của backend CGV, đồng thời phối hợp với NotificationService ở các điểm phát sinh thông báo giao dịch. Phạm vi chính gồm Promotion, PromotionUsage, API tạo và tra cứu chương trình khuyến mãi, validation, phân trang, authorization, điều kiện sử dụng voucher, quota, thời hạn và dữ liệu giảm giá được gửi sang Booking. Những phần lõi của Catalog, Booking, Payment hoặc triển khai cloud không được quy thành sản phẩm do em tự thực hiện.
+P21 [Heading 2] 2.2. Xây dựng và điều chỉnh mô hình dữ liệu khuyến mãi
+P22 [Normal] Một nội dung em tham gia là xây dựng và rà soát mô hình dữ liệu cho Promotion và PromotionUsage. Công việc bao gồm xem xét mã voucher, loại giảm giá, giá trị giảm, thời gian hiệu lực, số lượng sử dụng, quan hệ giữa chương trình khuyến mãi và lượt sử dụng, cũng như các trường phục vụ kiểm tra trạng thái. Mô hình cần đủ rõ để phân biệt một voucher chưa bắt đầu, đang hiệu lực, đã hết hạn hoặc đã hết quota.
+P23 [Normal] Bài học quan trọng ở phần này là dữ liệu khuyến mãi phải phản ánh đúng quy tắc nghiệp vụ trước khi thiết kế API. Một voucher có thể tồn tại trong cơ sở dữ liệu nhưng vẫn không được áp dụng vì chưa đến thời gian hiệu lực, vượt giới hạn sử dụng hoặc không phù hợp với điều kiện của đơn hàng. Vì vậy, việc kiểm tra sự tồn tại của mã chỉ là bước đầu, không phải kết luận cuối cùng.
+P24 [Heading 2] 2.3. Tổ chức REST API và xử lý tại tầng service
+P25 [Normal] Em tham gia phát triển và điều chỉnh các lớp controller, DTO, mapper và service trong MarketingService. Controller tiếp nhận request và trả về HTTP response; DTO định hình dữ liệu vào/ra; service kiểm tra điều kiện áp dụng, thời hạn và quota; repository thực hiện truy vấn chương trình khuyến mãi và lịch sử sử dụng. Cách phân tách này giúp logic voucher không bị dồn vào controller và thuận lợi hơn khi kiểm thử từng trường hợp.
+P27 [Heading 2] 2.4. Bổ sung validation, phân trang và phân quyền
+P28 [Normal] Trong quá trình hoàn thiện MarketingService, em tham gia bổ sung validation cho request Promotion, API phân trang và kiểm tra quyền truy cập. Các kiểm tra được chia thành ràng buộc ở mức dữ liệu đầu vào và ràng buộc cần đọc trạng thái hiện tại từ hệ thống. Ngoài ra, em rà soát cách phản hồi lỗi để client phân biệt được request sai, voucher không hợp lệ, voucher hết hạn và trường hợp không còn quota.
+P29 [Bullets report] • Kiểm tra mã voucher, loại giảm giá, giá trị giảm và khoảng thời gian hiệu lực trước khi lưu hoặc cập nhật.
+P30 [Bullets report] • Phân biệt dữ liệu không tồn tại, dữ liệu đầu vào sai và voucher không thể áp dụng do trạng thái nghiệp vụ.
+P31 [Bullets report] • Bổ sung phân trang để danh sách Promotion không phải trả về toàn bộ dữ liệu trong một response.
+P32 [Bullets report] • Rà soát authorization cho các API quản trị và bảo đảm dữ liệu giảm giá gửi sang Booking có cấu trúc nhất quán.
+P33 [Heading 2] 2.5. Kiểm thử Promotion và phối hợp hoàn thiện
+P34 [Normal] Bên cạnh mã nguồn, em mở rộng các ca kiểm thử validation và service cho Promotion, cập nhật Postman test cases và kiểm tra các tình huống áp dụng hoặc hủy voucher. Các ca quan trọng gồm mã không tồn tại, voucher hết hạn, quota bằng không, request thiếu trường bắt buộc, phân trang, phân quyền và dữ liệu giảm giá thay đổi trước khi checkout. Ở giai đoạn cuối, em tham gia E2E voucher, đối soát Marketing–Booking và kiểm tra việc phát sinh email hoặc thông báo sau giao dịch.
+P35 [Heading 1] 3. KIẾN THỨC SPRING BOOT ĐÃ VẬN DỤNG
+P36 [Heading 2] 3.1. IoC và Dependency Injection
+P37 [Normal] Spring quản lý các thành phần như @RestController, @Service và repository trong ApplicationContext. Thông qua constructor injection, controller có thể sử dụng service mà không tự tạo đối tượng, còn service tiếp tục phụ thuộc vào repository, mapper hoặc các client tích hợp. Cách tổ chức này làm rõ quan hệ giữa các lớp và cho phép kiểm thử service với dependency được thay thế phù hợp.
+P38 [Heading 2] 3.2. REST Controller và tầng Service
+P39 [Normal] Các annotation như @GetMapping, @PostMapping, @PutMapping và @DeleteMapping mô tả phương thức HTTP cùng đường dẫn, nhưng không thay thế cho việc kiểm tra nghiệp vụ. Controller nên tập trung vào giao tiếp HTTP; service quyết định một voucher có đủ điều kiện áp dụng hay không. Ví dụ, câu hỏi “voucher còn quota và còn trong thời hạn hay không” thuộc tầng service vì cần đọc trạng thái dữ liệu hiện tại.
+P40 [Heading 2] 3.3. Spring Data JPA và phân trang
+P41 [Normal] Repository kế thừa JpaRepository cung cấp thao tác lưu và truy vấn cơ bản, đồng thời hỗ trợ xây dựng truy vấn theo phương thức hoặc tiêu chí. Khi làm việc với PromotionUsage, em phải chú ý đến quan hệ dữ liệu, điều kiện lọc và tính nhất quán của số lượt sử dụng. Pageable và PageResponse giúp API trả danh sách có giới hạn, phù hợp với dữ liệu quản trị tăng theo thời gian.
+P42 [Heading 2] 3.4. Validation, phân quyền và xử lý ngoại lệ
+P43 [Normal] Bean Validation hỗ trợ kiểm tra những ràng buộc ở request DTO như trường bắt buộc, định dạng hoặc giá trị không hợp lệ. Các điều kiện như hết hạn, hết quota hoặc đã được sử dụng cần được đánh giá ở service. Bên cạnh đó, authorization bảo vệ các API quản trị Promotion, còn lớp xử lý ngoại lệ tập trung giúp response lỗi có cấu trúc ổn định để Postman và các service khác dễ đối chiếu.
+P44 [Heading 1] 4. KẾT QUẢ, HẠN CHẾ VÀ TỰ ĐÁNH GIÁ
+P45 [Normal] Kết quả nổi bật của quá trình tham gia dự án là em hiểu rõ hơn cách biến một yêu cầu khuyến mãi thành luồng xử lý có kiểm soát: dữ liệu được xác thực khi tạo, danh sách được phân trang, quyền truy cập được kiểm tra, điều kiện voucher được rà soát trước khi áp dụng và kết quả được phối hợp với Booking. Em cũng có kinh nghiệm hơn trong việc cập nhật Postman test cases, chuẩn bị dữ liệu lỗi và kiểm tra E2E voucher–thông báo.
+P47 [Heading 1] 5. KHÓ KHĂN KỸ THUẬT VÀ CÁCH TIẾP CẬN
+P48 [Heading 2] 5.1. Quy tắc voucher phụ thuộc trạng thái hiện tại
+P49 [Normal] Một voucher hợp lệ về mặt cú pháp vẫn có thể không được áp dụng vì hết hạn, hết quota hoặc đã vượt số lần sử dụng. Để tránh kiểm tra thiếu điều kiện, em cần viết rõ trạng thái cho phép và trạng thái từ chối, sau đó đối chiếu lần lượt request, dữ liệu Promotion và lịch sử PromotionUsage. Cách này giúp phân biệt lỗi dữ liệu với lỗi nghiệp vụ và làm ca kiểm thử dễ truy vết hơn.
+P50 [Heading 2] 5.2. Quota và nguy cơ cạnh tranh khi nhiều yêu cầu cùng áp dụng
+P51 [Normal] Quota là phần khó vì nhiều yêu cầu có thể cùng kiểm tra một voucher trong khoảng thời gian gần nhau. Việc chỉ đọc quota rồi cập nhật theo cách đơn giản có thể tạo sai lệch khi chạy đồng thời. Qua việc rà soát luồng voucher và kịch bản race condition, em nhận ra cần quan tâm đến thao tác giữ, sử dụng hoặc hoàn quota, trạng thái thanh toán và cách xử lý khi callback hoặc yêu cầu bị lặp.
+P52 [Heading 2] 5.3. Hợp đồng dữ liệu giữa Marketing, Booking và Notification
+P53 [Normal] Dữ liệu giảm giá không chỉ được dùng trong MarketingService mà còn đi qua Booking; kết quả giao dịch lại có thể phát sinh sự kiện để NotificationService gửi email hoặc thông báo. Vì vậy, mỗi thay đổi cần kiểm tra tên trường, kiểu dữ liệu, giá trị giảm, trạng thái áp dụng và tình huống thất bại. Việc đối soát bằng request thực tế, log và test case giúp phát hiện sớm lỗi không khớp giữa các service.
+P54 [Heading 2] 5.4. Từ kiểm thử cục bộ đến kiểm thử E2E
+P55 [Normal] Thử một endpoint thành công chưa đủ chứng minh luồng voucher hoạt động đúng. Em cần kết hợp test validation/service, Postman test cases và E2E theo chuỗi đăng nhập, chọn suất chiếu, áp voucher, tạo booking, thanh toán và nhận thông báo. Em rút ra rằng dữ liệu kiểm thử phải bao gồm cả trường hợp lỗi, callback lặp, voucher hết hạn, quota hết và service gián đoạn; đồng thời cần trao đổi sớm khi một thay đổi ảnh hưởng đến hợp đồng liên service.
+P56 [Heading 1] 6. ĐỊNH HƯỚNG HOÀN THIỆN VÀ KẾT LUẬN
+P57 [Normal] Trong giai đoạn tiếp theo, em muốn củng cố unit test cho các nhánh nghiệp vụ Promotion, bổ sung integration test cho repository/controller, kiểm tra sâu hơn tính nguyên tử của việc cập nhật quota và khả năng xử lý yêu cầu lặp. Em cũng muốn hoàn thiện kiểm thử hợp đồng giữa Marketing–Booking, theo dõi sự kiện Kafka và tìm hiểu thêm về quan sát hệ thống, retry và dead-letter khi tích hợp NotificationService.
+P58 [Normal] Việc học và vận dụng Spring Boot thông qua MarketingService giúp em chuyển từ góc nhìn “tạo một API voucher” sang góc nhìn “bảo đảm một khuyến mãi được áp dụng đúng trong toàn bộ luồng đặt vé”. Em hiểu rõ hơn vai trò của validation, phân quyền, phân trang, trạng thái dữ liệu và kiểm thử liên service. Những kinh nghiệm này là nền tảng để em tiếp tục phát triển kỹ năng backend Java theo hướng thực tế, có kiểm soát và phù hợp với các hệ thống phân tán.
+TABLE 1 rows=4 cols=2
+T1R1: Nhóm thực hiện | 06
+T1R2: Sinh viên | Nguyễn Văn Khanh
+T1R3: Mã số sinh viên | 3123560042
+T1R4: Giảng viên hướng dẫn | Phạm Thi Vương
+TABLE 2 rows=5 cols=3
+T2R1: Tầng | Trách nhiệm | Ví dụ trong CGV
+T2R2: Controller | Tiếp nhận request và trả response | API tạo, tra cứu, cập nhật và phân trang Promotion
+T2R3: Service | Kiểm tra điều kiện và phối hợp nghiệp vụ | Kiểm tra thời hạn, quota, quyền và dữ liệu giảm giá
+T2R4: Repository / JPA | Truy vấn và lưu dữ liệu | Promotion, PromotionUsage và điều kiện lọc danh sách
+T2R5: DTO / Mapper | Định hình dữ liệu vào/ra | Chuẩn hóa request, response và dữ liệu trao đổi với Booking
+TABLE 3 rows=5 cols=3
+T3R1: Khía cạnh | Kết quả học tập / đóng góp | Điểm cần tiếp tục cải thiện
+T3R2: Thiết kế mã nguồn | Phân tách controller–service–repository; dùng DTO, mapper và xử lý ngoại lệ tập trung | Chuẩn hóa thêm hợp đồng API và tiêu chuẩn code review
+T3R3: Nghiệp vụ voucher | Kiểm tra validation, thời hạn, quota, phân trang và điều kiện áp dụng | Kiểm tra sâu hơn đồng thời, retry và yêu cầu lặp
+T3R4: Tích hợp | Đối soát dữ liệu giảm giá với Booking và sự kiện thông báo sau giao dịch | Mở rộng contract test và quan sát luồng Kafka
+T3R5: Kiểm thử và phối hợp | Cập nhật Postman test cases, dữ liệu lỗi và kiểm thử E2E voucher | Ghi chép minh chứng theo commit, log và kết quả test rõ hơn

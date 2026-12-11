@@ -1,0 +1,410 @@
+TRƯỜNG ĐẠI HỌC SÀI GÒN KHOA CÔNG NGHỆ THÔNG TIN
+HỌC PHẦN QUẢN LÝ DỰ ÁN PHẦN MỀM
+GV: Nguyễn Minh Cảnh SĐT: 038.566.1167
+GV: Nguyễn Minh Cảnh
+
+TRƯỜNG ĐẠI HỌC SÀI GÒN KHOA CÔNG NGHỆ THÔNG TIN
+HỌC PHẦN QUẢN LÝ DỰ ÁN PHẦN MỀM
+CHƯƠNG 4: QUẢN LÝ CHI PHÍ DỰ ÁN
+GV: Nguyễn Minh Cảnh
+
+1. Tổng quan
+Tầm quan trọng ➢ Đảm bảo dự án hoàn thành trong ngân sách ➢ Nâng cao khả năng cạnh tranh ➢ Giảm thiểu rủi ro tài chính ➢ Cải thiện hiệu quả ra quyết định ➢ .....
+1. Tổng quan
+Quy trình
+Quản lý chi phí dự án bao gồm những quy trình yêu cầu đảm bảo cho dự án được hoàn
+
+tất trong sự cho phép của ngân sách: ➢ Lập kế hoạch ngân sách (chi phí) dự án ➢ Ước lượng chi phí ➢ Dự toán chi phí ➢ Kiểm soát – Điều chỉnh chi phí
+1. Tổng quan
+Lập kế hoạch ngân sách (chi phí) dự án
+Lập kế hoạch cho ngân sách phụ thuộc vào bản chất của dự án và tổ chức. Một số chi phí cơ bản mà dự án nào cũng phải cân nhắc:
+➢ Trả công lao động (phần lớn) ➢ Huấn luyện, hướng dẫn anh em (tập huấn) ➢ Máy móc, trang thiết bị làm việc
+
+➢ Đi lại, trao đổi ➢ Tiện nghi làm việc: Nhà, bàn ghế, ➢ Văn phòng phẩm. ➢ Thời gian ➢ Thông tin 1. Tổng quan
+Lập kế hoạch ngân sách (chi phí) dự án
+Một số câu hỏi cần cân nhắc khi lập kế hoạch cho ngân sách:
+- Các khó khăn nào sẽ gặp khi thực hiện các công việc cụ thể trong dự án? - Có phạm vi nhất định nào ảnh hưởng đến nguồn tài nguyên?
+- Tổ chức đã thực hiện những công việc nào tương tự như dự án? Tổ chức đó có đủ người, trang thiết bị và vật tư để thực hiện dự án? 1. Tổng quan
+
+Ước lượng chi phí
+Đầu ra quan trọng của quản lý chi phí dự án là ước tính chi phí. Một số loại chi phí:
+➢ Chi phí ước lượng thô ➢ Chi phí ngân sách ➢ Chi phí thực tế ➢ Chi phí ước lượng khi hoàn tất 1. Tổng quan
+Chi phí ước lượng thô
+Chi phí ước lượng thô, hay còn gọi là ước lượng sơ bộ là phương pháp ước tính chi phí dự án một cách nhanh chóng và đơn giản trong giai đoạn đầu của dự án, khi mà
+
+thông tin về dự án còn hạn chế.
+Ước lượng thô thường có độ chính xác thấp thường dao động từ -25% đến +75% so với chi phí thực tế 1. Tổng quan
+Chi phí ước lượng thô
+▪ Dựa trên kinh nghiệm: Sử dụng kinh nghiệm từ các dự án tương tự trước đó để ước lượng chi phí. ▪ Phương pháp tương tự: So sánh dự án hiện tại với các dự án tương tự đã hoàn thành và điều chỉnh chi phí cho phù hợp.
+
+▪ Sử dụng tỷ lệ: Áp dụng một tỷ lệ phần trăm cố định trên một số chỉ số cơ bản của dự án, chẳng hạn như chi phí nhân sự, chi phí thiết bị,... ▪ Ước lượng theo khối lượng: Chia dự án thành các khối lượng công việc nhỏ hơn và ước lượng chi phí cho từng khối lượng. 1. Tổng quan
+Chi phí ngân sách
+▪ Là tổng số tiền được phân bổ và phê duyệt để thực hiện một dự án ▪ Là giới hạn chi tiêu tối đa mà dự án được phép sử dụng để hoàn thành các mục tiêu đã đề ra. 1. Tổng quan
+
+Chi phí ngân sách
+▪ Chi phí trực tiếp: Các chi phí liên quan trực tiếp đến việc thực hiện dự án, ví dụ như chi phí nhân sự, nguyên vật liệu, thiết bị,... ▪ Chi phí gián tiếp: Các chi phí chung, không liên quan trực tiếp đến một công việc cụ thể, ví dụ như chi phí thuê văn phòng, điện nước, bảo hiểm,... ▪ Dự trữ dự phòng: Khoản tiền dự phòng cho các rủi ro đã được xác định. ▪ Chi khác (Chi phát sinh). 1. Tổng quan
+Chi phí thực tế
+
+▪ Là số tiền thực sự đã bỏ ra để hoàn thành một công việc, một dự án hoặc một hoạt động kinh doanh nào đó. ▪ Là khoản chi tiêu thực tế phát sinh, được ghi nhận và tổng hợp trong quá trình thực hiện gồm:
+Các khoản chi trực tiếp Các khoản chi gián tiếp Các khoản chi phát sinh ngoài dự kiến 1. Tổng quan
+Chi phí ước lượng khi hoàn tất
+Chi phí ước lượng khi hoàn tất (Estimate at Completion - EAC) là dự báo tổng
+
+chi phí của một dự án khi nó được hoàn thành, dựa trên hiệu suất thực tế của dự án cho đến thời điểm hiện tại.
+Là con số dự đoán về tổng chi phí cuối cùng của dự án, được tính toán bằng cách kết hợp chi phí đã phát sinh với ước lượng chi phí cho phần việc còn lại. 1. Tổng quan
+Cách tính chi phí ước lượng khi hoàn tất - EAC Áp dụng phương pháp Earned Value Management (EVM): EAC = AC + ETC EAC = BAC / CPI ( CPI = EV / AC ) EAC = AC + (BAC - EV)
+
+1. Tổng quan
+
+AC (Actual Cost): Chi phí thực tế đã phát sinh đến thời điểm hiện tại. ETC (Estimate to Complete): Ước lượng chi phí cho phần việc còn lại. BAC (Budget at Completion): Ngân sách ban đầu của dự án. CPI (Cost Performance Index): Chỉ số hiệu suất chi phí EV (Earned Value): giá trị công việc đã hoàn thành
+
+Một số công thức áp dụng trong phương pháp Earned Value Management (EVM)
+
+- Planned Value (PV): Giá trị kế hoạch của công việc dự kiến hoàn thành đến một thời điểm nhất định.
+PV = % công việc kế hoạch hoàn thành x Ngân sách dự án (BAC)
+
+- Earned Value (EV): Giá trị của công việc thực tế đã hoàn thành đến một thời điểm nhất định.
+EV = % công việc thực tế hoàn thành x Ngân sách dự án (BAC) - Actual Cost (AC): Chi phí thực tế đã bỏ ra để hoàn thành công việc đến một thời điểm nhất định. 1. Tổng quan Một số công thức áp dụng trong phương pháp Earned Value Management (EVM)
+- Cost Variance (CV): Chênh lệch chi phí, cho biết dự án đang vượt ngân sách hay tiết kiệm chi phí.
+CV = EV – AC
+
+- Schedule Variance (SV): Chênh lệch tiến độ, cho biết dự án đang đi trước hay đi sau so với kế hoạch.
+
+1. Tổng quan
+
+SV = EV - PV
+
+Một số công thức áp dụng trong phương pháp Earned Value Management (EVM)
+
+- Cost Performance Index (CPI): Chỉ số hiệu suất chi phí, cho biết hiệu quả sử dụng ngân sách của dự án.
+CPI = EV / AC
+
+- Schedule Performance Index (SPI): Chỉ số hiệu suất tiến độ, cho biết hiệu quả thực hiện công việc theo thời gian của dự án.
+
+1. Tổng quan
+
+SPI = EV / PV
+
+Một số công thức áp dụng trong phương pháp Earned Value Management (EVM)
+
+- Estimate to Complete (ETC): Ước lượng chi phí cho phần việc còn lại của dự án. ETC = (BAC - EV) / CPI
+
+- Variance at Completion (VAC): Dự báo chênh lệch chi phí cuối cùng của dự
+
+1. Tổng quan
+
+án. VAC = BAC - EAC
+
+Ví dụ: Một dự án có ngân sách ban đầu là 10 tỷ đồng. Đến thời điểm hiện tại, dự án đã
+tiêu hết 6 tỷ đồng và giá trị công việc đã hoàn thành là 5 tỷ đồng. Ước lượng chi phí cho phần việc còn lại là 5 tỷ đồng. Hãy ước lượng chi phí khi hoàn tất?
+
+CPI = EV / AC = ??
+EAC = AC + ETC = ??
+EAC = BAC / CPI = ?? 1. Tổng quan
+
+Ví dụ:
+Dự án "Hệ thống Quản lý Đào tạo Trực tuyến"
+
+Một công ty phần mềm triển khai dự án trong thời gian 10 tháng với tổng ngân sách được duyệt (BAC) là 500.000 USD. Theo kế hoạch ban đầu, ngân sách được phân bổ đều cho từng tháng (50.000 USD/tháng). Dự án vừa kết thúc tháng thứ 6. Người quản lý dự án tiến hành đối soát và thu thập được các số liệu sau: Chi phí thực tế đã chi trả tính đến hết tháng 6 (AC - Actual Cost): 330.000" USD". Khối lượng công việc thực tế đã hoàn thành: 50%tổng khối lượng toàn bộ công việc của dự án. Yêu cầu: 1. Xác định các giá trị cơ sở tại thời điểm cuối tháng 6: PV, EV (Earned Value) và AC (Actual Cost). 2. Tính độ lệch chi phí (CV) và độ lệch tiến độ (SV). Cho biết dự án đang chi tiêu như thế nào và tiến độ ra sao? 3. Tính chỉ số hiệu quả chi phí (CPI) và chỉ số hiệu quả tiến độ (SPI). Đánh giá hiệu suất làm việc của nhóm.
+1. Tổng quan
+Ví dụ:
+Yêu cầu: 4. Dự báo tổng chi phí của toàn bộ dự án khi hoàn tất (EAC) và số tiền cần thêm để làm nốt phần còn lại
+
+(ETC) theo 2 trường hợp: + Trường hợp A: Hiệu suất chi phí trong tương lai vẫn duy trì theo tỷ lệ CPI hiện tại. + Trường hợp B:
+Sự sai lệch chi phí trong quá khứ chỉ là bất thường (one-off), các công việc còn lại từ tháng 7 trở đi sẽ được thực hiện đúng theo định mức ngân sách kế hoạch ban đầu. 5. Tính chỉ số hiệu quả cần đạt để hoàn thành đúng ngân sách ban đầu (TCPI - To-Complete Performance Index theo BAC). Dự án có khả năng về đích đúng hạn mức 500.000 USD không?
+2. Quy trình
+Dự toán chi phí
+Là quá trình ước tính chi phí cần thiết để hoàn thành một dự án, một công việc hoặc một hoạt động cụ thể.
+Là việc dự đoán số tiền sẽ phải bỏ ra để thực hiện một công việc (1 hoạt
+
+động/sự kiện/mua sắm) nào đó.
+Khi dự toán chi phí cần phải tính thêm một khoảng dự phòng 2. Quy trình Dự toán chi phí
+Khoảng dự phòng: - Để đảm bảo an toàn cho kinh phí. - Thông thường: từ 5% - 7% tổng kinh phí dự kiến
+- Khoảng dự phòng này có thể dùng vào bất kỳ việc gì mà PM thấy là cần thiết (trong
+
+phạm vi cho phép). 2. Quy trình
+Kiểm soát – Điều chỉnh chi phí Kiểm soát và điều chỉnh chi phí là một quá trình quan trọng trong quản lý dự
+án, nhằm đảm bảo dự án được thực hiện trong phạm vi ngân sách đã được phê duyệt. Quá trình này bao gồm việc theo dõi, đánh giá và điều chỉnh chi phí trong suốt vòng đời của dự án 2. Quy trình
+Kiểm soát – Điều chỉnh chi phí ➢ Theo dõi chi phí: Theo dõi chặt chẽ các khoản chi tiêu thực tế của dự án, so
+
+sánh với ngân sách dự kiến và xác định các khoản chênh lệch. ➢ Phân tích nguyên nhân: Phân tích nguyên nhân gây ra chênh lệch chi phí, xác định xem đó là do yếu tố khách quan hay chủ quan, do lỗi kỹ thuật hay do quản lý yếu kém. ➢ Báo cáo và cảnh báo: Thường xuyên báo cáo tình hình chi phí cho ban quản lý dự án, đưa ra cảnh báo sớm về những nguy cơ vượt ngân sách. ➢ Điều chỉnh ngân sách: Khi có những thay đổi về phạm vi, mục tiêu hoặc kế hoạch của dự án, cần điều chỉnh ngân sách cho phù hợp. 2. Quy trình
+Kiểm soát – Điều chỉnh chi phí
+➢ Phân bổ lại nguồn lực: Cân nhắc việc phân bổ lại nguồn lực giữa các công việc, hạng mục để tối ưu hóa chi phí.
+
+➢ Đàm phán lại với nhà cung cấp: Thương lượng lại giá cả với các nhà cung cấp để giảm thiểu chi phí.Thay đổi phương án thực hiện: Cân nhắc việc thay đổi phương án thực hiện, lựa chọn giải pháp tối ưu hơn về chi phí. ➢ Kiểm soát rủi ro: Thực hiện các biện pháp phòng ngừa và giảm thiểu rủi ro để tránh phát sinh thêm chi phí. ➢ Đề xuất biện pháp khắc phục: Đề xuất các biện pháp khắc phục để kiểm soát chi phí, đưa chi tiêu thực tế về đúng với kế hoạch. 3. Bài tập
+Kiểm soát – Điều chỉnh chi phí
+Dự án phát triển phần mềm "Ứng dụng quản lý bán hàng" có ngân sách ban đầu (BAC) là 1 tỷ đồng. Đến thời điểm hiện tại, dự án đã tiêu tốn 600 triệu đồng
+
+(AC) và hoàn thành 50% khối lượng công việc. CPI của dự án được tính là 0.8. Tính toán EAC theo các công thức sau:
+a. EAC = AC + ETC b. EAC = BAC / CPI c. EAC = AC + (BAC - EV) 3. Bài tập
+Kiểm soát – Điều chỉnh chi phí
+Dự án phát triển phần mềm "Ứng dụng quản lý bán hàng" có ngân sách ban đầu (BAC) là 1 tỷ đồng. Đến thời điểm hiện tại, dự án đã tiêu tốn 600 triệu đồng (AC) và hoàn thành 50% khối lượng công việc. CPI của dự án được tính là 0.8. Tính toán EAC theo các công thức sau:
+a. EAC = AC + ETC = 1.225 b. EAC = BAC / CPI = 1.25
+
+c. EAC = AC + (BAC - EV) = 1.1 3. Bài tập
+Kiểm soát – Điều chỉnh chi phí
+Công thức kết hợp cả Chi phí và Tiến độ - PMBOK
+
+3. Bài tập
+
+������ = ���� +������ − ���� ������×������
+
+Kiểm soát – Điều chỉnh chi phí
+
+Bạn đang quản lý dự án phát triển Phần mềm Quản lý Bán hàng (SMS) với
+
+tổng ngân sách dự kiến ban đầu (Budget At Completion - BAC) là 800.000.000 VNĐ với tổng thời gian thực hiện dự án là 6 tháng. Sau 3 tháng thực hiện (tại thời điểm báo cáo), dự án đã hoàn thành 40% tổng khối lượng công việc theo kế hoạch (Measured Progress - Tiến độ đo lường). Và Chi phí đã chi tiêu cho công việc đã làm được là 350.000.000. Hãy tính: 1. PV, EV 2. SPI, CPI 3. ETC, EAC
+4. Từ chỉ số SPI và CPI hãy cho nhận xét về dự án đang thực hiện 4. Tham khảo thêm – Lợi nhuận
+Lợi nhuận Lợi nhuận của dự án là cái mà bất kỳ ai cũng muốn quan tâm: Tính Giá trị Thực (Net Present Value – NPV) NPV = Tổng tiền thu – Tổng tiền chi
+
+Giá trị thu được trên Vốn đầu tư (Return On Investment – ROI) ROI = (tổng thu nhập – tổng chi phí)/ tổng chi phí
+ROI = [(tổng thu nhập – tổng chi phí)/ tổng chi phí].100%
+Tính Giá trị kiếm được -Payback Analysis (PA) PA: khoảng thời gian để kiếm được số tiền bằng với số tiền đã bỏ ra (thời gian
+hoàn vốn) Giá trị kiếm được: số tiền thu được trong 1 khoảng thời gian và tích lũy dần đến khi dự án
+đó chết 4. Tham khảo thêm – Lợi nhuận
+Lợi nhuận
+Ví dụ 1 (dòng tiền đều):Một dự án đầu tư 100 triệu đồng và tạo ra dòng tiền hàng
+
+năm là 20 triệu đồng. Payback Period = 100 triệu / 20 triệu = 5 năm
+
+Ví dụ 2 (dòng tiền không đều): Năm Dòng tiền (triệu đồng) 0 -100 (đầu tư ban đầu) 1 10 2 30 3 40 4 30
+Bài tập
+Bài tập
+
+Dòng tiền tích lũy (triệu đồng) -100 -90 -60 -20 10
+
+Công ty A đang phát triển một ứng dụng di động. Dự án được ước tính ban đầu sẽ tốn 1 tỷ đồng và hoàn thành trong 10 tháng. Sau 4 tháng, dự án đã tiêu tốn 500 triệu đồng nhưng chỉ mới hoàn thành 30% khối lượng công việc.
+Hãy tính EAC của dự án, giả định rằng công việc sẽ được hoàn thành đúng hạn. Bài tập
+Bài tập
+Công ty "GameX" đang phát triển một game mobile mới mang tên "Võ Lâm Truyền Kỳ 3D". Dự án được ước tính sẽ hoàn thành trong 12 tháng với ngân sách ban đầu là 2 tỷ đồng. Để quản lý chi phí hiệu quả, ban quản lý dự án quyết định sử dụng phương pháp Earned Value Management (EVM). Sau 6 tháng triển khai, các số liệu thu thập được như sau: + Chi phí thực tế: 1.2 tỷ đồng
++ Giá trị công việc đã hoàn thành: 800 triệu đồng + Giá trị kế hoạch của công việc đã hoàn thành: 1 tỷ đồng
+
+Yêu cầu: 1.Tính toán các chỉ số EVM:
+1. Chỉ số hiệu suất chi phí (CPI) 2. Chỉ số hiệu suất tiến độ (SPI) 2.Đánh giá hiệu quả thực hiện dự án dựa trên các chỉ số EVM. 3.Ước tính chi phí khi hoàn thành (EAC) bằng phương pháp CPI. 4.Dựa trên kết quả tính toán, hãy đưa ra những phân tích và đề xuất cho ban quản lý dự án.
+Bài tập
+Bài tập
+Cho trước các thông tin sau về dự án 1 năm: PV = 23.000$; EV = 20.000$; AC = 25.000$; BAC = 120.000$.
+a. Tính độ lẹch chi phí (cost variance), độ lệch lịch biểu (schedule variance), chỉ số hiệu suất phí (cost performance index – CPI) và chỉ số hiệu suất lịch biểu (schedule performance index – SPI) của dự án này.
+
+b. Dự án đi trước hay đi sau lịch biểu? dự án trong phạm vi ngân sách hay vượt ngân sách. c. Dùng CPI để tính giá trị EAC cho dự án này. Dự án được thực hiện tốt hơn hay xấu hơn so với kế hoạch? d. Dùng SPI để ước lượng dự án sẽ kết thúc sau bao lâu. Bài tập
+Bài tập Một dự án phát triển phần mềm được dự kiến hoàn thành trong 6 tháng với tổng ngân sách là $90,000 (BAC). Sau 4 tháng thực hiện, báo cáo thể hiện: Giá trị Kế hoạch (PV): $60,000 Giá trị Thu được (EV): $50,000 Chi phí Thực tế (AC): $65,000
+
+a. Tính CV, SV, CPI, SPI b. Tính EAC, ETC c. Ước tính thời gian hoàn thành dự án, dự án còn phải thực hiện trong bao lâu nữa thì
+mới hoàn thành. Với giả định SPI luôn duy trì không thay đổi Ước lượng theo COCOMO (Constructive Cost Model)
+Ước lượng kích thước phần mềm - phương pháp Dòng mã (LOC) LOC (Lines of Code) hay KLOC là một độ đo định lượng được sử dụng để ước tính kích thước vật lý của một chương trình phần mềm.
+Phương pháp: Kích thước phần mềm được xác định bằng cách đếm số dòng mã nguồn (source code) trong dự án.
+
+Ước lượng theo COCOMO (Constructive Cost Model) Ước lượng công sức dựa trên LOC theo mô hình COCOMO Mô hình COCOMO (Constructive Cost Model) là một trong những mô hình chi phí phổ biến sử dụng KLOC làm đầu vào.
+Công sức (E) = a * KLOCb [man-months (Người-tháng)]
+- KLOC: Kích thước ước tính của dự án (nghìn dòng mã). - a, b: Các hằng số được xác định dựa trên loại dự án (phổ biến như Organic, Semi detached, Embedded) và kinh nghiệm lịch sử của tổ chức. Ước lượng theo COCOMO (Constructive Cost Model)
+
+Ước lượng công sức dựa trên Năng suất (Productivity) Công sức dựa trên năng suất:
+Ước lượng theo COCOMO (Constructive Cost Model) Ví dụ Giả sử thực hiện dự án "Phát triển Ứng dụng Quản lý Tồn kho" bằng ngôn
+
+ngữ Java. Dựa vào kinh nghiệm từ các dự án Java tương tự người quản lý dự án ước tính rằng dự án này sẽ cần tổng cộng 45.000 dòng mã có ý nghĩa (không tính dòng trắng/chú thích). Hãy ước tính công sức, thời gian và chi phí nếu giả sử 10 người cùng thực hiện với chi phí bình quân 1.000 USD/người-tháng với năng suất 0,5 (KLOC/ người-tháng) Ước lượng theo COCOMO (Constructive Cost Model) Ước lượng thời gian theo mô hình COCOMO
+Thời gian Phát triển Tối thiểu (Development Time):
+Thời gian(D) = c * Ed (tháng)
+
+- E: Công sức (E). - c, d: Các hằng số được xác định dựa trên loại dự án (phổ biến như Organic, Semi detached, Embedded) và kinh nghiệm lịch sử của tổ chức. Ước lượng theo COCOMO (Constructive Cost Model)
+
+Ước lượng thời gian theo mô hình COCOMO
+
+Loại dự án (Project Mode)
+
+a
+
+b
+
+c
+
+d
+
+Organic
+
+2,4
+
+1,05
+
+2,5
+
+0,38
+
+Semi-detached
+
+3,0
+
+1,12
+
+2,5
+
+0,35
+
+Embedded
+
+3,6
+
+1,20
+
+2,5
+
+0,32
+
+Ước lượng theo COCOMO (Constructive Cost Model)Ước lượng số người theo mô hình COCOMO
+Số người phát triển dự án cần thiết (Person Development):
+Ước lượng theo COCOMO (Constructive Cost Model) Bài tập Giả sử Công ty X đang phát triển một hệ thống POS mới bằng C#. Kích thước ước tính của dự án là 80.000 LOC. Các tính toán dự trên mô hình COCOMO với: + Hằng số COCOMO Semi-detached: a = 3 và b = 1,12.
+
++ Hằng số Thời gian: c = 2,5 và d = 0,35. + Tỷ lệ Chi phí bình quân là 3.500 USD/người-tháng. + Ngân sách Dự phòng (Contingency Reserve): 15% tổng Chi phí Lao động.
+Yêu cầu: 1.Tính Công sức phát triển (Effort) bằng mô hình COCOMO cơ bản. 2.Tính Thời gian phát triển tối thiểu (Development Time). 3.Tính toán Số người cần thiết để hoàn thành dự án trong thời gian tối thiểu đó. 4.Tính Tổng Chi phí Dự án (Total Project Budget), bao gồm chi phí Lao động và Ngân sách Dự phòng. 5. Tính năng suất lao động dựa trên công sức và kích thước LOC
+Điểm chức năng (Function Points - FP)
+Điểm Chức năng (FP) là một phương pháp được sử dụng để đo lường kích thước chức năng của phần mềm từ quan điểm của người dùng.
+Các yêu cầu chức năng thường được phân thành 5 loại thành phần. ILF (Internal Logical File - Tệp logic Nội bộ)
+
+EIF (External Interface File - Tệp giao diện Ngoài) EI (External Input - Đầu vào Ngoài) EO (External Output - Đầu ra Ngoài) EQ (External Inquiry - Truy vấn Ngoài) Điểm chức năng (FP) Điểm chức năng (FP)
+FP = S-UFP*CAF hoặc AFP = S-UFP*VAF
+S-UFP: Tổng điểm chức năng chưa điều chỉnh UFP: Điểm chức năng chưa điều chỉnh
+CAF: Hệ số điều chỉnh phức tạp/ VAF: Hệ số Điều chỉnh Giá trị
+UFP = Độ phức tạp về mặt chức năng nhân trọng số tương ứng của từng chức năng.
+
+CAF/VAF = [0,65 + 0,01 *∑(f i)]
+và ∑(f i) là tổng của tất cả 14 câu hỏi và hiển thị giá trị điều chỉnh độ phức tạp (trong đó i nằm trong khoảng từ 1 đến 14) Điểm chức năng (FP) Điểm chức năng (FP)
+FP = S-UFP*CAF
+S-UFP: Tổng điểm chức năng chưa điều chỉnh UFP: Điểm chức năng chưa điều chỉnh
+CAF: Hệ số điều chỉnh phức tạp
+
+UFP = Độ phức tạp về mặt chức năng nhân trọng số tương ứng của từng chức năng.
+CAF = [0,65 + 0,01 *∑(f i)]
+
+và ∑(f i) là tổng của tất cả 14 câu hỏi và hiển thị giá trị điều chỉnh độ phức tạp (trong đó i nằm trong khoảng từ 1 đến 14). ( ∑(f i) = TDI (Total Degree of Influence) ) Ví dụ tính UFP
+
+Thành phần chức năng
+
+Tên chức năng cụ thể
+
+Số Mức độ phức tạp lượng
+
+IFPUG Điểm hần
+
+ILF
+
+Bảng SinhVien
+
+1 Trung bình
+
+10
+
+1×10 = 10
+
+ILF
+
+Bảng DiemThi
+
+1 Thấp
+
+7
+
+1×7 = 7
+
+EIF
+
+Bảng NganhHoc (từ
+
+1 Thấp
+
+5
+
+Bộ GD&ĐT)
+
+1×5 = 5
+
+EI EI EQ EO
+Ví dụ:
+
+Thêm mới sinh viên
+
+1 Thấp
+
+3
+
+Cập nhật điểm thi
+
+1 Trung bình
+
+4
+
+Tra cứu thông tin cá nhân
+
+1 Thấp
+
+3
+
+Xuất bảng điểm tích lũy (GPA)
+
+1 Trung bình
+
+5
+
+1×3 = 3 1×4 = 4 1×3 = 3 1×5 = 5
+
+Ví dụ:
+
+Ví dụ:
+
+S-UFP = 24*4+46*5+….+2*7 = 412 14 đặc trưng kỹ thuật
+
+14 đặc trưng kỹ thuật (���� → ������): 1. Truyền thông dữ liệu (Data Communications) 2. Xử lý phân tán (Distributed Data Processing) 3. Hiệu năng (Performance) 4. Cấu hình sử dụng nhiều (Heavily Used Configuration) 5. Tốc độ giao dịch (Transaction Rate) 6. Nhập dữ liệu trực tuyến (Online Data Entry) 7. Hiệu quả sử dụng cho người dùng (End-User Efficiency) 8. Cập nhật trực tuyến (Online Update) 9. Độ phức tạp tính toán (Complex Processing) 10.Khả năng tái sử dụng (Reusability) 11.Dễ cài đặt (Installation Ease) 12.Dễ vận hành (Operational Ease) 13.Đa môi trường/đa điểm (Multiple Sites) 14.Hỗ trợ thay đổi/mở rộng (Facilitate Change)
+
+Ví dụ:
+1. Hệ thống có yêu cầu sao lưu và phục hồi đáng tin cậy không? 2. Có cần truyền thông dữ liệu chuyên dụng để truyền thông tin đến hoặc từ ứng dụng không? 3. Có các chức năng xử lý phân tán không? 4. Hiệu suất có quan trọng không? 5. Hệ thống sẽ chạy trong một môi trường hoạt động hiện có, được sử dụng nhiều chứ? 6. Hệ thống có yêu cầu nhập dữ liệu trực tuyến không? 7. Nhập dữ liệu trực tuyến có yêu cầu giao dịch nhập phải được xây dựng trên nhiều màn hình hoặc thao tác không? 8. Các ILF có được cập nhật trực tuyến không? 9. Đầu vào, đầu ra, tệp hoặc truy vấn có phức tạp không? 10. Xử lý bên trong có phức tạp không? 11. Mã có được thiết kế để có thể tái sử dụng không? 12. Việc chuyển đổi và lắp đặt có bao gồm trong thiết kế không? 13. Hệ thống có được thiết kế để cài đặt nhiều lần trong các tổ chức khác nhau không? 14 Ứng dụng có được thiết kế để hỗ trợ người dùng thay đổi và dễ sử dụng không?
+Ví dụ:
+
+CAF (Complexity Adjustment Factor) được tính dựa trên 14 câu hỏi về các đặc điểm chung của hệ thống. Mỗi câu hỏi được đánh giá trên thang điểm từ 0 đến 5, với 0 là không ảnh hưởng và 5 là ảnh hưởng rất lớn. Vd các giá trị cho 14 câu hỏi như sau:
+1. Dữ liệu truyền thông: 3 2. Chức năng phân tán: 2 3. Hiệu năng: 4 4. Cấu hình thiết bị: 1 5. Tỷ lệ giao dịch: 3 6. Đầu vào dữ liệu trực tuyến: 5 7. Hiệu quả người dùng cuối: 4 8. Cập nhật trực tuyến: 3 9. Xử lý phức tạp: 4 10.Khả năng sử dụng lại: 2 11.Số lượng giao diện: 3 12.Dễ dàng cài đặt: 4 13.Dễ dàng vận hành: 3 14.Dễ dàng thay đổi: 2
+Ví dụ:
+
+Tính điểm chức năng (FP), năng suất (Productivity) , tài liệu , chi phí cho mỗi FP với dữ liệu sau:
+1.Số lượng đầu vào của người dung (EI) = 24 2.Số lượng đầu ra của người dung (EO) = 46 3.Số lượng yêu cầu (EQ) = 8 4.Số lượng tập tin (ILF) = 4 5.Số lượng giao diện bên ngoài (IEF) = 2 6.Nỗ lực (công sức E) = 36,9 người-tháng (effort) 7.Tài liệu kỹ thuật = 265 trang 8.Tài liệu người dùng = 122 trang 9.Chi phí bình quân = 7.744 USD /người-tháng Các giá trị đo lường cho 5 loại thành phần lần lượt là: 4, 5, 4, 10, 7 Các hệ số phức tạp xử lý khác nhau là: 4, 1, 0, 3, 3, 5, 4, 4, 3, 3, 2, 2, 4, 5. Bài tập
+Tính điểm chức năng (FP), năng suất (Productivity) , chi phí cho mỗi FP với + Tất cả 14 yếu tố đều được đánh giá ở mức 4
+
++ Công sức (E) = 225 người-tháng
+
++ Chi phí bình quân 1000 USD/người-tháng
+
+và bảng dữ liệu sau:
+
+Thành phần
+
+Số lượng
+
+Đầu vào (EI)
+
+18
+
+Đầu ra (EO)
+
+25
+
+Truy vấn (EQ)
+
+10
+
+Tệp Logic Nội bộ (ILF)
+
+5
+
+Giao diện Ngoài (EIF)
+
+3
+
+Trọng số áp dụng 3 7 4 15 7
+
+Điểm chức năng (FP) Ngôn ngữ lập trình
+C / Assembly
+
+Mức trung bình (SLOC / 1 FP) 128 - 320
+
+C++ / C# Java Python JavaScript / TypeScript SQL Ngôn ngữ bậc 4 (4GL / No-Code / Low Code)
+
+53 - 58 53
+30 - 40 45 - 55 15 - 25 15 - 30
+
+

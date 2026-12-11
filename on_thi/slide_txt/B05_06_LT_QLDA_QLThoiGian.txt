@@ -1,0 +1,627 @@
+TRƯỜNG ĐẠI HỌC SÀI GÒN KHOA CÔNG NGHỆ THÔNG TIN
+HỌC PHẦN QUẢN LÝ DỰ ÁN PHẦN MỀM
+GV: Nguyễn Minh Cảnh SĐT: 038.566.1167
+
+TRƯỜNG ĐẠI HỌC SÀI GÒN KHOA CÔNG NGHỆ THÔNG TIN
+
+GV: Nguyễn Minh Cảnh
+
+HỌC PHẦN QUẢN LÝ DỰ ÁN PHẦN MỀM
+
+CHƯƠNG 3: QUẢN LÝ THỜI GIAN DỰ ÁN
+
+1. Tổng quan Tầm quan trọng
+➢Đảm bảo hoàn thành dự án đúng hạn ➢Kiểm soát chi phí hiệu quả
+
+GV: Nguyễn Minh Cảnh
+
+➢Tăng cường sự hài lòng của khách hàng
+2. Quy trình
+Quy trình
+➢Lập kế hoạch quản lý tiến độ ➢Xác định các hoạt động ➢Sắp xếp thứ tự hoạt động ➢Ước lượng thời gian cho mỗi hoạt động (dựa vào ước lượng nguồn lực) ➢Phát triển lịch biểu
+➢Kiểm soát lịch biểu
+2. Quy trình
+
+Lập kế hoạch quản lý tiến độ
+➢Mô hình áp dụng ➢Xác định phương pháp/kỹ thuật ➢Ngưỡng kiểm soát thời gian 2. Quy trình
+
+Xác định các hoạt động
+➢Làm nền tảng cho phát triển các lịch biểu
+➢Lịch biểu dự án bắt nguồn từ tài liệu khởi động dự án Bản tuyên bố dự án có chứa ngày bắt đầu và kết thúc, cùng với thông tin về
+ngân sách. Tuyên bố phạm vi (scope statement) và WBS giúp xác định cần phải làm
+những gì. ➢Xác định hoạt động đòi hỏi phát triển WBS chi tiết hơn cùng với những lời giải thích để hiểu được tất cả những việc cần làm, nhằm có được các ước lượng phù hợp với thực tế 2. Quy trình
+
+Sắp xếp thứ tự hoạt động
+➢Xem xét các hoạt động và xác định quan hệ phụ thuộc ➢Các loại phụ thuộc công việc:
+Finish → Start – FS Start → Start – SS Finish → Finish – FF Start → Finish – SF 2. Quy trình
+Sắp xếp thứ tự hoạt động
+
+➢Quan hệ: Kết thúc – rồi – bắt đầu (FS): B không thể bắt đầu cho tới khi A kết thúc. ➢Quan hệ: Bắt đầu – rồi – bắt đầu (SS): B không thể bắt đầu tới cho đến khi A bắt đầu. ➢Quan hệ: Kết thúc – rồi – kết thúc (FF): B không thể kết thúc cho tới khi A kết thúc. ➢Quan hệ: Bắt đầu – rồi – Kết thúc (SF): B không thể kết thúc cho tới khi A bắt đầu (hiếm khi gặp). 2. Quy trình
+Ước lượng thời gian cho mỗi hoạt động
+
+➢Thời gian cho mỗi hoạt động là lượng thời gian thực hiện hoạt động này cộng với thời gian trôi qua ➢Nỗ lực (Effort) là số ngày làm việc hoặc số giờ làm việc cần thiết để hoàn tất một hoạt động. Nỗ lực khác với thời gian. ➢Những người thực hiện công việc sẽ giúp tạo ra các ước lượng, và các chuyên gia sẽ xem lại 2. Quy trình
+Phát triển lịch biểu ➢Phát triển lịch biểu dùng kết quả của các qui trình quản lý thời gian khác để xác định ngày bắt đầu và kết thúc của dự án, cùng với các hoạt động của nó ➢Mục
+
+đích cuối cùng là tạo được lịch biểu phù hợp thực tế, làm nền tảng theo dõi tiến độ thực hiện dự án ➢Các công cụ và kỹ thuật gồm biểu đồ Gantt, mạng PERT, phân tích đường dẫn tới hạn,… 2. Quy trình
+Kiểm soát lịch biểu
+➢Kiểm tra lịch biểu so với thực tế ➢Sử dụng kế hoạch phòng hờ bất trắc ➢Không lập kế hoạch cho mọi người làm việc 100% khả năng vào mọi thời điểm ➢Tổ chức các buổi họp tiến độ với các bên liên quan và hãy rõ ràng và
+
+chân thật khi bàn về các vấn đề liên quan đến lịch biểu 3. Các công cụ và kỹ thuật ước lượng thời
+gian Các kỹ thuật
+➢Sử dụng đánh giá chuyên gia ➢Ước lượng dựa trên năng suất toàn cục ➢Kỹ thuật PERT ➢Biểu đồ Gantt ➢Đường dẫn tới hạn/đường Găng (Critical paths) 3. Các công cụ và kỹ thuật ước lượng thời gian
+Sử dụng đánh giá chuyên gia
+
+➢Đặc điểm: Dựa trên kinh nghiệm chủ quan, cảm tính. Nhanh và dễ dùng. Kết quả thiếu tin cậy.
+➢Chỉ nên dùng trong các trường hợp sau: Đội ngũ chuyên môn rất có kinh nghiệm, có kỹ năng cao, đội hình cố định. Dự án đã quy định, bắt buộc phải làm theo
+3. Các công cụ và kỹ thuật ước lượng thời gian
+Ước lượng dựa trên năng suất toàn cục ➢Giả thiết lý tưởng rằng mọi thứ đề hoàn hảo 100%.
+
+➢Xây dựng bảng “khiếm khuyết” đối với công việc 45% (Khiếm khuyết là những điểm có thể ảnh hưởng xấu đến tiến độ công việc) ➢Năng suất toàn cục: 100% + 45% = 145% ➢Thời gian ước tính để thực hiện công việc (theo quy tắc tam suất)
+Thời gian lý tưởng: T giờ → 100% Thời gian ước lượng: x giờ → 145%
+x = T * 145% (giờ) 3. Các công cụ và kỹ thuật ước lượng thời gian
+Ước lượng dựa trên năng suất toàn cục
+Bảng khiếm khuyết
+
+3. Các công cụ và kỹ thuật ước lượng thời gian Ước lượng dựa trên năng suất toàn cục
+➢Nhận xét:
+
+Rất đơn giản, mang tính chủ quan. Nhanh. Khi điều chỉnh bảng “khiếm khuyết” dễ dàng tính lại thời gian. Thuận tiện, hay được dùng. Nghi ngờ về tính chính xác. 3. Các công cụ và kỹ thuật ước lượng thời gian
+Kỹ thuật PERT (Program Evaluation & Review Technique) ➢PERT là kỹ thuật phân tích dùng để ước lượng thời gian thực hiện dự án khi có nhiều điều không chắc về thời gian ước lượng của từng công việc ➢PERT dùng ước lượng thời gian xác suất dựa trên việc sử dụng các ước lượng lạc quan, khả dĩ và bi quan của các thời gian thực hiện công việc
+
+➢Công thức
+3. Các công cụ và kỹ thuật ước lượng thời gian Kỹ thuật PERT
+➢Nếu không thể ước lượng được m: TE = (3b + 2a) /5
+
+TE: Expected Time a: Thời gian nhanh nhất mà nhiệm vụ có thể hoàn thành. m: Thời gian ước tính bình thường mà nhiệm vụ sẽ mất.
+b: Thời gian lâu nhất mà nhiệm vụ có thể mất.
+
+Ngoài ra, PERT còn cho phép tính toán độ lệch chuẩn (Standard Deviation -
+SD) SD = (P - O) / 6 (σ =��−��
+6)
+3. Các công cụ và kỹ thuật ước lượng thời gian Kỹ thuật PERT : ưu điểm
+➢Buộc phải tính đến nhiều yếu tố (nếu muốn có được ước lượng lạc quan và bi quan)
+
+nên giá trị nhận được là giá trị cân bằng giữa hai thái cực → có ý nghĩa và đáng tin cậy. ➢Buộc người quản lý dự án phải trao đổi với nhiều người (đạt được sự đồng thuận) ➢Làm cho việc lập kế hoạch trở nên chi tiết hơn. Nếu gặp một ước lượng là quá lớn (vượt quá hai tuần hoặc 80 giờ) → phân rã công việc. 3. Các công cụ và kỹ thuật ước lượng thời gian
+Hoạch định theo sơ đồ gantt
+➢Các công việc của dự án và thời gian thực hiện công việc được biểu diễn bằng thanh ngang ➢Biểu đồ Gantt là dạng chuẩn để hiển thị thông tin về lịch biểu dự án bằng cách liệt kê các hoạt động của dự án cùng với ngày bắt đầu và kết thúc theo lịch ➢Mốc
+
+chính (Milestones): là sự kiện có ý nghĩa đối với dự án, có thời gian bằng 0 3. Các công cụ và kỹ thuật ước lượng thời gian
+Hoạch định theo sơ đồ gantt
+
+3. Các công cụ và kỹ thuật ước lượng thời gian Hoạch định theo sơ đồ gantt
+
+➢Ưu điểm: Đơn giản, dễ nhìn thấy công việc, thời gian thực hiện mỗi công việc Thấy rõ tổng tiến độ thực hiện của dự án
+➢Nhược điểm: ??? 3. Các công cụ và kỹ thuật ước lượng thời gian
+Hoạch định theo sơ đồ gantt
+
+3. Các công cụ và kỹ thuật ước lượng thời gian Đường dẫn tới hạn/đường Găng (Critical paths)
+➢Phương pháp CPM (Critical Path Method) là kỹ thuật phân tích dùng để ước lượng thời
+
+gian tổng thể của dự án ➢Đường dẫn tới hạn của dự án là dãy các hoạt động xác định thời gian sớm nhất có thể hoàn tất dự án ➢Đường dẫn tới hạn là đường dẫn dài nhất trong biểu đồ mạng và có lượng thời gian slack or float bé nhất. ➢Slack or Float là khoảng thời gian một công việc có thể trì hoãn và không ảnh hưởng đến thời gian của công vi công việc kế tiếp hay ngày kết thúc của dự án. 3. Các công cụ và kỹ thuật ước lượng thời gian
+Ý nghĩa đường Găng
+➢Mỗi sơ đồ ít nhất có 1 đường găng
+
+➢Tổng thời gian của tất cả các công việc trên đường găng chính là thời gian tối thiểu để hoàn thành dự án ➢Nếu 1 công việc trên đường găng bị trễ → toàn bộ dự án trễ. ➢Muốn rút ngắn thời gian hoàn thành dự án phải tập trung các công việc trên đường gang ➢Với công việc không găng → cho phép xê dịch thời gian thực hiện (không quá thời gian dự trữ) 4. Sơ đồ mạng
+Ý nghĩa
+➢Là một công cụ trực quan mạnh mẽ để biểu diễn các hoạt động của dự án và
+
+mối quan hệ giữa chúng ➢Thể hiện rõ ràng mối quan hệ giữa các hoạt động ➢Ước tính thời gian hoàn thành dự án ➢Phân tích rủi ro ➢Giao tiếp hiệu quả ➢Nâng cao hiệu quả quản lý dự án 4. Sơ đồ mạng
+Sơ đồ mạng đồ thị AOA (Activity On Arc): – Tập Đỉnh (nút) của đồ thị: mỗi đỉnh biểu diễn sự kiện (bắt đầu hay kết thúc công việc của dự án)
+
+– Tập cung: mỗi cung biểu diễn một công việc trong dự án.
+AON (Activity On Node): – Tập Đỉnh (nút) của đồ thị: mỗi đỉnh biểu diễn công việc – Tập cung: mỗi cung biểu diễn quan hệ giữa các côngviệc.
+4. Sơ đồ mạng Sơ đồ mạng đồ thị
+Lập sơ đồ mạng theo qui trình sau: • Phân hoạch công việc theo từng nấc và xác định các côngviệc phải làm ngay trước đó cho mỗi công việc. • Các côngviệc được xếp từ trái sang phải, có ghi thời gian thực hiện. • Nếu
+
+một côngviệc có hai công việc trước trực tiếp ở cùng nấc thì phải nối hai công việc đó bằng một công việc ảo, có thời gian thực hiện bằng không. 4. Sơ đồ mạng
+Sơ đồ mạng đồ thị AOA Có đặc điểm là mỗi hành động đặt trên mũi tên kết nối giữa các nút mạng, các
+vòng tròn thể hiện các sự kiện (như “start” hoặc “end” của một nhiệm vụ nào đó), các đường nối thể hiện các nhiệm vụ hay công việc cần thực hiện của dự án (như công việc được hoàn thành “Build UI”).
+Loại này còn được gọi là phương pháp biểu đồ mũi tên Arrow Diagramming Method (ADM). 4. Sơ đồ mạng
+
+Sơ đồ mạng đồ thị AOA
+
+4. Sơ đồ mạng
+Sơ đồ mạng đồ thị AON Có đặc điểm là mỗi hành động đặt trên node hình chữ nhật có đặc điểm là hành
+động đặt trong nút của sơ đồ trong đó các nút có thể là hình tròn hoặc chữ nhật (thường là chữ nhật), thông tin về nhiệm vụ được viết trong nút, các mũi tên chỉ sự phụ thuộc giữa các nhiệm vụ.
+Loại này còn gọi là phương pháp lược đồ liền trước Precedence Diagramming Method (PDM). 4. Sơ đồ mạng
+Sơ đồ mạng đồ thị AON
+
+4. Sơ đồ mạng
+
+Sơ đồ PERT 4. Sơ đồ mạng
+
+Sơ đồ PERT
+
+Các bước để vẽ biểu đồ PERT :
+
+Bước 1: Liệt kê tất cả các sự kiện và công việc cần làm Bước 2: Sắp xếp các công việc theo danh sách ưu tiên Bước 3: Xác định các phụ thuộc lẫn nhau của công việc Bước 4: Tính toán thời gian hoàn thành cụ thể cho từng sự kiện Bước 5: Thiết lập đường dẫn quan trọng một cách thích hợp Bước 6: Vẽ sơ đồ
+
+Bước 7: Thêm các dữ liệu vào sơ đồ
+Bước 8: Hiệu chỉnh cho phù hợp 4. Sơ đồ mạng
+
+Sơ đồ PERT-Đường Găng (Đường Găng)
+
+- Đường Găng là “một chuỗi các công việc cụ thể liên tiếp nhau quyết định thời gian hoàn thành dự án”, còn gọi là “đường đầy đủ dài nhất” – là đường đi qua hết tất cả công việc thuộc đường cốt yếu này thì dự án mới có thể hoàn thành được. - Một số công việc có thể được thực hiện song song với các công việc nằm trên đường này nên độ dài của đường chính là tổng số thời gian ít nhất cần để hoàn thành dự án. - Tất cả các dự án đều có đường Găng. - Tăng tốc độ hoàn tất các công việc trên đường Găng sẽ trực tiếp rút ngắn thời gian hoàn thành dự án. - Tăng tốc độ hoàn tất các công việc không thuộc đường Găng sẽ không rút ngắn thời gian hoàn thành dự án. 4. Sơ đồ mạng
+Sơ đồ PERT-Đường Găng (Đường Găng)
+Cách xác định đường Găng:
+
+Tổng thời gian từ lúc bắt đầu đến lúc kết thúc là lớn nhất. Hiệu thời gian từ lúc kết thúc đến lúc bắt đầu là nhỏ nhất.
+4. Sơ đồ mạng
+
+Bài tập: Vẽ sơ đồ mạng PERT (AOA và AON) và xác định đường Găng
+4. Sơ đồ mạng Bài tập
+
+4. Sơ đồ mạng Bài tập
+
+Bài tập Cho bảng dữ liệu như bên dưới: tính TE và vẽ PERT
+
+5. Sơ đồ GANTT
+
+Cấu trúc cơ bản của sơ đồ gantt ➢Trục hoành (tiêu đề): Biểu thị thời gian, có thể được chia thành ngày, tuần, tháng hoặc bất kỳ đơn vị thời gian nào phù hợp với dự án. ➢Trục tung (danh sách): Liệt kê các nhiệm vụ hoặc hoạt động của dự án. ➢Các thanh ngang: Mỗi thanh ngang đại diện cho một nhiệm vụ, với: ➢Điểm đầu của thanh: Thời điểm bắt đầu nhiệm vụ. ➢Điểm cuối của thanh: Thời điểm kết thúc nhiệm vụ.Chiều dài của thanh: Thời gian cần thiết để hoàn thành nhiệm vụ. ➢Các cột mốc (Milestones): Biểu thị các điểm quan trọng trong dự án, chẳng hạn
+
+như hoàn thành một giai đoạn quan trọng hoặc một sản phẩm nào đó. 5. Sơ đồ GANTT Sơ đồ GANTT
+
+5. Sơ đồ GANTT Sơ đồ GANTT
+
+Các bước để vẽ biểu đồ Gantt : Bước 1: Liệt kê tất cả các sự kiện và công việc cần làm Bước 2: Xác định các phụ thuộc lẫn nhau của công việc và sắp xếp các công việc theo danh sách ưu tiên Bước 3: Tính toán thời gian hoàn thành cụ thể cho từng sự kiện, công việc Bước 4: Vẽ sơ đồ Bước 5: Thêm các dữ liệu/cột mốc quan trọng vào sơ đồ Bước 6: Hiệu chỉnh cho phù hợp/Cập nhật tiến độ 5. Sơ đồ GANTT Bài tập: Vẽ lại bài tập sơ đồ PERT bằng sơ đồ Gantt
+
+6. Phương pháp đường dẫn tới hạn (Critical Path Method)
+
+Bảng phân tích
+
+Hoạt động Tiên
+
+Thời
+
+ES
+
+EF
+
+LS
+
+LF
+
+quyết
+
+gian (t)
+
+A
+
+-
+
+3
+
+0
+
+3
+
+0
+
+3
+
+Dự trữ (Slack)
+0
+
+Công việc găng?
+Có
+
+B
+
+A
+
+4
+
+3
+
+7
+
+3
+
+7
+
+C
+
+A
+
+2
+
+3
+
+5
+
+7
+
+9
+
+D
+
+B
+
+5
+
+7
+
+12
+
+7
+
+12
+
+E
+
+C
+
+3
+
+5
+
+8
+
+9
+
+12
+
+• ES (Earliest Start): thời gian sớm nhất của một công việc có thể bắt đầu. • EF (Earliest Finish): thời gian sớm nhất của một công việc có thể kết thúc. • LS (Latest Start): thời gian muôn nhất của một công việc có thể bắt đầu. • LF (Latest Finish): thời gian muôn nhất của một công việc có thể kết thúc.
+6. Phương pháp đường dẫn tới hạn (Critical Path Method)
+Cách tính ES, LS, EF, LF
+Tính toán thời gian sớm nhất (ES, EF):
+
+Bắt đầu từ công việc đầu tiên của dự án, gán ES = 0.
+
+0
+
+Có
+
+4
+
+Không
+
+0
+
+Có
+
+4
+
+Không
+
+EF của công việc đầu tiên bằng thời gian thực hiện của nó (EF = ES + thời gian thực hiện). Với mỗi công việc tiếp theo, ES của nó bằng EF lớn nhất của các công việc liền trước. EF của công việc bằng ES cộng với thời gian thực hiện của nó (EF = ES + thời gian thực hiện) 6. Phương pháp đường dẫn tới hạn (Critical Path Method)
+Thời điểm kết thúc sớm (����): ���� = ���� + ��
+Thời điểm bắt đầu sớm (����): Đối với các công việc đầu tiên (không có việc đi trước):
+���� = ��
+
+(Lưu ý: Nếu quy ước ngày bắt đầu là ngày 1, khi đó ���� = 1 và ���� = ���� + �� − 1). Đối với các công việc có một hoặc nhiều việc đi trước trực
+tiếp (Predecessors - ��) ���� = ������ ������ 6. Phương pháp đường dẫn tới hạn (Critical Path Method) Cách tính ES, LS, EF, LF
+Tính toán thời gian muộn nhất (LS, LF):
+Bắt đầu từ công việc cuối cùng của dự án, gán LF bằng EF của nó. LS của công việc cuối cùng bằng LF trừ đi thời gian thực hiện của nó
+(LS = LF - thời gian thực hiện).
+
+Với mỗi công việc trước đó, LF của nó bằng LS nhỏ nhất của các công việc liền sau. LS của công việc bằng LF trừ đi thời gian thực hiện của nó (LS = LF - thời gian thực hiện). 6. Phương pháp đường dẫn tới hạn (Critical Path Method)
+Thời điểm bắt đầu muộn (����): ���� = ���� − ��
+Thời điểm kết thúc muộn (����): Đối với công việc cuối cùng của dự án:
+���� = ����
+Thời điểm kết thúc muộn bằng thời điểm kết thúc sớm của chính nó để đảm bảo dự án không bị trễ hạn (đối với công việc cuối cùng).
+
+Đối với các công việc có một hoặc nhiều việc đi sau trực tiếp (Successors ��): ���� = ������ ������
+6. Phương pháp đường dẫn tới hạn (Critical Path Method) Lưu ý: đối với các
+công việc Găng ( các công việc nằm trên đường Găng) thì:
+ES = LS EF = LF 6. Phương pháp đường dẫn tới hạn (Critical Path Method)
+
+Cách tính ES, LS, EF, LF
+
+Ví dụ:
+Vẽ sơ đồ PERT
+Tính ES, LS, EF, LF Công việc A B C D
+
+Công việc trước A A
+B, C
+
+Thời gian thực hiện 3 2 4 5
+
+6. Phương pháp đường dẫn tới hạn (Critical Path Method) Cách tính ES, LS, EF, LF
+
+Ví dụ:
+
+Vẽ sơ đồ PERT
+
+Tính ES, LS, EF, LF
+
+Công
+
+Công
+
+Thời
+
+ES
+
+EF
+
+LS
+
+LF
+
+việc A
+
+việc
+
+gian
+
+trước
+
+thực
+
+0
+
+3
+
+0
+
+3
+
+-
+
+hiện 3
+
+B
+
+A
+
+2
+
+3
+
+5
+
+5
+
+7
+
+C
+
+A
+
+4
+
+3
+
+7
+
+3
+
+7
+
+D
+
+B, C
+
+5
+
+7
+
+12
+
+7
+
+12
+
+6. Phương pháp đường dẫn tới hạn (Critical Path Method) Cách tính ES
+
+Ví dụ:
+• Công việc A: o ES = 0 (công việc đầu tiên, thực hiện ngay)
+• Công việc B: o ES = EF của A = 3
+• Công việc C: o ES = EF của A = 3
+• Công việc D: o ES = max(EF của B, EF của C) = max(5, 7) = 7
+6. Phương pháp đường dẫn tới hạn (Critical Path Method)
+Cách tính EF Ví dụ:
+• Công việc A: o EF = ES + thời gian thực hiện = 0 + 3 = 3
+• Công việc B:
+
+o EF = ES + thời gian thực hiện = 3 + 2 = 5 • Công việc C:
+o EF = ES + thời gian thực hiện = 3 + 4 = 7 • Công việc D:
+o EF = ES + thời gian thực hiện = 7 + 5 = 12
+6. Phương pháp đường dẫn tới hạn (Critical Path Method)
+Cách tính LS Ví dụ: • Công việc D:
+o LS = LF – thời gian thực hiện D = 12 – 5 =7 o Hoặc LS = ES = 7 • Công việc C: o LS = LF - thời gian thực hiện C = 7 – 4 = 3 o Hoặc LS = LS của D - thời gian thực hiện C = 7 - 4 = 3 o Hoặc LS = ES = 3 • Công việc B:
+
+o LS = LF - thời gian thực hiện B = 7 – 2 = 5 o Hoặc LS = LS của D - thời gian thực hiện B = 7- 2 = 5 • Công việc A: o LS = LF - thời gian thực hiện A = 3 – 3 = 0 o Hoặc LS = Min(LS của B - thời gian thực hiện A, LS của C - thời gian thực hiện A)=Min(5-3, 3-3) =0 o Hoặc LS = ES = 0
+6. Phương pháp đường dẫn tới hạn (Critical Path Method)
+Cách tính LF Ví dụ:
+• Công việc D: o LF= EF = 12 (công việc cuối cùng)
+• Công việc C: o LF = LS của D = 7 o (Hoặc LF = LF của D – thời gian thực hiện = 12-5 =7) o Hoặc LF = EF = 7
+
+• Công việc B: o LF = LS của D = 7 o Hoặc LF = LF của D – thời gian thực hiện = 12-5 = 7
+• Công việc A: o LF = Min (LS của B, LS của C) = Min (5,3) = 3 o Hoặc LF = EF = 3
+6. Phương pháp đường dẫn tới hạn (Critical Path Method)
+Free Slack và Total Slack
+Free Slack: Là khoảng thời gian một công việc có thể trì hoãn mà không làm ảnh hưởng đến thời điểm bắt đầu sớm (����) của bất kỳ công việc nào nối tiếp sau nó.
+
+Total Slack: Là khoảng thời gian mà một công việc có thể trì hoãn mà không làm ảnh hưởng đến tiến độ chung của toàn dự án 6. Phương pháp đường dẫn tới hạn (Critical Path Method)
+Tính Free Slack và Total Slack
+�������� ���������� = ������ ���� (của các công việc tiếp theo) − ���� (của công việc hiện tại)
+Lưu ý: Đối với các công việc kết thúc dự án (không có công việc sau) thời điểm mốc tiếp theo chính là ngày kết thúc dự án
+
+Total Slack = LF – EF = LS – ES
+Lưu ý: các công việc trên đường Găng thì FS = TS=0 7. Cân đối lịch biểu
+Sử dụng đường dẫn tới hạn để cân đối lịch biểu - Free slack hay free float là lượng thời gian mà một hoạt động có thể trì hoãn mà
+không làm trễ thời hạn bắt đầu sớm (early start) của các hoạt động ngay sau nó Total slack hay total float là lượng thời gian mà một hoạt động có thể bị trễ mà
+
+không làm trễ ngày kết thúc dự án
+- Duyệt xuôi trong biểu đồ mạng xác định thời gian (ngày) bắt đầu sớm và ngày kết thúc sớm.
+- Duyệt ngược xác định thời gian (ngày) bắt đầu trễ và ngày kết thúc trễ. 7. Cân đối lịch biểu
+
+5. Cân đối lịch biểu
+
+Các kỹ thuật rút ngắn lịch biểu ➢Rút ngắn thời gian các công việc tới hạn bằng cách bổ sung tài nguyên hoặc thay đổi phạm vi ➢Crashing: rút ngắn lịch biểu nhiều nhất với chi phí gia tăng bé nhất ➢Fast tracking: thực hiện song song hoặc chồng lên nhau ➢Lead Time: Lead time là thời gian âm bởi nó hoạt động đồng bộ với nhau ➢Lag Time: Lag time là thời gian chờ ➢Các kỹ thuật khác dựa trên kinh nghiệm: chạy nước rút, làm ngoài giờ, thêm giờ,…
+7. Cân đối lịch biểu
+
+Điều chỉnh sơ đồ mạng theo thời gian ➢Trong thực tế, có rất nhiều trường hợp thời gian hoàn thành mong muốn (D) nhỏ hơn thời gian tối ưu để hoàn thành dự án tính theo đường găng
+→ để đảm bảo thời gian qui định D, ta phải tìm cách rút ngắn thời gian đường găng S 7. Cân đối lịch biểu Biện pháp rút ngắn đường găng
+➢Bố trí các công việc song song thay vì nối tiếp trong sơ đồ mạng
+
+➢Phân phối lại nguồn lực: tăng công nhân, tăng giờ lao động, tăng công suất thiết bị ➢Thay đổi biện pháp kỹ thuật
+➢Biện pháp rút ngắn thời gian đường găng → chi phí dự án tăng 7. Cân đối lịch biểu
+Một số lưu ý khi lập lịch biểu và cân đối lịch biểu
+➢Các ngày nghỉ, ngày lễ, các sự kiện quan trọng của tổ chức ➢Các hạn chế về thời gian của từng công việc cụ thể: cần nhận dạng rõ, đầy đủ để lập kế hoạch ➢Cần trao đổi với nhà tài trợ, các tổ chuyên môn, đơn vị thuê khoán, phòng ban chức năng, khách hàng … để có đủ thông tin cần thiết lập thời biểu ➢ Nên xem lại BCV đã viết đủ rõ ràng, đủ chi tiết chưa trước khi ước lượng thời gian cho
+
+công việc. ➢Với các công việc gần giống nhau thì ước lượng thời gian cũng gần giống nhau, không quá chênh lệch. ➢Không bao giờ có được ước lượng chính xác hoàn toàn. Cố gắng sao cho có được ước lượng hợp lý 7. Cân đối lịch biểu
+Một số lưu ý khi lập lịch biểu và cân đối lịch biểu
+➢ Không bao giờ có được ước lượng chính xác hoàn toàn. Cố gắng sao cho có được ước lượng hợp lý.
+➢Việc ước lượng mang tính chủ quan. Do đó nếu có thể kết hợp được với những ý kiến đánh giá độc lập của người khác để chỉnh lại ước lượng cho mình. Tuy nhiên, những ý kiến của người khác chỉ để tham khảo, không nên chấp nhận một cách vội vã.
+
+➢Cần viết tài liệu khi ước lượng. Tài liệu này là cơ sở để trao đổi với mọi người, đồng thời cũng mang tính chất một bản cam kết (về tâm lý) của những người sau này sẽ tham gia công việc. 8. Một số hướng dẫn cho việc ước lượng thời gian cho dự án phần mềm Khi ước lượng thời gian quá cao ➢Kiểm chứng lại để khẳng định tính hợp lý của ước lượng (có bị thổi phồng?) ➢So sánh với những dự án tương tự đã làm. ➢Có thể thu hẹp phạm vi công việc. ➢Tìm cách tiết kiệm thời gian (dùng lại những kết quả đã có trước đây,…) ➢Giảm chất lượng sản phẩm???
+
+➢Cố gắng tuyển chọn những nhân viên kỹ thuật có trình độ cao hơn (chi phí lại cao hơn). ➢Đề nghị cung cấp thiết bị tốt, mới (tuy nhiên nhân tố quyết định vẫn là con người) 8. Một số hướng dẫn cho việc ước lượng thời gian cho dự án phần
+mềm Khi ước lượng quá thấp
+➢Kiểm chứng lại để khẳng định tính hợp lý của ước lượng (có bị ép xuống?) ➢Tăng lên một chút (nhân thêm một tỷ lệ %), bù đắp cho tính “lạc quan” trong khi ước lượng. ➢Thách thức những người tham gia công việc: thông qua các cam kết. 8. Một số hướng dẫn cho việc ước lượng thời gian cho dự án phần
+mềm Các hệ số dự phòng cần tính đến
+
+8. Một số hướng dẫn cho việc ước lượng thời gian cho dự án phần mềm Các hệ số dự phòng cần tính đến
+
+9. Tổng kết ➢Ước lượng là khả năng yếu nhất của chúng ta. Thế mà tất cả mọi kế hoạch và kiểm
+
+soát của ta đều phụ thuộc vào kĩ năng ước lượng. ➢Ước lượng là một quá trình lặp - nó cần phải được hiệu chỉnh dần. ➢Ước lượng là một nghệ thuật. Không tồn tại phần mềm hay công cụ nào (chính xác) có sẵn để giúp chúng ta làm việc này. ➢Kinh nghiệm, thống kê cũng rất có ích khi ước lượng. ➢Điều mấu chốt cho việc ước lượng là chia nhỏ. Nếu công việc được chia thành những phần nhỏ hơn và bạn tính toán ước lượng cho từng phần việc nhỏ, một số phần sẽ có thể được ước lượng thừa, một số phần khác bị ước lượng thiếu. Cuối cùng bạn phải lấy trung bình - và đó cũng là điểm duy nhất có vấn đề. Bài tập
+Cho bảng dữ liệu như bên dưới:
+
+Bài tập Cho bảng dữ liệu như bên dưới:
+
+a. Vẽ lại bảng theo bảng danh sách công việc và thứ tự ưu tiên
+b. Vẽ sơ đồ PERT và xác định đường Găng c. Vẽ sơ đồ AOA và xác định đường Găng
+
+Vẽ sơ đồ AOA và xác định đường Găng
+Bài tập
+Cho bảng dữ liệu như bên dưới:
+
+Bài tập
+
+Vẽ sơ đồ AOA và xác định đường Găng
+
+Cho bảng dữ liệu như bên dưới: tính TE và vẽ PERT,
+
+AOA, AON, GANTT Bài tập
+
+Ví dụ: Vẽ sơ đồ PERT, xác định đường Găng Tính ES, LS, EF, LF
+
+Công việc Mô tả
+
+Công việc trước Thời gian (ngày)
+
+A
+
+Lên danh sách khách mời
+
+-
+
+1
+
+B
+
+Lựa chọn địa điểm
+
+-
+
+2
+
+C
+
+Gửi thiệp mời
+
+A
+
+3
+
+D
+
+Chuẩn bị đồ ăn
+
+-
+
+4
+
+E
+
+Trang trí địa điểm
+
+B
+
+1
+
+F
+
+Mua quà
+
+-
+
+1
+
+G
+
+Đón khách
+
+C, E
+
+1
+
+Bài tập
+
+Ví dụ:
+
+Vẽ sơ đồ PERT, xác định đường Găng
+
+Tính ES, LS, EF, LF
+
+Công việc
+
+Mô tả
+
+Công việc trước
+
+A Nghiên cứu thị trường
+
+-
+
+B
+
+Thiết kế giao diện
+
+A
+
+C
+
+Lập trình chức năng
+
+B
+
+D
+
+Kiểm thử phần mềm
+
+C
+
+E
+
+Xây dựng cơ sở dữ liệu
+
+B
+
+F
+
+Triển khai ứng dụng
+
+D, E
+
+Bài tập
+
+Thời gian (tuần)
+2 3 4 2 3 1
+
+Chi phí (triệu đồng)
+10 15 30 10 20 5
+
+Tính Free Slack và Total Slack
+
+Bài tập
+
+Thực hiện các bài tập đã làm và tính Free Slack
+
+Giả sử bạn cần xây dựng “ứng dụng quản lý công việc”. Hãy xác định các bước và vẽ sơ đồ PERT cho việc thực hiện ứng dụng này và xác định đường Găng
+
+

@@ -1,0 +1,72 @@
+FILE: BCCN-LeHuuHuy.docx
+PARAGRAPHS: 60 TABLES: 3
+P1 [Normal] ỦY BAN NHÂN DÂN THÀNH PHỐ HỒ CHÍ MINH
+P2 [Normal] TRƯỜNG ĐẠI HỌC SÀI GÒN
+P3 [Normal] KHOA CÔNG NGHỆ THÔNG TIN
+P5 [Title] BÁO CÁO CÁ NHÂN LÊ HỮU HUY
+P6 [Normal] HỌC PHẦN CÁC CÔNG NGHỆ LẬP TRÌNH HIỆN ĐẠI
+P12 [Normal] THÀNH PHỐ HỒ CHÍ MINH
+P14 [Heading 1] 1. BỐI CẢNH VÀ MỤC TIÊU HỌC TẬP
+P15 [Normal] Đồ án nhóm 06 xây dựng hệ thống đặt vé xem phim bằng Spring Boot theo kiến trúc nhiều dịch vụ. Thao tác chọn ghế liên quan đồng thời đến suất chiếu, quyền người dùng, đơn đặt vé và kết quả thanh toán; vì vậy cần đối chiếu dữ liệu qua nhiều thành phần. Báo cáo trình bày công việc em đảm nhiệm theo nhật ký của nhóm, kiến thức đã vận dụng và kết quả kiểm thử có chứng cứ.
+P16 [Normal] Theo nhật ký công việc của nhóm, em khởi tạo hạ tầng và Identity, sau đó tập trung vào Booking, Payment và tích hợp các dịch vụ. Catalog và Marketing có thành viên phụ trách riêng; các kết quả toàn hệ thống được ghi là kết quả nhóm, không quy cho riêng em.
+P17 [Normal] Mục tiêu cá nhân là hiểu rõ đường đi từ HTTP request qua Spring Security, controller, service, repository và hệ thống phụ trợ; xác định ranh giới transaction giữa các dịch vụ; thiết kế các trường hợp kiểm thử khi cạnh tranh cùng ghế hoặc callback lặp; và biết phân biệt kết quả chạy thực tế với phương án mới dừng ở mức thiết kế.
+P18 [Heading 1] 2. CÔNG VIỆC VÀ ĐÓNG GÓP CÁ NHÂN
+P19 [Heading 2] 2.1. Phạm vi được phân công theo nhật ký
+P20 [Normal] Ở giai đoạn khởi tạo, em thiết lập repository, Docker Compose, Kong Gateway, Keycloak/JWT, Kafka, cấu hình Brevo và realm JSON. Tiếp đó em xử lý Kafka deserializer, CORS, Keycloak HTTPS, cấu hình đăng nhập và tài liệu schema. Khi bổ sung Media Service, em xây dựng API upload S3 ban đầu và Dockerfile cho Media, Notification. Những phần này tạo nền tảng để các dịch vụ giao tiếp và chạy trong môi trường local; lỗi cấu hình liên dịch vụ và thông tin xác thực là khó khăn chính.
+P21 [Heading 2] 2.2. Giữ ghế, tạo đơn và dữ liệu nhất quán
+P22 [Normal] Ở giai đoạn xây dựng nghiệp vụ, em tham gia cấu trúc Booking và Payment, kết nối gRPC giữa Booking và Catalog, rồi tích hợp Booking với Marketing và luồng Saga. Trong phần giữ ghế, Redis dùng khóa có TTL để giữ tạm; khi đơn PAYMENT_PENDING đã có BookingSeat và SeatClaim, PostgreSQL tiếp tục ngăn bán lại ghế dù khóa Redis hết hạn. Ràng buộc unique trên cặp suất chiếu–ghế bảo vệ trường hợp hai transaction cùng ghi.
+P23 [Normal] Kiểm tra hợp lệ không chỉ là ID ghế tồn tại. Ghế phải thuộc phòng của suất chiếu, còn hoạt động, chưa nằm trong đơn đang có hiệu lực và chưa thuộc khóa của chủ khác. Đặt điều kiện đúng tại API giữ ghế giúp từ chối sớm; bước tạo đơn vẫn phải kiểm tra lại vì trạng thái có thể đổi giữa hai request. Khi hủy đơn đủ điều kiện, SeatClaim được nhả; không được coi logout là thao tác tự động hủy đơn đang chờ thanh toán.
+P24 [Heading 2] 2.3. Thanh toán và xử lý bất định giữa dịch vụ
+P25 [Normal] Em tham gia rà soát Payment, VNPay return URL và callback, vấn đề timeout, thông báo và các nhánh bù trừ Saga. Trình duyệt quay lại trang thanh toán không phải nguồn xác nhận giao dịch. Backend cần đối chiếu chữ ký, mã merchant, đơn, số tiền, đơn vị tiền và trạng thái trước khi xác nhận vé. Callback trùng phải idempotent; đơn đã hủy nhưng tiền đến muộn được đánh dấu REFUND_PENDING để đối soát, không thể tự nhận là đã hoàn tiền.
+P27 [Heading 2] 2.4. Kiểm thử luồng và đo tải
+P28 [Normal] Ở giai đoạn kiểm thử và hoàn thiện checkout, em bổ sung kịch bản k6, rà soát truy vấn N+1, khóa ghế, Identity và luồng VNPay; đồng thời đối chiếu các ca Booking/Payment với Redis, PostgreSQL và API qua Kong. Em tách kết quả của các phép kiểm tự động khỏi thanh toán hoặc gửi email thực tế. Các trường hợp đáng chú ý gồm:
+P29 [Bullets report] • Hai tài khoản tranh cùng một ghế: một chủ giữ được, chủ kia nhận xung đột.
+P30 [Bullets report] • Giữ nhiều ghế mà một ghế đã bị khóa: từ chối cả yêu cầu, không giữ dở ghế còn lại.
+P31 [Bullets report] • Redis hết TTL sau khi đã tạo đơn: SeatClaim vẫn ngăn tạo đơn thứ hai; hủy hợp lệ mới giải phóng.
+P32 [Bullets report] • Callback lặp, sai chữ ký/số tiền hoặc đến sau khi hủy: không phát vé trùng, không xác nhận sai.
+P33 [Heading 2] 2.5. Tích hợp và triển khai local
+P34 [Normal] Ở giai đoạn tích hợp cuối, em hoàn thiện script demo, tài khoản thử, kiểm tra dữ liệu mẫu, Redis Lua/JWT, Outbox/CDC, Flyway và tài liệu vận hành. Theo nhật ký, em bổ sung API MediaService cấp chữ ký upload poster Cloudinary cho quản trị viên có quyền, cấu hình môi trường/Docker và unit test cho chữ ký cùng lỗi thiếu cấu hình. API S3 trước đó còn trong mã nhưng mặc định tắt. Hướng dẫn chạy từ một bản clone mới đã được viết; việc khởi tạo trên database hoàn toàn rỗng chưa có kết quả kiểm thử để công bố.
+P35 [Heading 1] 3. KIẾN THỨC SPRING BOOT ĐÃ VẬN DỤNG
+P36 [Heading 2] 3.1. IoC và Dependency Injection
+P37 [Normal] Các thành phần như controller, service và repository do Spring quản lý. Constructor injection giúp tách trách nhiệm giữa lớp nhận request và lớp xử lý nghiệp vụ, đồng thời cho phép mock Catalog hoặc bộ giải mã JWT trong bài kiểm thử riêng. Mock có ích khi cô lập quy tắc nhưng không thay cho kiểm thử với hạ tầng thật.
+P38 [Heading 2] 3.2. REST Controller và Spring Security
+P39 [Normal] Controller khai báo endpoint giữ/nhả ghế, đặt/xem/hủy đơn và thanh toán; Spring Security lấy danh tính từ JWT, thay vì tin ID chủ do client tự gửi. Với bản hiện tại, mua vé yêu cầu đăng nhập; không duy trì phiên khách vãng lai để tạo đơn. Các phản hồi 400, 401 và 409 thể hiện lần lượt đầu vào sai, chưa xác thực và xung đột nghiệp vụ.
+P40 [Heading 2] 3.3. Spring Data JPA và transaction
+P41 [Normal] JPA lưu Booking, BookingSeat, SeatClaim và Payment; migration Flyway đặt ràng buộc dữ liệu ở PostgreSQL. Transaction bảo vệ thao tác ghi trong một dịch vụ; khóa Redis không thay transaction DB. Hai transaction đồng thời cùng claim một cặp suất chiếu–ghế phải chỉ có một transaction commit, còn transaction kia bị unique constraint chặn. Em cũng tìm hiểu cách tránh N+1 khi truy xuất quan hệ.
+P42 [Heading 2] 3.4. Validation, tích hợp và xử lý ngoại lệ
+P43 [Normal] Bean Validation xử lý hình dạng dữ liệu vào; service kiểm tra quyền chủ, tình trạng suất chiếu, ghế và đơn tại thời điểm dùng. Redis Lua cho phép thao tác giữ một lô ghế nguyên tử; gRPC lấy dữ liệu Catalog; Kafka/Outbox phục vụ trao đổi liên dịch vụ. Khi hạ tầng mất kết nối hoặc kết quả thanh toán chưa rõ, cần giữ trạng thái thận trọng và đối soát, không suy đoán thành công từ phía giao diện.
+P44 [Heading 1] 4. KẾT QUẢ, HẠN CHẾ VÀ TỰ ĐÁNH GIÁ
+P45 [Normal] Kết quả kiểm thử là kết quả của nhóm trên source đã đối chiếu, không quy toàn bộ test cho riêng em. Toàn reactor đạt 89 ca, không lỗi, không thất bại và không bỏ qua; Booking đạt 44 ca, Payment đạt 14 ca. Ca PostgreSQL kiểm hai transaction tranh một claim. Qua Kong, smoke giữ/nhả ghế đạt 6/6 bước; luồng đơn chờ thanh toán sau khi Redis hết TTL đạt 9/9 bước. Lần tải k6 với 50 JWT khác chủ ghi một yêu cầu giữ thành công, 49 xung đột, không phản hồi bất thường; p95 HTTP là 697,70 ms. Bảng sau ghi trực tiếp output cần thiết để đối chiếu.
+P46 [Normal] Bảng kết quả kiểm thử trên môi trường local
+P47 [Normal] 4.1. Giới hạn chứng cứ và sử dụng AI
+P48 [Small note] Các test H2/mock không chứng minh VNPay sandbox, email thực hay toàn bộ chuỗi sự kiện Kafka/Saga; ca PostgreSQL kiểm ràng buộc DB trực tiếp, không phải hai HTTP request đồng thời. Có lần thử k6 ban đầu lỗi do Catalog gRPC chưa sẵn sàng; chưa đo được 1.000 JWT trên backend hiện tại. Em sử dụng AI để hỗ trợ đọc mã, đề xuất tình huống cạnh biên, soạn/chỉnh bài test, lệnh kiểm tra và biên tập báo cáo. Em/nhóm phải tự đối chiếu mã nguồn, chạy kiểm thử và xác nhận số liệu; không xem đầu ra AI là bằng chứng chạy hoặc nhận phần việc của bạn khác.
+P49 [Heading 1] 5. KHÓ KHĂN KỸ THUẬT VÀ CÁCH TIẾP CẬN
+P50 [Heading 2] 5.1. Ranh giới Redis và PostgreSQL
+P51 [Normal] TTL Redis có thể hết trong khi SeatClaim của đơn còn hiệu lực. Em tách giai đoạn giữ tạm khỏi giữ trong đơn, kiểm tra lại DB rồi dựa vào unique constraint để chặn race khi ghi. Bài test Redis và PostgreSQL chứng minh các lớp khác nhau, không thay thế nhau.
+P52 [Heading 2] 5.2. Thanh toán đến muộn và callback trùng
+P53 [Normal] VNPay có thể trả kết quả sau khi hủy đơn, logout hoặc qua nhiều callback. Không cấp vé từ return URL, không coi REFUND_PENDING là đã hoàn tiền; phải kiểm chữ ký và dữ liệu đơn. Outbox/idempotency hạn chế sự kiện lặp nhưng chưa thay thế đối soát thực tế.
+P54 [Heading 2] 5.3. Kiểm thử trên môi trường phân tán
+P55 [Normal] Mock cô lập lỗi nhưng không phát hiện đủ lệch cấu hình Keycloak, gRPC, schema hoặc Redis. Phép kiểm của nhóm đi từ service/controller đến Redis, race PostgreSQL, API qua Kong rồi k6. p95 của burst 50 request không đại diện thông lượng dài hạn hay bài đo 1.000 người dùng.
+P56 [Heading 2] 5.4. Phối hợp nhóm và truy xuất nguồn gốc
+P57 [Normal] Booking phụ thuộc Catalog và Marketing. Thay đổi API cần trao đổi hợp đồng dữ liệu và kiểm tra hồi quy. Em học cách gắn kết quả với RUN_ID, môi trường chạy và artifact; nhật ký là căn cứ phân công, không tự chứng minh mọi mục tiêu đã hoàn thành.
+P58 [Heading 1] 6. ĐỊNH HƯỚNG HOÀN THIỆN VÀ KẾT LUẬN
+P59 [Normal] Em cần đo 1.000 JWT hợp lệ; thử hai HTTP request tạo đơn đồng thời; đối soát VNPay sandbox, hoàn tiền và email thực; truy vết event ID xuyên Booking–Payment–Kafka. Mỗi phép đo phải lưu kết quả và điều kiện chạy.
+P60 [Normal] Qua phần việc hạ tầng, Identity, Booking và Payment, em hiểu rằng backend đặt vé phải giữ dữ liệu nhất quán và từ chối đúng khi có tranh chấp. Báo cáo phản ánh phần tham gia theo nhật ký và kết quả nhóm đã đo, không thay cho đối chiếu commit và đánh giá của giảng viên.
+TABLE 1 rows=4 cols=2
+T1R1: Nhóm thực hiện | 06
+T1R2: Sinh viên | Lê Hữu Huy
+T1R3: Mã số sinh viên | 3123560033
+T1R4: Giảng viên hướng dẫn | Phạm Thi Vương
+TABLE 2 rows=5 cols=3
+T2R1: Tầng | Trách nhiệm | Ví dụ trong CGV
+T2R2: Controller | Tiếp nhận HTTP và trả mã trạng thái | Giữ ghế, tạo/hủy đơn, callback thanh toán
+T2R3: Service | Đối chiếu quyền và điều kiện nghiệp vụ | JWT subject, ghế hợp lệ, idempotency callback
+T2R4: Repository / JPA | Lưu và truy vấn trong transaction | BookingSeat, SeatClaim, Payment; unique ghế
+T2R5: DTO / Mapper | Định hình dữ liệu vào/ra | Kiểm tra dữ liệu checkout và phản hồi API
+TABLE 3 rows=6 cols=3
+T3R1: Phép kiểm | Output ghi nhận | Ý nghĩa
+T3R2: Toàn reactor | 89 ca; failures=0; errors=0; skipped=0; BUILD SUCCESS | Tổng hợp tám module; kiểm thử Notification dùng cấu hình giả, không gửi email.
+T3R3: Booking và Payment | Booking 44 ca; Payment 14 ca; mỗi module lỗi/thất bại/bỏ qua = 0 | Gồm race PostgreSQL trực tiếp; callback Payment dùng mock/chữ ký test.
+T3R4: Smoke qua Kong | 6/6 bước đạt; mã HTTP: 200, 409, 200, 200, 200, 200 | B không nhả được khóa A dù request nhả trả 200; TTL không đổi.
+T3R5: Redis TTL và SeatClaim | 9/9 bước đạt; claim 1 → 0; Redis TTL=-2; B nhận 409 khi claim còn | A hủy đơn rồi B mới giữ lại được ghế.
+T3R6: k6 cùng một ghế | 50 request; success=1; conflicts=49; unexpected=0; p95=697,70 ms | JWT khác chủ; đối chiếu owner Redis đạt; không đo thanh toán hay 1.000 JWT.

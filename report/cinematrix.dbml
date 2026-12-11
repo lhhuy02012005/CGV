@@ -1,0 +1,388 @@
+// CineMatrix: lược đồ CSDL sinh từ JPA entity (dán vào https://dbdiagram.io)
+// Một máy chủ PostgreSQL; mỗi service chỉ đọc/ghi nhóm bảng của mình.
+// Tham chiếu giữa các service chỉ lưu id, không có khóa ngoại (ghi chú cuối tệp).
+
+TableGroup IdentityService {
+  membership_tiers
+  users
+  user_connected_accounts
+}
+
+Table membership_tiers {
+  code varchar [pk]
+  name varchar
+  min_spend decimal
+  description varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table users {
+  id varchar [pk]
+  email varchar
+  full_name varchar
+  phone varchar
+  birth_date date
+  gender varchar
+  address varchar
+  status varchar
+  membership_tier varchar
+  total_spend_ytd decimal
+  version int
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table user_connected_accounts {
+  id uuid [pk]
+  user_id varchar
+  provider varchar
+  provider_id varchar
+  provider_email varchar
+  access_token varchar
+  token_expires_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+TableGroup CatalogService {
+  regions
+  cinemas
+  cinema_amenities
+  rooms
+  seat_types
+  seats
+  genres
+  movies
+  movie_genres
+  movie_casts
+  showtimes
+  articles
+  events
+}
+
+Table regions {
+  id int [pk]
+  name varchar
+  slug varchar
+}
+
+Table cinemas {
+  id uuid [pk]
+  region_id int
+  name varchar
+  address varchar
+  phone varchar
+  opening_hours varchar
+  latitude double
+  longitude double
+  status varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table cinema_amenities {
+  cinema_id uuid
+  amenity varchar
+  indexes {
+    (cinema_id, amenity) [pk]
+  }
+}
+
+Table rooms {
+  id uuid [pk]
+  cinema_id uuid
+  name varchar
+  format varchar
+  total_seats int
+  row_count int
+  column_count int
+  status varchar
+}
+
+Table seat_types {
+  name varchar [pk]
+  surcharge decimal
+  description varchar
+}
+
+Table seats {
+  id uuid [pk]
+  room_id uuid
+  row_char varchar
+  seat_number int
+  seat_type_name varchar
+  is_active boolean
+}
+
+Table genres {
+  id int [pk]
+  name varchar
+  slug varchar
+}
+
+Table movies {
+  id uuid [pk]
+  title varchar
+  original_title varchar
+  synopsis varchar
+  director varchar
+  language varchar
+  country varchar
+  subtitle varchar
+  supported_modes varchar
+  age_rating varchar
+  duration_minutes int
+  release_date date
+  end_date date
+  showing_status varchar
+  poster_url varchar
+  backdrop_url varchar
+  trailer_youtube_url varchar
+  is_featured boolean
+  status varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table movie_genres {
+  movie_id uuid
+  genre_id int
+  indexes {
+    (movie_id, genre_id) [pk]
+  }
+}
+
+Table movie_casts {
+  id uuid [pk]
+  movie_id uuid
+  actor_name varchar
+  character_name varchar
+  role_type varchar
+  avatar_url varchar
+  display_order int
+}
+
+Table showtimes {
+  id uuid [pk]
+  movie_id uuid
+  room_id uuid
+  show_date date
+  start_time timestamp
+  end_time timestamp
+  language varchar
+  subtitle_language varchar
+  viewing_mode varchar
+  format varchar
+  base_price decimal
+  available_seats int
+  status varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table articles {
+  id uuid [pk]
+  title varchar
+  slug varchar
+  thumbnail_url varchar
+  content text
+  excerpt text
+  category varchar
+  tags varchar
+  author_name varchar
+  views int
+  is_featured boolean
+  is_trending boolean
+  movie_id uuid
+  published_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table events {
+  id uuid [pk]
+  title varchar
+  description text
+  thumbnail_url varchar
+  event_date date
+  event_time time
+  location_name varchar
+  cinema_id uuid
+  registration_url varchar
+  max_attendees int
+  current_attendees int
+  status varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+TableGroup BookingService {
+  bookings
+  booking_seats
+  booking_seat_claims
+  outbox_booking_events
+}
+
+Table bookings {
+  id uuid [pk]
+  user_id varchar
+  guest_name varchar
+  guest_email varchar
+  guest_phone varchar
+  showtime_id uuid
+  promotion_id uuid
+  total_base_amount decimal
+  discount_amount decimal
+  final_amount decimal
+  payment_deadline timestamp
+  qr_code_url varchar
+  cancelled_at timestamp
+  checked_in_at timestamp
+  checked_in_by varchar
+  refund_request_status varchar
+  refund_requested_at timestamp
+  refund_request_reason varchar
+  refund_request_note varchar
+  status varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table booking_seats {
+  id uuid [pk]
+  booking_id uuid
+  seat_id uuid
+  showtime_id uuid
+  price decimal
+  seat_label varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table booking_seat_claims {
+  id uuid [pk]
+  showtime_id uuid
+  seat_id uuid
+  booking_id uuid
+}
+
+Table outbox_booking_events {
+  id uuid [pk]
+  aggregate_id varchar
+  aggregate_type varchar
+  event_type varchar
+  payload varchar
+  is_published boolean
+  retry_count int
+  next_attempt_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+TableGroup PaymentService {
+  payments
+  payment_logs
+  outbox_payment_events
+}
+
+Table payments {
+  id uuid [pk]
+  provider varchar
+  booking_id uuid
+  user_id varchar
+  amount decimal
+  status varchar
+  transaction_id varchar
+  payment_method varchar
+  currency varchar
+  paid_at timestamp
+  refund_amount decimal
+  refunded_at timestamp
+  payload varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table payment_logs {
+  id uuid [pk]
+  payment_id uuid
+  description varchar
+  raw_request varchar
+  raw_response varchar
+  ip_address varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table outbox_payment_events {
+  id uuid [pk]
+  aggregate_id varchar
+  aggregate_type varchar
+  event_type varchar
+  payload varchar
+  is_published boolean
+  retry_count int
+  next_attempt_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+TableGroup MarketingService {
+  promotions
+  promotion_usages
+}
+
+Table promotions {
+  id uuid [pk]
+  code varchar
+  name varchar
+  description varchar
+  discount_type varchar
+  discount_value decimal
+  max_discount_amount decimal
+  min_order_value decimal
+  applicable_tier varchar
+  valid_from timestamp
+  valid_to timestamp
+  usage_limit int
+  max_uses_per_user int
+  is_active boolean
+  version bigint
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table promotion_usages {
+  id uuid [pk]
+  promotion_id uuid
+  user_id varchar
+  booking_id uuid
+  discount_applied decimal
+  used_at timestamp
+}
+
+Ref: users.membership_tier > membership_tiers.code
+Ref: user_connected_accounts.user_id > users.id
+Ref: promotion_usages.promotion_id > promotions.id // liên kết logic, không có khóa ngoại
+Ref: cinemas.region_id > regions.id
+Ref: cinema_amenities.cinema_id > cinemas.id
+Ref: events.cinema_id > cinemas.id
+Ref: rooms.cinema_id > cinemas.id
+Ref: seats.room_id > rooms.id
+Ref: seats.seat_type_name > seat_types.name
+Ref: movie_genres.movie_id > movies.id
+Ref: movie_genres.genre_id > genres.id
+Ref: movie_casts.movie_id > movies.id
+Ref: showtimes.movie_id > movies.id
+Ref: showtimes.room_id > rooms.id
+Ref: articles.movie_id > movies.id
+Ref: booking_seats.booking_id > bookings.id
+Ref: booking_seat_claims.booking_id > bookings.id // liên kết logic, không có khóa ngoại
+Ref: payment_logs.payment_id > payments.id
+
+// bookings.showtime_id -> showtimes.id (khác service)
+// bookings.promotion_id -> promotions.id (khác service)
+// booking_seats.seat_id -> seats.id (khác service)
+// payments.booking_id -> bookings.id (khác service)
+// promotion_usages.booking_id -> bookings.id (khác service)

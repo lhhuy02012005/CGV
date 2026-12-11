@@ -1,0 +1,68 @@
+FILE: BCCN-VuHongVinhKhang.docx
+PARAGRAPHS: 58 TABLES: 3
+P1 [Normal] ỦY BAN NHÂN DÂN THÀNH PHỐ HỒ CHÍ MINH
+P2 [Normal] TRƯỜNG ĐẠI HỌC SÀI GÒN
+P3 [Normal] KHOA CÔNG NGHỆ THÔNG TIN
+P5 [Normal] BÁO CÁO CÁ NHÂN
+P6 [Normal] HỌC PHẦN CÁC CÔNG NGHỆ LẬP TRÌNH HIỆN ĐẠI
+P12 [Normal] THÀNH PHỐ HỒ CHÍ MINH · THÁNG 11 NĂM 2026
+P14 [Heading 1] 1. BỐI CẢNH VÀ MỤC TIÊU HỌC TẬP
+P15 [Normal] Spring Boot hỗ trợ xây dựng ứng dụng Java phía máy chủ thông qua cơ chế cấu hình tự động, hệ sinh thái Spring và cách tổ chức mã nguồn theo trách nhiệm. Trong hệ thống đặt vé, backend không chỉ nhận và trả JSON mà còn phải xác thực dữ liệu, kiểm soát ràng buộc nghiệp vụ và phối hợp giữa API với cơ sở dữ liệu.
+P16 [Normal] Trong phạm vi đồ án nhóm, em được phân công làm việc với CatalogService, nơi quản lý thông tin phục vụ việc tìm kiếm và tổ chức hoạt động chiếu phim. Đây là phần phù hợp để vận dụng kiến thức học phần vì một yêu cầu nhỏ, chẳng hạn cập nhật suất chiếu hoặc quản lý ghế, vẫn liên quan đến nhiều lớp và nhiều điều kiện dữ liệu.
+P17 [Normal] Mục tiêu cá nhân của em là hiểu được luồng xử lý từ HTTP request đến service và repository; tổ chức lớp rõ trách nhiệm; kiểm tra đầu vào và trạng thái dữ liệu; đồng thời thực hành đối chiếu hành vi API với quy tắc nghiệp vụ thay vì chỉ dừng ở thao tác tạo, sửa, xóa.
+P18 [Heading 1] 2. CÔNG VIỆC VÀ ĐÓNG GÓP CÁ NHÂN
+P19 [Heading 2] 2.1. Phạm vi được phân công
+P20 [Normal] Em tập trung vào CatalogService của backend CGV. Trong kiến trúc nhiều dịch vụ, CatalogService phụ trách dữ liệu danh mục như phim, rạp, phòng chiếu, ghế, loại ghế, thể loại và suất chiếu. Các chức năng thanh toán, đặt vé, định danh hoặc giao diện người dùng thuộc những phạm vi khác; báo cáo này không quy những phần đó thành sản phẩm do em tự xây dựng.
+P21 [Heading 2] 2.2. Xây dựng và điều chỉnh mô hình dữ liệu
+P22 [Normal] Một nội dung em tham gia là xây dựng, rà soát entity và quan hệ JPA cho các đối tượng như Showtime, Article, Event và MovieGenre. Công việc bao gồm xem xét khóa chính/khóa ngoại, quan hệ giữa các bảng, enum thể hiện trạng thái và những trường được phép để trống. Với bảng liên kết, cần quan tâm đến khóa ghép để tránh làm sai danh tính của một bản ghi.
+P23 [Normal] Bài học quan trọng ở phần này là mô hình dữ liệu cần phản ánh nghiệp vụ trước khi thiết kế API. Ví dụ, ghế nằm trong một phòng chiếu cụ thể; suất chiếu gắn với một phòng và một khoảng thời gian. Nếu bỏ qua các quan hệ ấy, API có thể nhận dữ liệu hợp lệ về mặt kiểu nhưng sai về mặt nghiệp vụ.
+P24 [Heading 2] 2.3. Tổ chức REST API và xử lý tại tầng service
+P25 [Normal] Em tham gia phát triển và điều chỉnh các lớp controller, DTO, mapper và service trong module Catalog. Controller tiếp nhận URL, tham số, request body và trả về HTTP response; service xử lý quy tắc nghiệp vụ; repository thực hiện truy vấn dữ liệu. Việc phân tách này giúp tránh đưa điều kiện nghiệp vụ trực tiếp vào controller và giúp một quy tắc có thể được kiểm tra riêng.
+P27 [Heading 2] 2.4. Bổ sung kiểm tra hợp lệ và xử lý xung đột
+P28 [Normal] Trong quá trình rà soát CatalogService, em đã tham gia xử lý các tình huống liên quan đến định tuyến phòng chiếu, kiểm tra ghế/suất chiếu, bảo vệ dữ liệu đang được tham chiếu và thống nhất cách phản hồi lỗi. Đáng chú ý là các quy tắc không thể được thay thế hoàn toàn bằng annotation như @NotBlank: nhiều điều kiện cần truy vấn trạng thái hiện tại của hệ thống trước khi cho phép thao tác.
+P29 [Bullets report] • Phân biệt một tài nguyên không tồn tại (thường trả 404) với đầu vào sai (400) và xung đột nghiệp vụ/dữ liệu (409).
+P30 [Bullets report] • Kiểm tra điều kiện sử dụng ghế hoặc suất chiếu theo ngữ cảnh phòng/rạp, thay vì kiểm tra ID một cách độc lập.
+P31 [Bullets report] • Hạn chế xóa các loại ghế hoặc dữ liệu danh mục đang được những bản ghi khác tham chiếu.
+P32 [Bullets report] • Rà soát các tuyến API quản lý phòng để tránh nhầm lẫn giữa định danh rạp và định danh phòng.
+P33 [Heading 2] 2.5. Kiểm tra API và phối hợp hoàn thiện
+P34 [Normal] Bên cạnh mã nguồn, em tham gia rà soát các tình huống kiểm thử HTTP cho CatalogService, gồm dữ liệu hợp lệ, dữ liệu thiếu, tài nguyên không tồn tại và trường hợp xung đột. Việc thiết kế kịch bản kiểm tra góp phần phát hiện điểm thiếu trong validation và giảm nguy cơ một thay đổi ở service làm lệch hợp đồng REST. Tuy nhiên, việc có kịch bản test không đồng nghĩa toàn bộ hệ thống đã đạt kiểm thử E2E hoặc tất cả ca thử đã chạy thành công.
+P35 [Heading 1] 3. KIẾN THỨC SPRING BOOT ĐÃ VẬN DỤNG
+P36 [Heading 2] 3.1. IoC và Dependency Injection
+P37 [Normal] Spring quản lý các đối tượng được đánh dấu phù hợp như @Service và @RestController trong ApplicationContext. Thông qua constructor injection, một controller có thể phụ thuộc vào interface service thay vì tự tạo đối tượng triển khai. Trong CatalogService, cách làm này thể hiện rõ ở các lớp controller gọi service, còn service tiếp tục sử dụng repository và mapper. Em nhận thấy DI không đơn thuần giúp giảm mã khởi tạo; nó làm rõ quan hệ phụ thuộc và hỗ trợ kiểm thử từng lớp.
+P38 [Heading 2] 3.2. REST Controller và tầng Service
+P39 [Normal] Các annotation như @GetMapping, @PostMapping, @PutMapping hay @DeleteMapping mô tả phương thức HTTP và đường dẫn. Tuy nhiên, khả năng bảo trì phụ thuộc vào việc đặt đúng logic: controller nên xử lý giao tiếp HTTP, còn service quyết định một yêu cầu có thỏa điều kiện nghiệp vụ không. Trong phần danh mục, câu hỏi “suất chiếu có trùng lịch trong cùng phòng hay không” thuộc tầng service, không phải nhiệm vụ của việc ánh xạ URL.
+P40 [Heading 2] 3.3. Spring Data JPA
+P41 [Normal] Repository kế thừa JpaRepository cung cấp các thao tác lưu/truy vấn cơ bản, đồng thời cho phép xây dựng truy vấn theo phương thức hoặc tiêu chí. Khi làm việc với entity, em phải để ý khóa ngoại, quan hệ nhiều-nhiều, tải dữ liệu và tính nhất quán trong quá trình cập nhật. Việc dùng phân trang/lọc giúp API xử lý dữ liệu danh mục có cấu trúc thay vì trả về mọi bản ghi trong một phản hồi duy nhất.
+P42 [Heading 2] 3.4. Validation và xử lý ngoại lệ
+P43 [Normal] Bean Validation hỗ trợ những ràng buộc ở mức request DTO, ví dụ trường bắt buộc nhập. Đối với kiểm tra nghiệp vụ, service cần đánh giá dữ liệu đang có và đưa ra ngoại lệ phù hợp. Tầng xử lý ngoại lệ tập trung giúp thông tin lỗi có cấu trúc ổn định, tạo thuận lợi cho client và quá trình kiểm thử.
+P44 [Heading 1] 4. KẾT QUẢ, HẠN CHẾ VÀ TỰ ĐÁNH GIÁ
+P45 [Normal] Kết quả nổi bật của quá trình tham gia dự án là em hiểu rõ hơn mối liên hệ giữa mô hình dữ liệu, quy tắc nghiệp vụ và giao diện API. Những thay đổi trong phần CatalogService cho thấy một endpoint được xem là hoàn chỉnh khi xử lý đúng các trường hợp ngoại lệ, chứ không chỉ khi request hợp lệ trả về thành công.
+P47 [Heading 1] 5. KHÓ KHĂN KỸ THUẬT VÀ CÁCH TIẾP CẬN
+P48 [Heading 2] 5.1. Ràng buộc nghiệp vụ phân tán ở nhiều lớp
+P49 [Normal] Một thay đổi tưởng nhỏ ở dữ liệu ghế hoặc suất chiếu có thể ảnh hưởng DTO, entity, repository, service và phản hồi HTTP. Để tránh sửa một vị trí rồi làm sai vị trí khác, em cần truy vết luồng request, xác định lớp sở hữu quy tắc và rà soát các kịch bản cạnh biên. Cách tiếp cận có ích là viết rõ điều kiện “được phép/không được phép” trước khi chỉnh sửa code.
+P50 [Heading 2] 5.2. Xung đột thời gian và quan hệ giữa các tài nguyên
+P51 [Normal] Các tình huống như hai suất chiếu trùng thời gian trong cùng phòng hoặc ghế không thuộc đúng phòng yêu cầu cho thấy việc kiểm tra ID tồn tại là chưa đủ. Hướng giải quyết là đối chiếu cả quan hệ và ngữ cảnh sử dụng, xử lý trường hợp xung đột bằng phản hồi phù hợp và xây dựng các ca kiểm tra cho dữ liệu ở ranh giới thời gian.
+P52 [Heading 2] 5.3. Đảm bảo tính nhất quán của hợp đồng API
+P53 [Normal] Khi sửa route hoặc ngoại lệ, client và các tệp kiểm tra HTTP có thể bị ảnh hưởng. Vì vậy, mỗi thay đổi cần xem lại path, tham số, status code và cấu trúc JSON trả về. Thao tác thử bằng HTTP request giúp quan sát trực tiếp kết quả; kiểm thử tự động là bước cần tăng cường để hạn chế lỗi hồi quy.
+P54 [Heading 2] 5.4. Từ tự học đến phối hợp nhóm
+P55 [Normal] Thách thức trong đồ án không chỉ nằm ở cú pháp Spring Boot mà còn ở việc phối hợp nhiều module có hợp đồng dữ liệu chung. Em rút ra rằng nên trao đổi sớm những thay đổi ảnh hưởng chéo, ghi rõ tình huống tái hiện lỗi và không xem việc biên dịch thành công là bằng chứng đủ cho chất lượng chức năng.
+P56 [Heading 1] 6. ĐỊNH HƯỚNG HOÀN THIỆN VÀ KẾT LUẬN
+P57 [Normal] Trong giai đoạn tiếp theo, em muốn củng cố kỹ năng viết unit test cho service bằng mock dependency, viết integration test cho repository/controller, kiểm tra transaction và tính đồng thời, đồng thời tìm hiểu sâu hơn Spring Security và các nguyên tắc thiết kế backend. Đây là những hướng phát triển phù hợp với các vấn đề đã tiếp xúc trong CatalogService.
+P58 [Normal] Việc học và vận dụng Spring Boot thông qua backend CGV giúp em chuyển từ góc nhìn “viết một API” sang góc nhìn “bảo đảm một thao tác nghiệp vụ đúng trong toàn bộ luồng xử lý”. Em hiểu rõ hơn trách nhiệm của từng tầng, vai trò của ràng buộc dữ liệu và nhu cầu kiểm tra các tình huống không thuận lợi. Những kinh nghiệm này là cơ sở để em tiếp tục học Java backend một cách có hệ thống và thực tế hơn.
+TABLE 1 rows=4 cols=2
+T1R1: Nhóm thực hiện | 06
+T1R2: Sinh viên | Vũ Hồng Vĩnh Khang
+T1R3: Mã số sinh viên | 3123560041
+T1R4: Giảng viên hướng dẫn | Phạm Thi Vương
+TABLE 2 rows=5 cols=3
+T2R1: Tầng | Trách nhiệm | Ví dụ trong CGV
+T2R2: Controller | Tiếp nhận yêu cầu và khai báo endpoint | Truy vấn danh sách phòng hoặc gửi yêu cầu cập nhật suất chiếu
+T2R3: Service | Kiểm tra điều kiện, phối hợp xử lý | Kiểm tra thời gian suất chiếu và xung đột ghế/phòng
+T2R4: Repository / JPA | Truy vấn và lưu dữ liệu | Tìm kiếm theo tiêu chí, kiểm tra sự tồn tại của dữ liệu
+T2R5: DTO / Mapper | Định hình dữ liệu vào/ra | Không trả trực tiếp toàn bộ quan hệ entity
+TABLE 3 rows=5 cols=3
+T3R1: Khía cạnh | Kết quả học tập / đóng góp | Điểm cần tiếp tục cải thiện
+T3R2: Thiết kế mã nguồn | Phân tách controller–service–repository; sử dụng DTO và mapper | Chuẩn hóa thêm hợp đồng API và tiêu chuẩn code review
+T3R3: Dữ liệu | Làm việc với quan hệ JPA, enum và điều kiện tham chiếu | Kiểm soát transaction và các trường hợp cập nhật đồng thời
+T3R4: API | Rà soát validation, route, thông báo lỗi và phân trang | Mở rộng test tự động và kiểm tra độ tương thích khi thay đổi API
+T3R5: Phối hợp nhóm | Theo dõi thay đổi trong module phụ trách và trao đổi khi liên quan module khác | Ghi chép minh chứng theo commit/PR và kết quả test rõ ràng hơn
